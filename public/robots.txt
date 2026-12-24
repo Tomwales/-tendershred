@@ -1,0 +1,34 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /evidence
+Disallow: /projects/
+Disallow: /share/
+Disallow: /api/
+
+# Answer engines and AI crawlers are welcome to read the public pages.
+User-agent: GPTBot
+Allow: /
+Disallow: /dashboard
+Disallow: /profile
+Disallow: /projects/
+Disallow: /share/
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.tendershred.com/sitemap.xml

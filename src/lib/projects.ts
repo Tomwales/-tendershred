@@ -1,0 +1,266 @@
+/**
+ * Project server functions.
+ *
+ * Every one of these resolves the signed-in user from the session cookie on the
+ * server first (requireUser) and then scopes the store call to that user id, so
+ * a project can never be read or written across accounts.
+ */
+
+import { createServerFn } from "@tanstack/react-start";
+
+import { requireUser } from "~/lib/auth/session";
+import { fingerprintMatrix, fingerprintSource } from "~/lib/fingerprint";
+import { scoreRequirements } from "~/lib/match";
+import type { MatchResult } from "~/lib/match";
+import { matrixRowsFromParsed, PARSER_VERSION, refreshProjectMatrix } from "~/lib/matrix/rederive";
+import { parseTender } from "~/lib/parser";
+import type { PageSpan } from "~/lib/parser";
+import { getStore } from "~/lib/store";
+import type { Project, StoredRequirement } from "~/lib/store/types";
+
+export interface ProjectSummary {
+  id: string;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+  requirementCount: number;
+  mandatoryCount: number;
+}
+
+export interface ProjectDetail {
+  id: string;
+  name: string;
+  sourceText: string;
+  createdAt: string;
+  updatedAt: string;
+  requirements: StoredRequirement[];
+  /** Coverage per requirement, keyed by requirement id. */
+  coverage: Record<string, MatchResult>;
+  /** SHA-256 of the normalised tender text the matrix was built from. */
+  sourceFingerprint: string;
+  /** SHA-256 of every matrix row: quote, category, obligation, deadline, location. */
+  matrixFingerprint: string;
+}
+
+function readString(value: unknown): string {
+  return typeof value === "string" ? value : "";
+}
+
+/** Page spans arrive from extraction; anything malformed is dropped. */
+function readPageSpans(value: unknown): PageSpan[] {
+  if (!Array.isArray(value)) return [];
+  const spans: PageSpan[] = [];
+  for (const entry of value) {
+    if (typeof entry !== "object" || entry === null) continue;
+    const raw = entry as { page?: unknown; startLine?: unknown };
+    const page = Number(raw.page);
+    const startLine = Number(raw.startLine);
+    if (!Number.isInteger(page) || !Number.isInteger(startLine)) continue;
+    if (page < 1 || startLine < 1) continue;
+    spans.push({ page, startLine });
+  }
+  return spans.sort((a, b) => a.startLine - b.startLine);
+}
+
+function toDetail(
+  project: Project,
+  requirements: StoredRequirement[],
+  coverage: Record<string, MatchResult> = {},
+): ProjectDetail {
+  return {
+    id: project.id,
+    name: project.name,
+    sourceText: project.sourceText,
+    createdAt: project.createdAt,
+    updatedAt: project.updatedAt,
+    requirements,
+    coverage,
+    sourceFingerprint: fingerprintSource(project.sourceText),
+    matrixFingerprint: fingerprintMatrix(requirements),
+  };
+}
+
+/** Tender projects belonging to the signed-in user, newest first. */
+export const listProjects = createServerFn({ method: "GET" }).handler(
+  async (): Promise<{ projects: ProjectSummary[] }> => {
+    const user = await requireUser();
+    const store = getStore();
+    const projects = await store.projects.listByUser(user.id);
+    const summaries = await Promise.all(
+      projects.map(async (project) => {
+        const requirements = await store.requirements.listByProject(project.id);
+        return {
+          id: project.id,
+          name: project.name,
+          createdAt: project.createdAt,
+          updatedAt: project.updatedAt,
+          requirementCount: requirements.length,
+          mandatoryCount: requirements.filter((r) => r.obligation === "Mandatory").length,
+        };
+      }),
+    );
+    return { projects: summaries };
+  },
+);
+
+export const createProject = createServerFn({ method: "POST" })
+  .validator((input: unknown) => {
+    const raw = (typeof input === "object" && input !== null ? input : {}) as {
+      name?: unknown;
+    };
+    return { name: readString(raw.name).trim() };
+  })
+  .handler(async ({ data }): Promise<{ ok: boolean; error?: string; project?: ProjectDetail }> => {
+    const user = await requireUser();
+    if (data.name.length === 0) return { ok: false, error: "Give the project a name." };
+    if (data.name.length > 120) return { ok: false, error: "Keep the name under 120 characters." };
+
+    const store = getStore();
+    const project = await store.projects.create(user.id, { name: data.name });
+    return { ok: true, project: toDetail(project, []) };
+  });
+
+export const renameProject = createServerFn({ method: "POST" })
+  .validator((input: unknown) => {
+    const raw = (typeof input === "object" && input !== null ? input : {}) as {
+      id?: unknown;
+      name?: unknown;
+    };
+    return { id: readString(raw.id), name: readString(raw.name).trim() };
+  })
+  .handler(async ({ data }): Promise<{ ok: boolean; error?: string }> => {
+    const user = await requireUser();
+    if (data.name.length === 0) return { ok: false, error: "Give the project a name." };
+    if (data.name.length > 120) return { ok: false, error: "Keep the name under 120 characters." };
+
+    const updated = await getStore().projects.rename(data.id, user.id, data.name);
+    return updated ? { ok: true } : { ok: false, error: "Project not found." };
+  });
+
+export const deleteProject = createServerFn({ method: "POST" })
+  .validator((input: unknown) => {
+    const raw = (typeof input === "object" && input !== null ? input : {}) as {
+      id?: unknown;
+    };
+    return { id: readString(raw.id) };
+  })
+  .handler(async ({ data }): Promise<{ ok: boolean; error?: string }> => {
+    const user = await requireUser();
+    const removed = await getStore().projects.remove(data.id, user.id);
+    return removed ? { ok: true } : { ok: false, error: "Project not found." };
+  });
+
+export const getProject = createServerFn({ method: "POST" })
+  .validator((input: unknown) => {
+    const raw = (typeof input === "object" && input !== null ? input : {}) as {
+      id?: unknown;
+    };
+    return { id: readString(raw.id) };
+  })
+  .handler(async ({ data }): Promise<{ project: ProjectDetail | null }> => {
+    const user = await requireUser();
+    const store = getStore();
+    const found = await store.projects.find(data.id, user.id);
+    if (!found) return { project: null };
+    // Opening a project is what re-derives a matrix saved by an older parser:
+    // the dealbreaker count, effort estimate and every other derived field are
+    // today's answer, while the rows keep their ids and anything typed on them.
+    const { project, requirements } = await refreshProjectMatrix(store, found);
+    const evidence = await store.evidence.listByUser(user.id);
+    const results = scoreRequirements(requirements, evidence);
+    const coverage: Record<string, MatchResult> = {};
+    requirements.forEach((requirement, index) => {
+      coverage[requirement.id] = results[index] as MatchResult;
+    });
+    return { project: toDetail(project, requirements, coverage) };
+  });
+
+/**
+ * Parse tender text and store the matrix. With `projectId` it replaces that
+ * project's requirements; without one it creates a new project first.
+ * This is the path behind "Save to project" on the landing demo.
+ */
+export const saveTenderToProject = createServerFn({ method: "POST" })
+  .validator((input: unknown) => {
+    const raw = (typeof input === "object" && input !== null ? input : {}) as {
+      projectId?: unknown;
+      name?: unknown;
+      text?: unknown;
+      pageSpans?: unknown;
+    };
+    return {
+      projectId: readString(raw.projectId),
+      name: readString(raw.name).trim(),
+      text: readString(raw.text),
+      pageSpans: readPageSpans(raw.pageSpans),
+    };
+  })
+  .handler(
+    async ({
+      data,
+    }): Promise<{
+      ok: boolean;
+      error?: string;
+      projectId?: string;
+      projectName?: string;
+      saved?: number;
+    }> => {
+      const user = await requireUser();
+      if (data.text.trim().length === 0) return { ok: false, error: "There is no tender text to save." };
+
+      const store = getStore();
+      let project: Project | null;
+
+      if (data.projectId) {
+        project = await store.projects.find(data.projectId, user.id);
+        if (!project) return { ok: false, error: "Project not found." };
+      } else {
+        project = null;
+      }
+
+      // Parse before anything is spent or written, so a failure here costs the
+      // account nothing.
+      const parsed = parseTender(data.text, { pageSpans: data.pageSpans });
+
+      // One credit buys one tender shred. Saving the same tender into the same
+      // project again is not a new shred, and an active Bid Pro plan covers it,
+      // so neither costs a credit. Credits never expire.
+      const sameTender = project !== null && project.sourceText === data.text;
+      if (!sameTender) {
+        const billing = await store.billing.find(user.id);
+        if (billing?.active !== true) {
+          const spend = await store.credits.spend(user.id, 1);
+          if (!spend.ok) {
+            return {
+              ok: false,
+              error:
+                "This account has no tender credits left. One credit costs $49 once on the pricing page and never expires, or start Bid Pro for $499 a month for up to 15 active tenders.",
+            };
+          }
+        }
+      }
+
+      if (data.projectId && project) {
+        project = await store.projects.setSourceText(project.id, user.id, data.text);
+      } else {
+        const name = data.name.length > 0 ? data.name : "Untitled tender";
+        project = await store.projects.create(user.id, { name, sourceText: data.text });
+      }
+      if (!project) return { ok: false, error: "Project not found." };
+
+      const rows = await store.requirements.replaceForProject(
+        project.id,
+        matrixRowsFromParsed(parsed.requirements),
+      );
+      // Stamp the parser version this matrix came from, so it is only
+      // re-derived again when the parser changes.
+      await store.projects.setParserVersion(project.id, user.id, PARSER_VERSION);
+
+      return {
+        ok: true,
+        projectId: project.id,
+        projectName: project.name,
+        saved: rows.length,
+      };
+    },
+  );

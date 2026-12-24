@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+/*
+ * TenderShred palette (redesign 2026-12-22): light canvas, white surfaces,
+ * neutral line work and a single red accent reserved for primary CTAs and the
+ * MANDATORY / DEALBREAKER flags. Every colour utility on the site reads from
+ * these theme tokens, so a change here moves the whole palette.
+ */
+@theme {
+  --font-sans:
+    "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Surfaces */
+  --color-canvas: #fafafa;
+  --color-surface: #ffffff;
+  --color-paper: #ffffff;
+  --color-panel: #f3f4f6;
+  --color-well: #f3f4f6;
+  --color-disabled: #f3f4f6;
+  --color-line: #e5e7eb;
+  --color-well-line: #d1d5db;
+  --color-hairline: #e5e7eb;
+  --color-rule: #d1d5db;
+
+  /* Text */
+  --color-ink: #111827;
+  --color-heading: #111827;
+  --color-strong: #1f2937;
+  --color-body: #4b5563;
+  --color-soft: #636b78;
+  --color-muted: #636b78;
+  --color-meta: #636b78;
+  --color-faint: #9ca3af;
+
+  /* Accent red, kept for primary CTAs and MANDATORY / DEALBREAKER flags only */
+  --color-brand: #c4281c;
+  --color-brand-hover: #b42318;
+  --color-tint: #fef2f2;
+  --color-tint-strong: #fee4e2;
+  --color-tint-border: #fecdca;
+
+  /* Status colours on white (tinted pills: light bg, dark text) */
+  --color-ok: #047857;
+  --color-ok-bg: #ecfdf5;
+  --color-ok-border: #a7f3d0;
+  --color-warn: #b45309;
+  --color-warn-bg: #fffbeb;
+  --color-warn-border: #fde68a;
+  --color-info: #1d4ed8;
+  --color-info-bg: #eff6ff;
+  --color-info-border: #bfdbfe;
+  --color-legal: #334155;
+  --color-legal-bg: #f1f5f9;
+  --color-legal-border: #cbd5e1;
+  --color-neutral: #334155;
+  --color-neutral-bg: #f1f5f9;
+  --color-neutral-border: #cbd5e1;
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-canvas text-ink antialiased;
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  ::selection {
+    @apply bg-brand/15 text-ink;
+  }
+}
+
+@layer components {
+  /* Elevated card recipe: white surface, hairline border, soft two-layer shadow. */
+  .card-elevated {
+    @apply rounded-xl border border-line bg-surface shadow-[0_1px_3px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.03)];
+  }
+
+  /* Elevated card with the site's lift / press feedback (hover only on hover-capable devices). */
+  .card-interactive {
+    @apply transition-[transform,border-color,box-shadow] duration-150 ease-out;
+  }
+  @media (hover: hover) {
+    .card-interactive:hover {
+      @apply -translate-y-0.5 border-well-line;
+      box-shadow:
+        0 2px 6px rgba(17, 24, 39, 0.06),
+        0 14px 30px rgba(17, 24, 39, 0.08);
+    }
+  }
+  .card-interactive:active {
+    @apply translate-y-0 scale-[0.99];
+  }
+
+  /*
+   * Buttons — one shared system for <button>, <a> and <Link>.
+   * Tailwind's preflight gives <button> cursor: default, so the base class
+   * restores the pointer, adds the lift/press transition and a focus ring.
+   * Every button is .btn + a variant + a size.
+   */
+  .btn {
+    @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-full text-center font-mono text-[11px] font-semibold uppercase leading-none tracking-[0.16em] no-underline;
+    @apply transition-[background-color,color,border-color,box-shadow,transform] duration-150 ease-out;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-paper;
+    @apply disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn:disabled {
+    @apply pointer-events-none border-rule bg-disabled text-muted;
+  }
+
+  .btn-sm {
+    @apply px-3 py-2 text-[11px];
+  }
+  .btn-md {
+    @apply px-4 py-2.5 text-[12px];
+  }
+  .btn-lg {
+    @apply px-5 py-3 text-[12px];
+  }
+  .btn-xs {
+    @apply px-2.5 py-1 text-[10px];
+  }
+
+  /* Red pill, white text. */
+  .btn-primary {
+    @apply border border-brand bg-brand text-white;
+  }
+  /* Soft red pill: the in-between actions (buy a credit, compare an amendment). */
+  .btn-tint {
+    @apply border border-brand bg-tint text-brand;
+  }
+  /* White pill, ink border: the second CTA beside a primary one. */
+  .btn-secondary {
+    @apply border border-ink bg-paper text-ink;
+  }
+  /* Small outline chip: filters, copy, quick links. */
+  .btn-chip {
+    @apply border border-rule bg-paper text-body;
+  }
+  .btn-chip-active {
+    @apply border-brand bg-tint text-brand;
+  }
+  /* Destructive: remove, revoke, delete. */
+  .btn-danger {
+    @apply border border-rule bg-paper text-soft;
+  }
+  /* Header text nav items (no border, no pill). */
+  .btn-nav {
+    @apply px-3 py-2 tracking-[0.18em] text-body;
+  }
+  .btn-nav-active {
+    @apply font-semibold text-ink;
+  }
+
+  @media (hover: hover) {
+    .btn-primary:hover {
+      @apply -translate-y-0.5 border-brand-hover bg-brand-hover text-white;
+      box-shadow: 0 6px 16px -6px rgba(217, 45, 32, 0.45);
+    }
+    .btn-tint:hover {
+      @apply -translate-y-0.5 border-brand bg-tint-strong text-brand-hover;
+      box-shadow: 0 6px 16px -6px rgba(217, 45, 32, 0.25);
+    }
+    .btn-secondary:hover {
+      @apply -translate-y-0.5 border-ink bg-ink text-white;
+      box-shadow: 0 6px 16px -6px rgba(17, 24, 39, 0.3);
+    }
+    .btn-chip:hover {
+      @apply -translate-y-px border-ink bg-panel text-ink;
+      box-shadow: 0 4px 10px -6px rgba(17, 24, 39, 0.25);
+    }
+    .btn-chip-active:hover {
+      @apply border-brand bg-tint-strong text-brand-hover;
+    }
+    .btn-danger:hover {
+      @apply -translate-y-px border-brand bg-tint text-brand-hover;
+      box-shadow: 0 4px 10px -6px rgba(217, 45, 32, 0.25);
+    }
+    .btn-nav:hover {
+      @apply bg-panel text-ink;
+    }
+    .btn-nav-active:hover {
+      @apply text-heading;
+    }
+    .btn:hover .btn-arrow {
+      transform: translateX(2px);
+    }
+  }
+
+  .btn:active {
+    @apply translate-y-0 scale-[0.98];
+  }
+  .btn-primary:active {
+    @apply border-brand-hover bg-brand-hover;
+    box-shadow: 0 2px 6px -4px rgba(217, 45, 32, 0.4);
+  }
+
+  /* The arrow in a CTA label slides 2px right on hover. */
+  .btn-arrow {
+    @apply inline-block transition-transform duration-150 ease-out;
+  }
+
+  /* Dropdown menu items inside the header. */
+  .btn-nav-item {
+    @apply block w-full cursor-pointer rounded-[2px] px-3 py-2 text-left text-sm normal-case tracking-normal text-body no-underline transition hover:bg-panel hover:text-ink;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand;
+  }
+
+  /* Text-only controls and inline links that had no hover state of their own. */
+  .link-quiet {
+    @apply cursor-pointer underline-offset-4 transition hover:underline;
+  }
+
+  /*
+   * Sentence-case UI buttons for the landing hero and the workbench: sans,
+   * normal tracking, rounded-lg, quiet border. Primary is the only red one.
+   */
+  .btn-ui {
+    @apply inline-flex cursor-pointer select-none items-center justify-center gap-2 rounded-lg border px-3.5 py-2 text-sm font-medium leading-none no-underline;
+    @apply transition-[background-color,color,border-color,box-shadow,transform] duration-150 ease-out;
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 focus-visible:ring-offset-surface;
+    @apply disabled:cursor-not-allowed disabled:opacity-55;
+  }
+  .btn-ui-sm {
+    @apply px-3 py-2 text-[13px];
+  }
+  .btn-ui-lg {
+    @apply px-4 py-2.5 text-[15px];
+  }
+  .btn-ui-primary {
+    @apply border-brand bg-brand text-white shadow-[0_1px_2px_rgba(17,24,39,0.08)];
+  }
+  .btn-ui-secondary {
+    @apply border-line bg-surface text-heading shadow-[0_1px_2px_rgba(17,24,39,0.04)];
+  }
+  .btn-ui-ghost {
+    @apply border-transparent bg-transparent text-body;
+  }
+  @media (hover: hover) {
+    .btn-ui-primary:hover {
+      @apply border-brand-hover bg-brand-hover;
+      box-shadow: 0 6px 16px -8px rgba(217, 45, 32, 0.5);
+    }
+    .btn-ui-secondary:hover {
+      @apply border-rule bg-well text-heading;
+    }
+    .btn-ui-ghost:hover {
+      @apply bg-well text-heading;
+    }
+    .btn-ui:hover .btn-arrow {
+      transform: translateX(2px);
+    }
+  }
+  .btn-ui:active {
+    @apply translate-y-0 scale-[0.99];
+  }
+}

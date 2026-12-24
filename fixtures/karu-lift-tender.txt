@@ -1,0 +1,1286 @@
+TENDER DOCUMENTS FOR PROCUREMENT OF WORKS (BUILDING AND
+ASSOCIATED CIVIL ENGINEERING WORKS)
+KARATINA UNIVERSITY
+P.O. BOX 1957 -10101 KARATINA
+Email address: info@karu.ac.ke
+TENDER NO. KarU/OT/003/2021-2022 FOR THE SUPPLY, DELIVERY,
+INSTALLATION, TESTING AND COMMISSIONING OF LIFT SUB-CONTRACT FOR
+THE PROPOSED LIBRARY FOR KARATINA UNIVERSITY.
+CLOSING DATE AND TIME AS INDICATED IN INVITATION TO TENDER
+AUGUST 2021
+TABLE OF CONTENTS PAGE NO.
+INVITATION TO TENDER 3
+PART I: TENDERING PROCEDURES 5
+SECTION I: INSTRUCTIONS TO TENDERERS 6
+SECTION II: TENDER DATA SHEET 22
+SECTION III: EVALUATION AND QUAIFICATION CRITERIA 26
+SECTION IV: TENDERING FORMS 33
+PART II: CONDITIONS OF CONTRACT 65
+SECTION V: CONRACT FORMS 67
+PART III: WORKS REQUIREMENTS 74
+SECTION VI: SPECIFICATIONS 75
+SECTION VII: STATEMENT OF COMPLIANCE 85
+SECTION VIII: TECHNICAL SCHEDULE 86
+SECTION IX: BILL OF QUANTITIES 87
+INVITATION TO TENDER
+PROCURING ENTITY: KARATINA UNIVERSITY
+CONTRACT NAME AND DESCRIPTION: - SUPPLY, DELIVERY, INSTALLATION, TESTING AND
+COMMISSIONING OF LIFT SUB-CONTRACT FOR THE PROPOSED LIBRARY. TENDER
+NO.(KarU/OT/003/2021-2022)
+1. The KARATINA UNIVERSITY invites sealed tenders for the construction of SUPPLY, DELIVERY, INSTALLATION, TESTING AND COMMISSIONING OF LIFT SUB-CONTRACT FOR THE PROPOSED LIBRARY
+2. Tendering will be conducted under open competitive method (National) using a standardized tender document.
+Tendering is open to all qualified and interested Tenderers.
+3. Qualified and interested tenderers may obtain further information and inspect the Tender Documents during office hours [0800 to 1700 hours] at the address given below.
+4. A complete set of tender documents may be purchased or obtained by interested tenders upon payment of a non- refundable fees of (Kenya shillings 1000.00) in cash or Banker's Cheque and payable to the address given below. Tender documents may be obtained electronically from the Website www.karu.ac.ke or the PPIP tender portal: www.tenders.go.ke. Tender documents obtained electronically will be free of charge.
+5. Tender documents may be viewed and downloaded for free from the website www.karu.ac.ke or the PPIP tender portal: www.tenders.go.ke. Tenderers who download the tender document must forward their particulars immediately to procurement@karu.ac.ke 0729721200 and P.O. BOX 1957-10101 KARATINA) to facilitate any further clarification or addendum.
+6. Tenders shall be quoted be in Kenya Shillings and shall include all taxes. Tenders shall remain valid for one hundred and twenty (120) days from the date of opening of tenders.
+7. All Tenders must be accompanied by a tender Security of Kshs. 100,000.00 Valid for 150 Days from the tender closing date.
+8. The Tenderer shall chronologically serialize all pages of the tender documents submitted.
+9. Completed tenders must be delivered to the address below on or before 12.00 NOON EAT on 1st September, 2021. Electronic Tenders will not be permitted.
+10. Tenders will be opened immediately after the deadline date and time specified above or any dead line date and times specified later. Tenders will be publicly opened in the presence of the Tenderers' designated representatives who choose to attend at the address below.
+11. Late tenders will be rejected.
+12. The addresses referred to above are:
+A. Address for obtaining further information and for purchasing tender documents
+(1) Name of Procuring Entity: KARATINA UNIVERSITY
+(2) Physical address for hand Courier Delivery to an office or Tender Box: PROCUREMENT DEPARTMENT, MAIN CAMPUS, KAGOCHI, KARATINA
+(3) Postal Address: P.O. BOX 1957-10101 KARATINA
+(4) Insert name, telephone number and e-mail address of the officer to be contacted: Head of Procurement Department, TEL: 0729721200, EMAIL: procurement@karu.ac.ke
+B. Address for Submission of Tenders.
+VICE CHANCELLOR,
+KARATINA UNIVERSITY,
+P.O. BOX 1957-10101
+KARATINA.
+Bid document to be deposited in the Tender Box located at the Administration Block at the Main Campus Kagochi - Karatina.
+Bulky tenders to be delivered to the Procurement Office at Main campus Kagochi Karatina for registration.
+C. Address for Opening of Tenders.
+KARATINA UNIVERSITY
+CONFERENCE HALL,
+MAIN CAMPUS, KAGOCI, KARATINA
+The Vice Chancellor, Karatina University
+P.O Box 1957-10101, KARATINA
+PART1: TENDERING PROCEDURES
+SECTION I - INSTRUCTIONS TO TENDERERS
+A GENERAL PROVISIONS
+1.0 Scope of tender
+1.1 The Procuring Entity as defined in the Appendix to Conditions of Contract invites tenders for Works Contract as described in the tender documents. The name, identification, and number of lots (contracts) of this Tender Document are specified in the TDS.
+1.2 Throughout this tendering document:
+a) The term “inwriting” means communicated in written form (e.g. by mail, e-mail, fax, including if specified in the TDS, distributed or received through the electronic-procurement system used by the Procuring Entity) with proof of receipt;
+b) if the context so requires, “singular” means “plural” and vice versa;
+c) “Day” means calendar day, unless otherwise specified as “Business Day”. A Business Day is any day that is an official working day of the Procuring Entity. It excludes official public holidays.
+2.0 Fraud and corruption
+2.1 The Procuring Entity requires compliance with the provisions of the Public Procurement and Asset Disposal Act, 2015, Section 62 “Declaration not to engage in corruption”. The tender submitted by a person shall include a declaration that the person shall not engage in any corrupt or fraudulent practice and a declaration that the person or his or her sub-contractors are not debarred from participating in public procurement proceedings.
+2.2 The Procuring Entity requires compliance with the provisions of the Competition Act 2010, regarding collusive practices in contracting. Any tenderer found to have engaged in collusive conduct shall be disqualified and criminal and/or civil sanctions may be imposed. To this effect, Tenders shall be required to complete and sign the “Certificate of Independent Tender Determination” annexed to the Form of Tender.
+2.3 Tenderers shall permit and shall cause their agents (whether declared or not), subcontractors, sub-consultants, service providers, suppliers, and their personnel, to permit the Procuring Entity to inspect all accounts, records and other documents relating to any initial selection process, pre-qualification process, tender submission, proposal submission, and contract performance (in the case of award), and to have them audited by auditors appointed by the Procuring Entity.
+2.4 Unfair Competitive Advantage - Fairness and transparency in the tender process require that the firms or their Affiliates competing for a specific assignment do not derive a competitive advantage from having provided consulting services related to this tender. To that end, the Procuring Entity shall indicate in the Data Sheet and make available to all the firms together with this tender document all in formation that would in that respect give such firm any unfair competitive advantage over competing firms.
+3.0 Eligible tenderers
+3.1 A Tenderer may be a firm that is a private entity, a state-owned enterprise or institution subject to ITT 3.8, or an individual or any combination of such entities in the form of a joint venture (JV) under an existing agree mentor with the intent to enter in to such an agreement supported by a letter of intent. In the case of a joint venture, all members shall be jointly and severally liable for the execution of the entire Contract in accordance with the Contract terms. The JV shall nominate a Representative who shall have the authority to conduct all business for and on behalf of any and all the members of the JV during the tendering process and, in the event the JV is awarded the Contract, during contract execution. Members of a joint venture may not also make an individual tender, be a subcontractor in a separate tender or be part of another joint venture for the purposes of the same Tender. The maximum number of JV members shall be specified in the TDS.
+3.2 Public Officers of the Procuring Entity, their Spouses, Child, Parent, Brothers or Sister. Child, Parent, Brother or Sister of a Spouse, their business associates or agents and firms/organizations in which they have a substantial or controlling interest shall not be eligible to tender or be awarded a contract.
+Public Officers are also not allowed to participate in any procurement proceedings.
+3.3 A Tenderer shall not have a conflict of interest. Any tenderer found to have a conflict of interest shall be disqualified. A tenderer may be considered to have a conflict of interest for the purpose of this tendering process, if the tenderer:
+a) Directly or indirectly controls, is controlled by or is under common control with another tenderer;
+b) Receives or has received any direct or indirect subsidy from another tenderer;
+c) Has the same legal representative as another tenderer;
+d) Has a relationship with another tenderer, directly or through common third parties, that puts it in a position to influence the tender of another tenderer, or influence the decisions of the Procuring Entity regarding this tendering process;
+e) Any of its affiliates participated as a consultant in the preparation of the design or technical specifications of the goods or works that are the subject of the tender;
+f) Any of its affiliates has been hired (or is proposed to be hired) by the Procuring Entity as a consultant for Contract implementation;
+g) Would be providing goods, works, or non-consulting services resulting from or directly related to consulting services for the preparation or implementation of the contract specified in this Tender Document;
+h) Has a close business or personal relationship with senior management or professional staff of the Procuring Entity who has the ability to influence the bidding process and:
+i) Are directly or indirectly involved in the preparation of the Tender document or specifications of the Contract, and/or the Tender evaluation process of such contract; or
+ii) May be involved in the implementation or supervision of such Contract unless the conflicts stemming from such relationship has been resolved in a manner acceptable to the Procuring Entity throughout the tendering process and execution of the Contract.
+3.4 A tenderer shall not be involved in corrupt, coercive, obstructive or fraudulent practice. A tenderer that is proven to have been involved in any of these practices shall be automatically disqualified
+3.5 A Tenderer (either individually or as a JV member) shall not participate in more than one Tender, except for permitted alternative tenders. This includes participation as a subcontractor in other Tenders. Such participation shall result in the disqualification of all Tenders in which the firm is involved. Members of a joint venture may not also make an individual tender, be a sub-contractor in a separate tender or be part of another joint venture for the purposes of the same Tender. A firm that is not a tenderer or a JV member may participate as a subcontractor in more than one tender.
+3.6 A Tenderer may have the nationality of any country, subject to the restrictions pursuant to ITT3.9. A Tenderer shall be deemed to have the nationality of a country if the Tenderer is constituted, incorporated or registered in and operates in conformity with the provisions of the laws of that country, as evidenced by its articles of incorporation (or equivalent documents of constitution or association) and its registration documents, as the case may be. This criterion also shall apply to the determination of the nationality of proposed sub-contractors or sub-consultants for any part of the Contract including related Services.
+3.7 A Tenderer that has been debarred from participating in public procurement shall be ineligible to tender or be awarded a contract. The list of debarred firms and individuals is available from the website of PPRA www.ppra.go.ke.
+3.8 A Tenderer that is a state-owned enterprise or a public institution in Kenya may be eligible to tender and be awarded Contract(s) only if it is determined by the Procuring Entity to meet the following conditions, i.e. if it is:
+i) A legal public entity of Government and/or public administration,
+ii) financially autonomous and not receiving any significant subsidies or budget support from any public entity or Government, and;
+(iii) operating under commercial law and vested with legal rights and liabilities similar to any commercial enterprisetoenableitcompetewithfirmsintheprivatesectoronanequalbasis.
+3.9 Firms and individuals shall be ineligible if their countries of origin are:
+(a) As a matter of law or official regulations, Kenya prohibits commercial relations with that country;
+(b) By an act of compliance with a decision of the United Nations Security Council taken under Chapter VII of the Charter of the United Nations, Kenya prohibits any import of goods or contracting of works or services from that country, or any payments to any country, person, or entity in that country.
+A tenderer shall provide such documentary evidence of eligibility satisfactory to the Procuring Entity, as the Procuring Entity shall reasonably request.
+3.10 Foreign tenderers are required to source at least forty (40%) percent of their contract inputs (in supplies, local sub-contracts and labor) from citizen suppliers and contractors. To this end, a foreign tenderer shall provide in its tender documentary evidence that this requirement is met. Foreign tenderers not meeting this criterion will be automatically disqualified. Information required to enable the Procuring Entity determine if this condition is met shall be provided for this purpose in “SECTIONI II - EVALUATION AND QUALIFICATION CRITERIA, Item 9”.
+3.11 Pursuant to the eligibility requirements of ITT 3.10, a tender is considered a foreign tenderer, If it is registered in Kenya and has less than 51 percent ownership by nationals of Kenya and if it does not subcontract to foreign firms or individuals more than 10 percent of the contract price, excluding provisional sums. JVs are considered as foreign tenderers if the individual member firms registered in Kenya have less 51 percent ownership by nationals of Kenya. The JV shall not subcontract to foreign firms more than 10 percent of the contract price, excluding provisional sums.
+3.12 The National Construction Authority Act of Kenya requires that all local and foreign contractors be registered with the National Construction Authority and be issued with a Registration Certificate before they can undertake any construction works in Kenya. Registration shall not be a condition for tender, but it shall be a condition of contract award and signature. A selected tenderer shall be given opportunity to register before such award and signature of contract. Application for registration with National Construction Authority may be accessed from the website www.nca.go.ke.
+3.13 The Competition Act of Kenya requires that firms wishing to tender as Joint Venture undertakings which may prevent, distort or lessen competition in provision of services are prohibited unless they are exempt in accordance with the provisions of Section 25 of the Competition Act, 2010. JVs will be required to seek for exemption from the Competition Authority. Exemption shall not be a condition for tender, but it shall be a condition of contract award and signature. A JV tenderer shall be given opportunity to seek such exemption as a condition of award and signature of contract. Application for exemption from the Competition Authority of Kenya may be accessed from the website www.cak.go.ke.
+4.14 A Kenyan tenderer shall be eligible to tender if it provides evidence of having fulfilled his/her tax obligations by producing valid tax compliance certificate or tax exemption certificate issued by the Kenya Revenue Authority.
+4.0 Eligible goods, equipment, and services
+4.1 Goods, equipment and services to be supplied under the Contract may have their origin in any country that is not ineligible under ITT 3.9. At the Procuring Entity's request, Tenderers may be required to provide evidence of the origin of Goods, equipment and services.
+4.2 Any goods, works and production processes with characteristics that have been declared by the relevant national environmental protection agency or by other competent authority as harmful to human beings and to the environment shall not be eligible for procurement.
+5.0 Tenderer's responsibilities
+5.1 The tenderer shall bear all costs associated with the preparation and submission of his/her tender, and the Procuring Entity will in no case be responsible or liable for those costs.
+5.2 The tenderer, at the tenderer's own responsibility and risk, is encouraged to visit and examine and inspect the Site of the Works and its surroundings and obtain all information that may be necessary for preparing the tender and entering into a contract for construction of the Works. The costs of visiting the Site shall beat the tenderer's own expense.
+5.3 The Tenderer and any of its personnel or agents will be granted permission by the Procuring Entity to enter upon its premises and lands for the purpose of such visit. The Tenderer shall indemnify the Procuring Entity again stall liability arising from death or personal injury, loss of or damage to property, and any other losses and expenses incurred as a result of the examination and inspection.
+5.4 The tenderer shall provide in the Form of Tender and Qualification Information, a preliminary description of the proposed work method and schedule, including charts, as necessary or required.
+B. CONTENTS OF TENDER DOCUMENTS
+6.0 Sections of Tender Document
+6.1 The tender document consists of Parts 1, 2, and 3, which includes all the sections specified below, and which should be read in conjunction with any Addenda issued in accordance with ITT 10.
+PART 1: Tendering Procedures
+Section I – Instructions to Tenderers
+Section II – Tender Data Sheet (TDS)
+Section III- Evaluation and Qualification
+Criteria Section IV – Tendering Forms
+PART 2: Works' Requirements
+Section V - Bills of Quantities
+Section VI - Specifications
+Section VII - Drawings
+PART 3: Conditions of Contract and Contract Forms Section VIII - General Conditions (GCC) Section IX - Special Conditions of Contract Section X- Contract Forms
+6.2 The Invitation to Tender Notice issued by the Procuring Entity is not part of the Contract documents.
+Unless obtained directly from the Procuring Entity, the Procuring Entity is not responsible for the completeness of the Tender document, responses to requests for clarification, the minutes of a pre-arranged site visit and those of the pre-Tender meeting (if any), or Addenda to the Tender document in accordance with ITT 10. In case of any contradiction, documents obtained directly from the Procuring Entity shall prevail.
+6.3 The Tenderer is expected to examine all instructions, forms, terms, and specifications in the Tender Document and to furnish with its Tender all information and documentation as is required by the Tender document.
+7.0 Clarification of Tender Document, Site Visit, Pre-tender Meeting
+7.1 A Tenderer requiring any clarification of the Tender Document shall contact the Procuring Entity in writing at the Procuring Entity's address specified in the TDS or raise its enquiries during the pre-Tender meeting if provided for in accordance with ITT 7.2. The Procuring Entity will respond in writing to any request for clarification, provided that such request is received no later than the period specified in the TDS prior to the deadline for submission of tenders. The Procuring Entity shall forward copies of its response to all tenderers who have acquired the Tender documents in accordance with ITT 7.4, including a description of the inquiry but without identifying its source. If so specified in the TDS, the Procuring Entity shall also promptly publish its response at the web page identified in the TDS. Should the clarification result in changes to the essential elements of the Tender Documents, the Procuring Entity shall amend the Tender Documents following the procedure under ITT 8 and ITT 22.2.
+7.2 The Tenderer, at the Tenderer's own responsibility and risk, is encouraged to visit and examine and inspect the site(s) of the required contracts and obtain all information that may be necessary for preparing a tender. The costs of visiting the Site shall be at the Tenderer's own expense. The Procuring Entity shall specify in the TDS if a pre-arranged Site visit and or a pre-tender meeting will be held, when and where. The Tenderer's designated representative is invited to attend a pre-arranged site visit and a pre-tender meeting, as the case may be. The purpose of the site visit and the pre-tender meeting will be to clarify issues and to answer questions on any matter that may be raised at that stage.
+7.3 The Tenderer is requested to submit any questions in writing, to reach the Procuring Entity not later than the period specified in the TDS before the meeting.
+7.4 Minutes of a pre-arranged site visit and those of the pre-tender meeting, if applicable, including the text of the questions asked by Tenderers and the responses given, together with any responses prepared after the meeting, will be transmitted promptly to all Tenderers who have acquired the Tender Documents. Minutes shall not identify the source of the questions asked.
+7.5 The Procuring Entity shall al so promptly publish anonymized (no names) Minutes of the pre-arranged site visit and those of the pre-tender meeting at the web page identified in the TDS. Any modification to the Tender Documents that may become necessary as a result of the pre-arranged site visit and those of the pre-tender meeting shall be made by the Procuring Entity exclusively through the issue of an Addendum pursuant to ITT
+8 and not through the minutes of the pre-Tender meeting. Non-attendance at the pre-arranged site visit and the pre-tender meeting will not be a cause for disqualification of a Tenderer.
+8.0 Amendment of Tender Documents
+8.1 At any time prior to the deadline for submission of Tenders, the Procuring Entity may amend the Tender Documents by issuing addenda.
+8.2 Any addendum issued shall be part of the Tender Documents and shall be communicated in writing to all who have obtained the Tender Documents from the Procuring Entity. The Procuring Entity shall also promptly publish the addendum on the Procuring Entity's website in accordance with ITT 7.5.
+8.3 To give Tenderers reasonable time in which to take an addendum into account in preparing their Tenders, the Procuring Entity should extend the dead line for the submission of Tenders, pursuant to ITT 22.2.
+C. PREPARATION OF TENDERS
+9. Cost of Tendering
+The Tenderer shall bear all costs associated with the preparation and submission of its Tender, and the Procuring Entity shall not be responsible or liable for those costs, regardless of the conduct or outcome of the tendering process.
+10.0 Language of Tender
+The Tender, as well as all correspondence and documents relating to the tender exchanged by the tenderer and the Procuring Entity, shall be written in the English Language. Supporting documents and printed literature that are part of the Tender may be in another language provided they are accompanied by an accurate and notarized translation of the relevant passages into the English Language, in which case, for purposes of interpretation of the Tender, such translation shall govern.
+11.0 Documents Comprising the Tender
+11.1 The Tender shall comprise the following:
+a) Form of Tender prepared in accordance with ITT 12;
+b) Schedules including priced Bill of Quantities, completed in accordance with ITT 12 and ITT 14;
+c) Tender Security or Tender-Securing Declaration, in accordance with ITT 19.1;
+d) Alternative Tender, if permissible, in accordance with ITT 13;
+e) Authorization: written confirmation authorizing the signatory of the Tender to commit the Tenderer, in accordancewithITT20.3;
+f) Qualifications: documentary evidence in accordance with ITT 17 establishing the Tenderer's qualifications to perform the Contract if its Tender is accepted;
+g) Conformity: a technical proposal in accordance with ITT 16;
+h) Any other document required in the TDS.
+11.2 In addition to the requirements under ITT 11.1, Tenders submitted by a JV shall include a copy of the Joint Venture Agreement entered into by all members. Alternatively, a letter of intent to execute a Joint Venture Agreement in the event of a successful Tender shall be signed by all members and submitted with the Tender, together with a copy of the proposed JV Agreement. Change of membership and conditions of the JV prior to contract signature will render the tender liable for disqualification.
+12.0 Form of Tender and Schedules
+12.1 The Form of Tender and Schedules, including the Bill of Quantities, shall be prepared using the relevant forms furnished in Section IV, Tendering Forms. The forms must be completed without any alterations to the text, and no substitutes shall be accepted except as provided under ITT 20.3. All blank spaces shall be filled in with the information requested. The Tenderer shall chronologically serialize all pages of the tender documents submitted.
+12.2 The Tenderer shall furnish in the Form of Tender information on commissions and gratuities, if any, paid or to be paid to agents or any other party relating to this Tender.
+13. Alternative Tenders
+13.1 Unless otherwise specified in the TDS, alternative Tenders shall not be considered.
+13.2 When alternative times for completion are explicitly invited, a statement to that effect will be included in the TDS, and the method of evaluating different alternative times for completion will be described in Section III, Evaluation and Qualification Criteria.
+13.3 Except as provided under ITT 13.4 below, Tenderers wishing to offer technical alternatives to the requirements of the Tender Documents must first price the Procuring Entity's design as described in the Tender Documents and shall further provide all information necessary for a complete evaluation of the alternative by the Procuring Entity, including drawings, design calculations, technical specifications, breakdown of prices, and proposed construction methodology and other relevant details. Only the technical alternatives, if any, of the Tenderer with the Winning Tender conforming to the basic technical requirements shall be considered by the Procuring Entity.
+13.4 When specified in the TDS, Tenderers are permitted to submit alternative technical solutions for specified parts of the Works, and such parts will be identified in the TDS, as will the method for their evaluating, and described in Section VII, Works' Requirements.
+14.0 Tender Prices and Discounts
+14.1 The prices and discounts (including any price reduction) quoted by the Tenderer in the Form of Tender and in the Bill of Quantities shall conform to the requirements specified below.
+14.2 The Tenderer shall fill in rates and prices for all items of the Works described in the Bill of Quantities. Items against which no rate or price is entered by the Tenderer shall be deemed covered by the rates for other items in the Bill of Quantities and will not be paid for separately by the Procuring Entity. An item not listed in the priced Bill of Quantities shall be assumed to be not included in the Tender, and provided that the Tender is determined substantially responsive notwithstanding this omission, the average price of the item quoted by substantially responsive Tenderers will be added to the Tender price and the equivalent total cost of the Tender so determined will be used for price comparison.
+14.3 The price to be quoted in the Form of Tender, in accordance with ITT 12.1, shall be the total price of the Tender, including any discounts offered.
+14.4 The Tenderer shall quote any discounts and the methodology for their application in the Form of Tender, in accordance with ITT 12.1.
+14.5 It will be specified in the TDS if the rates and prices quoted by the Tenderer are or are not subject to adjustment during the performance of the Contract in accordance with the provisions of the Conditions of Contract, except in cases where the contract is subject to fluctuations and adjustments, not fixed price. In such a case, the Tenderer shall furnish the indices and weightings for the price adjustment formulae in the Schedule of Adjustment Data and the Procuring Entity may require the Tenderer to justify its proposed indices and weightings.
+14.6 Where tenders are being invited for individual lots (contracts)or for any combination of lots (packages), tenderers wishing to offer discounts for the award of more than one Contract shall specify in their Tender the price reductions applicable to each package, or alternatively, to individual Contracts within the package.
+Discounts shall be submitted in accordance with ITT 14.4, provided the Tenders for all lots (contracts) are opened at the same time.
+14.7 All duties, taxes, and other levies payable by the Contractor under the Contract, or for any other cause, as of the date 30 days prior to the deadline for submission of Tenders, shall be included in the rates and prices and the total Tender Price submitted by the Tenderer.
+15.0 Currencies of Tender and Payment
+15.1 The currency(ies) of the Tender and the currency(ies) of payments shall be the same.
+15.2 Tenderers shall quote entirely in Kenya Shillings. The unit rates and the prices shall be quoted by the Tenderer in the Bill of Quantities, entirely in Kenya shillings.
+a) A Tenderer expecting to incur expenditures in other currencies for inputs to the Works supplied from outside Kenya (referred to as “the foreign currency requirements”) shall (if so allowed in the TDS) indicate in the Appendix to Tender the percentage(s) of the Tender Price (excluding Provisional Sums), needed by the Tenderer for the payment of such foreign currency requirements, limited to no more than two foreign currencies.
+b) The rates of exchange to be used by the Tenderer in arriving at the local currency equivalent and the percentage(s) mentioned in (a) above shall be specified by the Tenderer in the Appendix to Tender and shall be based on the exchange rate provided by the Central Bank of Kenya on the date 30 days prior to the actual date of tender opening. Such exchange rate shall apply for all foreign payments under the Contract.
+15.3 Tenderers may be required by the Procuring Entity to justify, to the Procuring Entity's satisfaction, their local and foreign currency requirements, and to substantiate that the amounts included in the unit rates and prices and shown in the Schedule of Adjustment Data in the Appendix to Tender are reasonable, in which case a detailed breakdown of the foreign currency requirements shall be provided by Tenderers.
+16.0 Documents Comprising the Technical Proposal The Tenderer shall furnish a technical proposal including a statement of work methods, equipment, personnel, schedule and any other information as stipulated in Section IV, Tender Forms, insufficient detail to demonstrate the adequacy of the Tenderer's proposal to meet the work's requirements and the completion time.
+17.0 Documents Establishing the Eligibility and Qualifications of the Tenderer
+17.1 Tenderers shall complete the Form of Tender, included in Section IV, Tender Forms, to establish Tenderer's eligibility in accordance with ITT 4.
+17.2 In accordance with Section III, Evaluation and Qualification Criteria, to establish its qualifications to perform the Contract the Tenderer shall provide the information requested in the corresponding information sheets included in Section IV, Tender Forms.
+17.3 If a margin of preference applies as specified in accordance with ITT 33.1, nation al tenderers, individually or in joint ventures, applying for eligibility for national preference shall supply all information required to satisfy the criteria for eligibility specified in accordance with ITT 33.1.
+17.4 Tenderers shall be asked to provide, as part of the data for qualification, such information, including details of ownership, as shall be required to determine whether, according to the classification established by the Procuring Entity, a particular contractor or group of contractors qualifies for a margin of preference. Further the information will enable the Procuring Entity identify any actual or potential conflict of interest in relation to the procurement and/or contract management processes, or a possibility of collusion between tenderers, and thereby help to prevent any corrupt influence in relation to the procurement process or contract management.
+17.5 The purpose of the information described in ITT 17.4 above overrides any claims to confidentiality which a tenderer may have. There can be no circumstances in which it would be justified for a tenderer to keep information relating to its ownership and control confidential where it is tendering to undertake public sector work and receive public sector funds. Thus, confidentiality will not be accepted by the Procuring Entity as a justification for a Tenderer's failure to disclose, or failure to provide required information on its ownership and control.
+17.6 The Tenderer shall provide further documentary proof, information or authorizations that the Procuring Entity may request in relation to owner ship and control which in formation on any changes to the information which was provided by the tenderer under ITT 6.4. The obligations to require this information shall continue for the duration Of the procurement process and contract performance and after completion of the contract, if any change to the information previously provided may reveal a conflict of interest in relation to the award or management of the contract.
+17.7 All information provided by the tenderer pursuant to these requirements must be complete, current and accurate as at the date of provision to the Procuring Entity. In submitting the information required pursuant to these requirements, the Tenderer shall warrant that the information submitted is complete, current and accurate as at the date of submission to the Procuring Entity.
+17.8 If a tenderer fails to submit the information required by these requirements, its tender will be rejected.
+Similarly, if the Procuring Entity is unable, after taking reasonable steps, to verify to a reasonable degree the information submitted by a tenderer pursuant to these requirements, then the tender will be rejected.
+17.9 If information submitted by a tenderer pursuant to these requirements, or obtained by the Procuring Entity (whether through its own enquiries, through notification by the public or otherwise), shows any conflict of interest which could materially and improperly benefit the tenderer in relation to the procurement or contract management process, then:
+i) If the procurement process is still ongoing, the tenderer will be disqualified from the procurement process,
+ii) if the contract has been awarded to that tenderer, the contract award will be set as depending the outcome of (iii), iii) the tenderer will be referred to the relevant law enforcement authorities for investigation of whether the tenderer or any other person shave committed any criminal offence.
+17.10 If a tenderer submits information pursuant to these requirements that is in complete, in accurate or out-of-date, or attempts to obstruct the verification process, then the consequences ITT 17.8 will ensue unless the tenderer can show to the reasonable satisfaction of the Procuring Entity that any such act was not material, or was due to genuine error which was not attributable to the intentional act, negligence or recklessness of the tender.
+18.0 Period of Validity of Tenders
+18.1. Tenders shall remain valid for the Tender Validity period specified in the TDS. The Tender Validity period starts from the date fixed for the Tender submission deadline (as prescribed by the Procuring Entity in accordance with ITT 22). At ender valid for a shorter period shall be rejected by the Procuring Entity as non-responsive.
+18.2 In exceptional circumstances, prior to the expiration of the Tender validity period, the Procuring Entity may requestTendererstoextendtheperiodofvalidityoftheirTenders.Therequestandtheresponsesshallbemadein writing. If a Tender Security is requested in accordance with ITT 19, it shall also be extended for thirty (30) days beyond the deadline of the extended validity period. A Tenderer may refuse the request without forfeiting its Tendersecurity.ATenderergrantingtherequestshallnotberequiredorpermittedtomodifyitsTender.
+19.0 Tender Security
+19.1 The Tenderer shall furnish as part of its Tender, either a Tender-Securing Declaration or a Tender Security as specified in the TDS, in original form and, in the case of a Tender Security, in the amount and currency specified in the TDS. A Tender-Securing Declaration shall use the form included in Section IV, Tender Forms.
+19.2 If a Tender Security is specified pursuant to ITT 19.1, the Tender Security shall be a demand guarantee in any of the following forms at the Tenderer's option:
+I) cash;
+ii) a bank guarantee;
+iii) a guarantee by an insurance company registered and licensed by the Insurance Regulatory Authority listed by the Authority;
+(iv) a guarantee issued by a financial institution approved and licensed by the Central Bank of Kenya, from a reputable source, and an eligible country.
+19.3 If an unconditional bank guarantee is issued by a bank located outside Kenya, the issuing bank shall have a correspondent bank located in Kenya to make it enforceable. The Tender Security shall be valid for thirty (30) days beyond the original validity period of the Tender, or beyond any period of extension if requested under ITT 18.2.
+19.4 If a Tender Security or Tender-Securing Declaration is specified pursuant to ITT 19.1, any Tender not accompanied by a substantially responsive Tender Security or Tender-Securing Declaration shall be rejected by the Procuring Entity as non-responsive.
+19.5 If a Tender Security is specified pursuant to ITT 19.1, the Tender Security of unsuccessful Tenderers shall be returned as promptly as possible upon the successful Tenderer's signing the Contract and furnishing the Performance Security and any other documents required in the TDS. The Procuring Entity shall also promptly return the tender security to the tenderers where the procurement proceedings are terminated, all tenders were determined non-responsive or a bidder declines to extend tender validity period.
+19.6 The Tender Security of the successful Tenderer shall be returned as promptly as possible once the successful Tenderer has signed the Contract and furnished the required Performance Security, and any other documents required in the TDS.
+19.7 The Tender Security may be forfeited or the Tender-Securing Declaration executed:
+a) if a Tenderer withdraws its Tender during the period of Tender validity specified by the Tenderer on the Form of Tender, or any extension there to provided by the Tenderer; or
+b) if the successful Tenderer fails to: -
+i) sign the Contract in accordance with ITT47; or
+ii) furnish a Performance Security and if required in the TDS, and any other documents required in the TDS.
+19.8 Where tender securing declaration is executed, the Procuring Entity shall recommend to the PPRA to debars the Tenderer from participating in public procurement as provided in the law.
+19.9 The Tender Security or the Tender-Securing Declaration of a JV shall be in the name of the JV that submits the Tender. If the JV has not been legally constituted into a legally enforceable JV at the time of tendering, the Tender Security or the Tender-Securing Declaration shall be in the names of all future members as named in the letter of intent referred to in ITT 4.1 and ITT 11.2.
+19.10 A tenderer shall not issue a tender security to guarantee itself.
+20.0 Format and Signing of Tender
+20.1 The Tenderer shall prepare one original of the documents comprising the Tender as described in ITT 11 and clearly mark it “ORIGINAL.” Alternative Tenders, if permitted in accordance with ITT 13, shall be clearly marked “ALTERNATIVE.” In addition, the Tenderer shall submit copies of the Tender, in the number specified in the TDS and clearly mark them “COPY.” In the event of any discrepancy between the original and the copies, the original shall prevail.
+20.2 Tenderers shall mark as “CONFIDENTIAL” all information in their Tenders which is confidential to their business. This may include proprietary information, trade secrets, or commercial or financially sensitive information.
+20.3 The original and all copies of the Tender shall be typed or written in indelible ink and shall be signed by a person duly authorized to sign on behalf of the Tenderer. This authorization shall consist of a written confirmation as specified in the TDS and shall be attached to the Tender. The name and position held by each person signing the authorization must be typed or printed below the signature. All pages of the Tender where entries or amendments have been made shall be signed or initialed by the person signing the Tender.
+20.4 In case the Tenderer is a JV, the Tender shall be signed by an authorized representative of the JV on behalf of the JV, and so as to be legally binding on all the members as evidenced by a power of attorney signed by their legally authorized representatives.
+20.5 Any inter-lineation, erasures, or overwriting shall be valid only if they are signed or initialed by the person signing the Tender.
+D. SUBMISSION AND OPENING OF TENDERS
+21.0 Sealing and Marking of Tenders
+21.1 The Tenderer shall deliver the Tender in a single sealed envelope, or in a single sealed package, or in a single sealed container bearing the name and Reference number of the Tender, addressed to the Procuring Entity and a warning not to open before the time and date for Tender opening date. Within the single envelope, package or container, the Tenderer shall place the following separate, sealed envelopes:
+a) in an envelope or package or container marked “ORIGINAL”, all documents comprising the Tender, as described in ITT 11; and
+b) in an envelope or package or container marked “COPIES”, all required copies of the Tender; and
+c) if alternative Tenders are permitted in accordance with ITT 13, and if relevant:
+i) in an envelope or package or container marked “ORIGINAL –ALTERNATIVE TENDER”, the alternative Tender; and
+ii) in the envelope or package or container marked “COPIES- ALTERNATIVE TENDER”, all required copies of the alternative Tender.
+The inner envelopes or packages or containers shall:
+a) bear the name and address of the Procuring Entity,
+b) bear the name and address of the Tenderer; and
+c) bear the name and Reference number of the Tender.
+21.2 If an envelope or package or container is not sealed and marked as required, the Procuring Entity will assume no responsibility for the misplacement or premature opening of the Tender. Tenders misplaced or opened prematurely will not be accepted.
+22.0 Deadline for Submission of Tenders
+22.1 Tenders must be received by the Procuring Entity at the address specified in the TDS and no later than the date and time also specified in the TDS. When so specified in the TDS, tenderers shall have the option of submitting their Tenders electronically. Tenderers submitting Tenders electronically shall follow the electronic Tender submission procedures specified in the TDS.
+22.2 The Procuring Entity may, at its discretion, extend the deadline for the submission of Tenders by amending the Tender Documents in accordance with ITT 8, in which case all rights and obligations of the Procuring Entity and Tenderers previously subject to the deadline shall thereafter be subject to the deadline as extended.
+23.0 Late Tenders
+The Procuring Entity shall not consider any Tender that arrives after the deadline for submission of tenders, in accordance with ITT 22. Any Tender received by the Procuring Entity after the deadline for submission of Tenders shall be declared late, rejected, and returned unopened to the Tenderer.
+24.0 Withdrawal, Substitution, and Modification of Tenders
+24.1 A Tenderer may withdraw, substitute, or modify its Tender after it has been submitted by sending a written notice, duly signed by an authorized representative, and shall include a copy of the authorization in accordance with ITT 20.3, (except that withdrawal notices do not require copies). The corresponding substitution or modification of the Tender must accompany the respective written notice. All notices must be:
+a) prepared and submitted in accordance with ITT 20 and ITT 21 (except that withdrawals notices do not require copies), and in addition, the respective envelopes shall be clearly marked “WITHDRAWAL,” “SUBSTITUTION,” “MODIFICATION;” and
+b) received by the Procuring Entity prior to the deadline prescribed for submission of Tenders, in accordance with ITT 22.
+24.2 Tenders requested to be withdrawn in accordance with ITT 24.1 shall be returned unopened to the Tenderers.
+24.3 No Tender may be withdrawn, substituted, or modified in the interval between the deadline for submission of Tenders and the expiration of the period of Tender validity specified by the Tenderer on the Form of Tender or any extension thereof.
+25. Tender Opening
+25.1 Except in the cases specified in ITT 23 and ITT 24.2, the Procuring Entity shall publicly open and read out all Tenders received by the deadline, at the date, time and place specified in the TDS, in the presence of Tenderers' designated representatives who chooses to attend. Any specific electronic Tender opening procedures required if electronic Tendering is permitted in accordance with ITT 22.1, shall be as specified in the TDS.
+25.2 First, envelopes marked “WITHDRAWAL” shall be opened and read out and the envelopes with the corresponding Tender shall not be opened but returned to the Tenderer. No Tender withdrawal shall be permitted unless the corresponding withdrawal notice contains a valid authorization to request the withdrawal and is read out at Tender opening.
+25.3 Next, envelopes marked “SUBSTITUTION” shall be opened and read out and exchanged with the corresponding Tender being substituted, and the substituted Tender shall not be opened, but returned to the Tenderer. No Tender substitution shall be permitted unless the corresponding substitution notice contains a valid authorization to request the substitution and is read out at Tender opening.
+25.4 Next, envelopes marked “MODIFICATION” shall be opened and read out with the corresponding Tender. No Tender modification shall be permitted unless the corresponding modification notice contains a valid authorizationtorequestthemodificationandisreadoutatTenderopening.
+25.5 Next, all remaining envelopes shall be opened one at a time, reading out: the name of the Tenderer and whether there is a modification; the total Tender Price, per lot (contract) if applicable, including any discounts and alternative Tenders; the presence or absence of a Tender Security or Tender-Securing Declaration, if required;
+and any other details as the Procuring Entity may consider appropriate.
+25.6 Only Tenders, alternative Tenders and discounts that are opened and read out at Tender opening shall be considered further for evaluation. The Form of Tender and pages of the Bill of Quantities (to be decided on by the tender opening committee) are to be initialed by the members of the tender opening committee attending the opening.
+25.7 At the Tender Opening, the Procuring Entity’s hall neither discuss the merits of any Tender nor reject any Tender (except for late Tenders, in accordance with ITT 23.1).
+25.8 The Procuring Entity shall prepare minutes of the Tender Opening that shall include, as a minimum: -
+a) the name of the Tenderer and whether there is a withdrawal, substitution, or modification;
+b) the Tender Price, per lot (contract) if applicable, including any discounts;
+c) any alternative Tenders;
+d) the presence or absence of a Tender Security, if new as required;
+e) number of pages of each tender document submitted.
+25.9 The Tenderers' representatives who are present shall be requested to sign the minutes. The omission of a Tenderer's signature on the minutes shall not invalidate the contents and effect of the minutes. A copy of the tender opening register shall be distributed to all Tenderers.
+E. EVALUATION AND COMPARISON OF TENDERS
+26. Confidentiality
+26.1 Information relating to the evaluation of Tenders and recommendation of contract award shall not be disclosed to Tenderers or any other persons not officially concerned with the Tender process until information on Intention to Award the Contract is transmitted to all Tenderers in accordance with ITT 43.
+26.2 Any effort by a Tenderer to influence the Procuring Entity in the evaluation of the Tenders or Contract award decisions may result in the rejection of its tender.
+26.3 Notwithstanding ITT 26.2, from the time of tender opening to the time of contract award, if a tenderer wishes to contact the Procuring Entity on any matter related to the tendering process, it shall do so in writing.
+27.0 Clarification of Tenders
+27.1 To assist in the examination, evaluation, and comparison of the tenders, and qualification of the tenderers, the Procuring Entity may, at its discretion, ask any tenderer for a clarification of its tender, given a reasonable time for a response. Any clarification submitted by a tenderer that is not in response to a request by the Procuring Entity shall not be considered. The Procuring Entity's request for clarification and the response shall be in writing. No change, including any voluntary increase or decrease, in the prices or substance of the tender shall be sought, offered, or permitted, except to confirm the correction of arithmetic errors discovered by the Procuring Entity in the evaluation of the tenders, in accordance with ITT 31.
+27.2 If a tenderer does not provide clarifications of its tender by the date and time set in the Procuring Entity's request for clarification, its Tender may be rejected.
+28.0 Deviations, Reservations, and Omissions
+28.1 During the evaluation of tenders, the following definitions apply: -
+a) “Deviation” is a departure from the requirements specified in the tender document;
+b) “Reservation” is the setting of limiting conditions or withholding from complete acceptance of the requirements specified in the tender document; and
+c) “Omission” is the failure to submit part or all of the information or documentation required in the Tender document.
+29.0 Determination of Responsiveness
+29.1 The Procuring Entity's determination of a Tender's responsiveness is to be based on the contents of the tender itself, as defined in ITT 11.
+29.2 A substantially responsive Tender is one that meets the requirements of the Tender document without material deviation, reservation, or omission. A material deviation, reservation, or omission is one that, if accepted, would:
+a) Affect in any substantial way the scope, quality, or performance of the Works specified in the Contract;
+b) limit in any substantial way, inconsistent with the tender document, the Procuring Entity's rights or the tenderer's obligations under the proposed contract;
+c) if rectified, would unfairly affect the competitive position of other tenderers presenting substantially responsive tenders.
+29.3 The Procuring Entity shall examine the technical aspects of the tender submitted in accordance with ITT 16, to confirm that all requirements of Section VII, Works' Requirements have been met without any material deviation, reservation or omission.
+29.4 If a tender is not substantially responsive to the requirements of the tender document, it shall be rejected by the Procuring Entity and may not subsequently be made responsive by correction of the material deviation, reservation, or omission.
+30.0 Non-material Non-conformities
+30.1 Provided that a tender is substantially responsive, the Procuring Entity may waive any non-conformities in the tender.
+30.2 Provided that a Tender is substantially responsive, the Procuring Entity may request that the tenderer submit the necessary information or documentation, within a reasonable period of time, to rectify non-material nonconformities in the tender related to documentation requirements. Requesting information or documentation on such non-conformities shall not be related to any aspect of the price of the tender. Failure of the tenderer to comply with the request may result in the rejection of its tender.
+30.3 Provided that a tender is substantially responsive, the Procuring Entity shall rectify quantifiable non-material non-conformities related to the Tender Price. To this effect, the Tender Price shall be adjusted, for comparison purposes only, to reflect the price of a missing or non-conforming item or component in the manner specified in the TDS.
+31.0 Arithmetical Errors
+31.1 The tender sum as submitted and read out during the tender opening shall be absolute and final and shall not be the subject of correction, adjustment or amendment in any way by any person or entity.
+31.2 Provided that the Tender is substantially responsive, the Procuring Entity shall handle errors on the following basis: -
+a) Any error detected if considered a major deviation that affects the substance of the tender, shall lead to disqualification of the tender as non-responsive.
+b) Any errors in the submitted tender arising from a miscalculation of unit price, quantity, subtotal and total bid price shall be considered as a major deviation that affects the substance of the tender and shall lead to disqualification of the tender as non-responsive. and
+c) if there is a discrepancy between words and figures, the amount in words shall prevail
+31.3 Tenderers shall be notified of any error detected in their bid during the notification of award.
+32.0 Conversion to Single Currency
+For evaluation and comparison purposes, the currency(ies) of the Tender shall be converted in to a single currency as specified in the TDS.
+33.0 Margin of Preference and Reservations
+33.1 A margin of preference may be allowed only when the contract is open to international competitive tendering where foreign contractors are expected to participate in the tendering process and where the contract exceeds the value/threshold specified in the Regulations.
+33.2 A margin of preference shall not be allowed unless it is specified so in the TDS.
+33.3 Contracts procured on basis of international competitive tendering shall not be subject to reservations exclusive to specific groups as provided in ITT 33.4.
+33.4 Where it is intended to reserve a contract to a specific group of businesses (these groups are Small and Medium Enterprises, Women Enterprises, Youth Enterprises and Enterprises of persons living with disability, as the case may be), and who are appropriately registered as such by the authority to be specified in the TDS, a procuring entity shall ensure that the invitation to tender specifically indicates that only businesses or firms belonging to the specified group are eligible to tender. No tender shall be reserved to more than one group. If not so stated in the Invitation to Tender and in the Tender documents, the invitation to tender will be open to all interested tenderers.
+34.0 Nominated Subcontractors
+34.1 Unless otherwise stated in the TDS, the Procuring Entity does not intend to execute any specific elements of the Works by subcontractors selected/nominated by the Procuring Entity. In case the Procuring Entity nominates a subcontractor, the subcontract agreement shall be signed by the Subcontractor and the Procuring Entity. The main contract shall specify the working arrangements between the main contractor and the nominated subcontractor.
+34.2 Tenderers may propose sub-contracting up to the percentage of total value of contracts or the volume of works as specified in the TDS. Subcontractors proposed by the Tenderer shall be fully qualified for their parts of the Works.
+34.3 Domestic subcontractor's qualifications shall not be used by the Tenderer to qualify for the Works unless their specialized parts of the Works were previously designated so by the Procuring Entity in the TDS a scan be met by subcontractors referred to hereafter as 'Specialized Subcontractors', in which case, the qualifications of the Specialized Subcontractors proposed by the Tenderer may be added to the qualifications of the Tenderer.
+35. Evaluation of Tenders
+35.1 The Procuring Entity shall use the criteria and methodologies listed in this ITT and Section III, Evaluation and Qualification Criteria No other evaluation criteria or methodologies shall be permitted. By applying the criteria and methodologies the Procuring Entity shall determine the Lowest Evaluated Tender in accordance with ITT 40.
+35.2 To evaluate a Tender, the Procuring Entity shall consider the following:
+a) Price adjustment in accordance with ITT 31.1 (iii); excluding provisional sums and contingencies, if any, but including Daywork items, where priced competitively;
+b) price adjustment due to discounts offered in accordance with ITT 14.4;
+c) converting the amount resulting from applying (a) and (b) above, if relevant, to a single currency in accordance with ITT 32;
+d) price adjustment due to quantifiable non-material non-conformities in accordance with ITT 30.3; and
+e) any additional evaluation factors specified in the TDS and Section III, Evaluation and Qualification Criteria.
+35.3 The estimated effect of the price adjustment provisions of the Conditions of Contract, applied over the period of execution of the Contract, shall not be considered in Tender evaluation.
+35.4 Where the tender involves multiple lots or contracts, the tenderer will be allowed to tender for one or more lots (contracts). Each lot or contract will be evaluated in accordance with ITT 35.2. The methodology to determine the lowest evaluated tenderer or tenderers base done lot (contract) or based on a combination of lots (contracts), will be specified in Section III, Evaluation and Qualification Criteria. In the case of multiple lots or contracts, tenderer will be will be required to prepare the Eligibility and Qualification Criteria Form for each Lot.
+36.0 Comparison of tenders
+The Procuring Entity shall compare the evaluated costs of all substantially responsive Tenders established in accordance with ITT 35.2 to determine the Tender that has the lowest evaluated cost.
+37.0 Abnormally low tenders and abnormally high tenders Abnormally Low Tenders
+37.1 An Abnormally Low Tender is one where the Tender price, in combination with other elements of the Tender, appears so low that it raises material concerns as to the capability of the Tenderer in regards to the Tenderer's ability to perform the Contract for the offered Tender Price or that genuine competition between Tenderers is compromised.
+37.2 In the event of identification of a potentially Abnormally Low Tender, the Procuring Entity shall seek written clarifications from the Tenderer, including detailed price analyses of its Tender price in relation to the subject matter of the contract, scope, proposed methodology, schedule, allocation of risks and responsibilities and any other requirements of the Tender document.
+37.3 After evaluation of the price analyses, in the event that the Procuring Entity determines that the Tenderer has failed to demonstrate its capability to perform the Contract for the offered Tender Price, the Procuring Entity shall reject the Tender.
+Abnormally high tenders
+37.4 An abnormally high tender price is one where the tender price, in combination with other constituent elements of the Tender, appears unreasonably too high to the extent that the Procuring Entity is concerned that it (the Procuring Entity) may not be getting value for money or it may be paying too high a price for the contract compared with market prices or that genuine competition between Tenderers is compromised.
+37.5 Incase of a nab normally high price, the Procuring Entity shall make a survey of the market prices, check if the estimated cost of the contract is correct and review the Tender Documents to check if the specifications, scope of work and conditions of contract are contributory to the abnormally high tenders. The Procuring Entity may also seek written clarification from the tenderer on the reason for the high tender price. The Procuring Entity shall proceed as follows:
+i) If the tender price is abnormally high based on wrong estimated cost of the contract, the Procuring Entity may accept or not accept the tender depending on the Procuring Entity's budget considerations.
+ii) If specifications, scope of work and/or conditions of contract are contributory to the abnormally high tender prices, the Procuring Entity shall reject all tenders and may retender for the contract based on revised estimates, specifications, scope of work and conditions of contract, as the case may be.
+37.6 If the Procuring Entity determines that the Tender Price is abnormally too high because genuine competition between tenderers is compromised (often due to collusion, corruption or other manipulations), the Procuring Entity shall reject all Tenders and shall institute or cause competent Government Agencies to institute an investigation on the cause of the compromise, before retendering.
+38.0 Unbalanced and/ or front-loaded tenders
+38.1 If in the Procuring Entity's opinion, the Tender that is evaluated as the lowest evaluated price is seriously unbalanced and/or frontloaded, the Procuring Entity may require the Tenderer to provide written clarifications.
+Clarifications may include detailed price analyses to demonstrate the consistency of the tender prices with the scope of works, proposed methodology, schedule and any other requirements of the Tender document.
+38.2 After the evaluation of the information and detailed price analyses presented by the Tenderer, the Procuring Entity may as appropriate:
+a) accept the Tender;
+b) require that the total amount of the Performance Security be increased at the expense of the Tenderer to a level not exceeding a 30% of the Contract Price;
+c) agree on a payment mode that eliminates the inherent risk of the Procuring Entity paying too much for undelivered works;
+d) reject the Tender,
+39.0 Qualifications of the tenderer
+39.1 The Procuring Entity shall determine to its satisfaction whether the eligible Tenderer that is selected as having submitted the lowest evaluated cost and substantially responsive Tender, meets the qualifying criteria specified in Section III, Evaluation and Qualification Criteria.
+39.2 The determination shall be based upon an examination of the documentary evidence of the Tenderer's qualifications submitted by the Tenderer, pursuant to ITT 17. The determination shall not take into consideration the qualifications of other firms such as the Tenderer's subsidiaries, parent entities, affiliates, subcontractors (other than Specialized Sub-contractors if permitted in the Tender document), or any other firm(s) different from the Tenderer.
+39.3 An affirmative determination shall be a prerequisite for award of the Contract to the Tenderer. A negative determination shall result in disqualification of the Tender, in which event the Procuring Entity shall proceed to the Tenderer who offers a substantially responsive Tender with the next lowest evaluated price to make a similar determination of that Tenderer's qualifications to perform satisfactorily.
+40.0 Lowest evaluated tender
+Having compared the evaluated prices of Tenders, the Procuring Entity shall determine the Lowest Evaluated Tender. The Lowest Evaluated Tender is the Tender of the Tenderer that meets the Qualification Criteria and whose Tender has been determined to be:
+a) Most responsive to the Tender document; and
+b) the lowest evaluated price.
+41.0 Procuring entity's right to accept any tender, and to reject any or all tenders.
+The Procuring Entity reserves the right to accept or reject any Tender and to annul the Tender process and reject all Tenders at any time prior to Contract Award, without there by incurring any liability to Tenderers. Incase of annulment, all Tenders submitted and specifically, Tender securities, shall be promptly returned to the Tenderers.
+F. AWARD OF CONTRACT
+42.0 Award criteria
+The Procuring Entity shall award the Contract to the successful tenderer whose tender has been determined to be the Lowest Evaluated Tender.
+43.0 Notice of Intention to Enter into a Contract/Notification of Award Upon award of the contract and Prior to the expiry of the Tender Validity Period the Procuring Entity shall issue a Notification of Intention to Enter into a Contract/Notification of award to all tenderers which shall contain, at a minimum, the following information:
+a) the name and address of the Tenderer submitting the successful tender;
+b) the Contract price of the successful tender;
+c) a statement of the reason(s) the tender of the unsuccessful tenderer to whom the letter is addressed was unsuccessful, unless the price information in (c) above already reveals the reason;
+d) the expiry date of the Standstill Period; and
+e) instruction son how to request a debriefing and/ or submit a complaint during the stand still period;
+44.0 Stand still Period
+44.1 The Contract shall not be signed earlier than the expiry of a Standstill Period of 14 days to allow any dissatisfied tender to launch a complaint. Where only one Tender is submitted, the Standstill Period shall not apply.
+44.2 Where a Standstill Period applies, it shall commence when the Procuring Entity has transmitted to each Tenderer the Notification of Intention to Enter into a Contract with the successful Tenderer.
+45.0 Debriefing by The Procuring Entity
+45.1 On receipt of the Procuring Entity's Notification of Intention to Enter into a Contract referred to in ITT 43, an unsuccessful tenderer may make a written request to the Procuring Entity for a debriefing on specific issues or concerns regarding their tender. The Procuring Entity shall provide the debriefing within five days of receipt of the request.
+45.2 Debriefings of unsuccessful Tenderers may be done in writing or verbally. The Tenderer shall bear its own costs of attending such a debriefing meeting.
+46.0 Letter of Award
+Prior to the expiry of the Tender Validity Period and upon expiry of the Standstill Period specified in ITT 42.1, upon addressing a complaint that has been filed with in the Standstill Period, the Procuring Entity shall transmit the Letter of Award to the successful Tenderer. The letter of award shall request the successful tenderer to furnish the Performance Security within 21 days of the date of the letter.
+47.0 Signing of Contract
+47.1 Upon the expiry of the fourteen days of the Notification of Intention to enter in to contract and upon the parties meeting their respective statutory requirements, the Procuring Entity shall send the successful Tenderer the Contract Agreement.
+47.2 Within fourteen (14) days of receipt of the Contract Agreement, the successful Tenderer shall sign, date, and return it to the Procuring Entity.
+47.3 The written contract shall be entered into within the period specified in the notification of award and before expiry of the tender validity period.
+48.0 Performance Security
+48.1 Within twenty-one (21) days of the receipt of the Letter of Award from the Procuring Entity, the successful Tenderer shall furnish the Performance Security and, any other documents required in the TDS, in accordance with the General Conditions of Contract, subject to ITT 38.2 (b), using the Performance Security and other Forms included in Section X, Contract Forms, or another form acceptable to the Procuring Entity. A foreign institution providing a bank guarantee shall have a correspondent financial institution located in Kenya, unless the Procuring Entity has agreed in writing that a correspondent bank is not required.
+48.2 Failure of the successful Tenderer to submit the above-mentioned Performance Security and other documents required in the TDS or sign the Contract shall constitute sufficient grounds for the annulment of the award and forfeiture of the Tender Security. In that event the Procuring Entity may award the Contract to the Tenderer offering the next Best Evaluated Tender.
+48.3 Performance security shall not be required for contracts estimated to cost less than the amount specified inthe Regulations.
+49.0 Publication of Procurement Contract
+Within fourteen days after signing the contract, the Procuring Entity shall publish the awarded contract at its notice boards and websites; and on the Website of the Authority. At the minimum, the notice shall contain the following information:
+a) name and address of the Procuring Entity;
+b) name and reference number of the contract being awarded, a summary of its scope and the selection method used;
+c) the name of the successful Tenderer, the final total contract price, the contract duration;
+d) dates of signature, commencement and completion of contract;
+e) names of all Tenderers that submitted Tenders, and their Tender prices as readout at Tender opening.
+50.0 Procurement related Complaint
+The procedures for making Procurement-related Complaints are as specified in the TDS.
+The name of the contract is: SUPPLY, DELIVERY, INSTALLATION, TESTING AND COMMISSIONING OF LIFT SUB-CONTRACT FOR THE PROPOSED LIBRARY.
+The reference number of the contract is: SEE COVER PAGE AND INVITATION TO TENDER The information made available on competing firms is as follows: NOT APPLICABLE The firms that provided consulting services for the contract being tendered for are: JKUATES LTD Maximum number of members in the Joint Venture (JV) shall be: 2 (TWO) I B. Contents of Tender Document ITT 7.1
+(i) The Tenderer will submit any request for clarifications in writing at the Address procurement@karu.ac.ke, or P.O. Box 1957-10101 Karatina, or Hand delivered to the Procurement Department, Main Campus, Kagochi, Karatina To reach the Procuring Entity not later than: 5 days before tender opening
+(ii) The Procuring Entity shall publish its response at the website:
+www.karu.ac.ke/www.tenders.go.ke _
+ITT
+7.2
+(A) A pre-arranged pretender site visit shall not take place at the following date, time and place:
+Date:---N/A------- Time:--------- Place:---------
+(B) Pre-Tender meeting shall not take place at the following date, time and place:
+Date:---N/A---- Time:---------- Place:
+ITT
+7.3
+The Tenderer will submit any questions in writing, to reach the Procuring Entity not later than N/A before the meeting.
+ITT
+7.5
+The Procuring Entity's website where Minutes of the pre-Tender meeting and the pre-arranged pretender will be published is: www.karu.ac.ke _ ITT 9.1 For Clarification of Tender purposes, for obtaining further information and for purchasing tender documents, the Procuring Entity's address is:
+(1) Name of Procuring Entity: Karatina University
+(2) (2) Physical address for hand Courier Delivery to an office or Tender Box (City, Street, Building, Floor Number and Room): Procurement Department, Main Campus, Kagochi, Karatina
+(3) Postal Address: P.O. BOX 1957-10101 Karatina
+(4) Insert name, telephone number and e-mail address of the officer to be contacted: Head of Procurement, Tel: 0729721200, Email: procurement@karu.ac.ke I C. Preparation of Tenders ITT 11.1 (h) The Tenderer shall submit the following additional documents in its Tender: [list any additional document not already listed in ITT I I.I that must be submitted with the Tender. The list of additional documents should include the following: All other documents required under “Evaluation and pre-qualification criteria” section ITT 13.1 Alternative Tenders shall not be considered.
+ITT
+13.2
+Alternative times for completion shall not be permitted.
+ITT
+13.4
+Alternative technical solutions shall not be permitted.
+ITT
+14.5
+The prices quoted by the Tenderer shall be: fixed I ITT 15.2 (a) Foreign currency requirements are not allowed.
+ITT 18.1 The Tender validity period shall be 120 days.
+ITT 18.3 N/A
+ITT 19.1 Tender shall provide a Tender Security. The type of Tender security shall be a Bond in the amount of Kenya shillings 100,000.00 as described in ITT ITT 20.1 In addition to the original of the Tender, the number of copies is: 1 copy of the original ITT 20.3 The written confirmation of authorization to sign on behalf of the Tenderer shall consist of:
+Power of attorney
+D. Submission and Opening of Tenders
+ITT 22.1 (A) For Tender submission purposes only, the Procuring Entity's address is:
+VICE CHANCELLOR,
+KARATINA UNIVERSITY,
+P.O. BOX 1957-10101
+KARATINA.
+Bid document to be deposited in the Tender Box located at the Administration Block at the Main Campus Kagochi - Karatina.
+Bulky tenders to be delivered to the Procurement Office at Main campus Kagochi Karatina for registration.
+(1) Date and time for submission of Tenders: 1st September,2021 at 12.00 noon EAT
+(2) Tenders shall not submit tenders electronically.
+ITT 25.1 The Tender opening shall take place at the time and the address for Opening of Tenders Provided below:
+KARATINA UNIVERSITY
+CONFRENCE HALL,
+MAIN CAMPUS, KAGOCI, KARATINA
+DATE AND TIME AS PER ITT 22.1 ABOVE
+ITT 25.1 If Tenderers are allowed to submit Tenders electronically, they shall follow the electronic tender submission procedures specified below [insert a description of the electronic Tender opening procedures}:
+N/A
+ITT25.5I The number of representatives of the Procuring Entity to sign is:2 _
+E. Evaluation, and Comparison of Tenders
+ITT 30.3 The adjustment shall be based on the average price of the item or ITT 33.2 A margin of preference shall not apply.
+ITT 33.4 The invitation to tender is extended to the following group that qualify for Reservations N/A ITT 34.1 At this time, the Procuring Entity does not intend to execute certain specific parts of the Works by subcontractors selected in advance.
+ITT 34.2 Contractor's may propose subcontracting: Maximum percentage of subcontracting permitted is: 10% of the total contract amount. Tenderers planning to subcontract more than 10% of total volume of work shall specify, in the Form of Tender, the activity (ies) or parts of the Works to be subcontracted along with complete details of the subcontractors and their qualification and experience.
+ITT 34.3 N/A
+ITT 35.2
+(d)
+Additional requirements apply. These are detailed in the evaluation criteria in Section III, Evaluation and Qualification Criteria.
+ITT 48.1 Other documents required in addition to the Performance Security are N/A ITT 49.1 The procedures for making a Procurement-related Complaint are detailed in the "Notice of Intention to Award the Contract" herein and are also available from the PPRA Website www.ppra.go.ke or emailcomplaints@ppra.go.ke.
+If a Tenderer wishes to make a Procurement-related Complaint, the Tenderer should submit its complaint following these procedures, in writing (by the quickest means available, that is either by hand delivery or email to:
+For the attention: The Vice Chancellor
+Title/position: Accounting Officer
+Procuring Entity: Karatina University
+Email address: vc@karu.ac.ke
+In summary, a Procurement-related Complaint may challenge any of the following (among others):
+(i) the terms of the Tender Documents; and
+(ii) the Procuring Entity's decision to award the contract.
+SECTION III - EVALUATION AND QUALIFICATION CRITERIA
+1.0 GENERAL PROVISIONS
+1.1 This section contains the criteria that the Employer shall use to evaluate tender and qualify tenderers. No other factors, methods or criteria shall be used other than specified in this tender document. The Tenderer shall provide all the information requested in the forms included in Section IV, Tendering Forms. The Procuring Entity shall use the Standard Tender Evaluation Document for Goods and Works for evaluating Tenders.
+1.2 Wherever a Tenderer is required to state a monetary amount, Tenderers should indicate the Kenya Shilling equivalent using the rate of exchange determined as follows:
+a) For construction turnover or financial data required for each year - Exchange rate prevailing on the last day of the respective calendar year (in which the amounts for that year is to be converted) was originally established.
+b) Value of single contract - Exchange rate prevailing on the date of the contract signature.
+(c) Exchange rates shall be taken from the publicly available source identified in the ITT 14.3. Any error in determining the exchange rates in the Tender may be corrected by the Procuring Entity.
+1.3 EVALUATION AND CONTRACT AWARD CRITERIA
+The Procuring Entity shall use the criteria and methodologies listed in this Section to evaluate tenders and arrive at the Lowest Evaluated Tender. The tender that(i) meets the qualification criteria, (ii) has been determined to be substantially responsive to the Tender Documents, and (iii) is determined to have the Lowest Evaluated Tender price shall be selected for award of contract.
+2.0 PRELIMINARY EXAMINATION FOR DETERMINATION OF
+RESPONSIVENESS Preliminary examination for Determination of Responsiveness The Procuring Entity will start by examining all tenders to ensure they meet in all respects the eligibility criteria and other mandatory requirements in the ITT, and that the tender is complete in all aspects in meeting the requirements provided for in the preliminary evaluation criteria outlined below. The Standard Tender Evaluation Report Document for Goods and Works for evaluating Tenders provides very clear guide on how to deal with review of these requirements. Tenders that do not pass the Preliminary Examination will be considered non- responsive and will not be considered further.
+Preliminary evaluation (Mandatory requirements) To be deemed as responsive, tenders shall be checked for the following mandatory requirements:
+Item Description Remark (×/√)
+1 Dully filled forms (Original):
+a) Form of tender,
+b) Confidential business questionnaire,
+c) Certificate of independent tender determination,
+d) Self-declaration forms SD1 and SD2 and
+e) Declaration and commitment to the code of ethics
+2 Bid security (Tender bond) of Kshs. One Hundred Thousand (Kshs 100,000.00) (Original) Valid for 150 days (days to start from tender closing date).
+3 Company certificate of registration or incorporation (Provide Copy)
+4 Current registration certificate and practicing license with National Construction Authority (NCA) as a contractor in Lift installations - Category 4, 3, 2 or 1. (Provide copies of Current NCA registration and practicing license)
+5 Valid tax compliance certificate (Copy)
+6 Dully filled and signed Statement of Compliance (Original)
+7 Power of attorney where the signatory is not a director (Copies)
+8 Current form CR12 (for companies) and identity documents (National ID’s or Passports) for the directors/proprietor (Copies)
+9 Manufacturers authorization form/letter, for the Lift being offered by the bidder (Copy)
+10 Compliance to EN81-20 and EN81-50 (Provide proof)
+11 All the pages in the tender document including all attachments must be serialized in the format of page of last page i.e 22 of 250 the document should also be book bound.
+CONCLUSIVE REMARK
+3.0 TENDER EVALUATION (ITT 35): NB – NOT APPLICABLE
+Price evaluation: in addition to the criteria listed in ITT 35.2 (a) – (d) the following criteria shall apply:
+(i) Alternative Completion Times, if permitted under ITT13.2, will be evaluated as follows:
+…………………………………………………………………
+(ii) Alternative Technical Solutions for specified parts of the Works, if permitted under ITT 13.4, will be evaluated as follows:……………………………………… (iii) Other Criteria; if permitted under ITT 35.2(j):
+…………………………………………………………………………………………………
+4.0 MULTIPLE CONTRACTS: NB – NOT APPLICABLE
+4.1 Multiple contracts will be permitted in accordance with ITT 35.4. Tenderers are evaluated on basis of Lots and a lowest evaluated tenderer identified for each Lot. The Procuring Entity will select one Option of the two Options listed below for award of Contracts.
+OPTION 1
+(i) If a tenderer wins only one Lot, the tenderer will be awarded a contract for that Lot, provided the tenderer meets the Eligibility and Qualification Criteria for that Lot.
+(ii) If a tenderer wins more than one Lot, the tender will be awarded a contract for all won Lots, provided the tenderer meets the aggregate Eligibility and Qualification Criteria for all the won Lots. The tenderer will be awarded only the combinations for which the tenderer qualifies and the others will be considered for award to second lowest the tenderers.
+OPTION2
+The Procuring Entity will consider all possible combinations of won Lots [contract(s)] and determine the combination with the lowest evaluated price. Tenders will then be awarded to the Tenderer or Tenderers in the combination provided the tenderer meets the aggregate Eligibility and Qualification Criteria for all the won Lots.
+5.0 ALTERNATIVE TENDERS (ITT 13.1): NB NOT APPLICABLE
+Alternative Tenders (ITT 13.1)
+An alternative if permitted under ITT 3.1, will be evaluated as follows:
+The Procuring Entity shall consider Tenders offered for alternatives as specified in Part 2 - Works requirements.
+Only the technical alternatives, if any, of the Tenderer with the Best Evaluated Tender conforming to the basic technical requirements shall be considered by the Procuring Entity.
+6.0 MARGIN OF PREFERENCE: NB NOT APPLICABLE
+6.1 If the TDS so specifies, the Procuring Entity will grant a margin of preference of fifteen percent (15%) to be loaded on evaluated prices of the foreign tenderers, where the percentage of shareholding of Kenyan citizens is less than fifty- one percent (51%).
+6.2 Contractors shall be asked to provide, as part of the data for qualification, such information, including details of ownership, as shall be required to determine whether, according to the classification established by the Procuring Entity, a particular contractor or group of contractors qualifies for a margin of preference.
+6.3 After Tenders have been received and reviewed by the Procuring Entity, responsive Tenders shall be assessed to ascertain their percentage of shareholding of Kenyan citizens. Responsive tenders shall be classified into the following groups:
+i) Group A: tenders offered by Kenyan Contractors and other Tenderers where Kenyan citizens hold shares of over fifty one percent (51%).
+ii) Group B: tenders offered by foreign Contractors and other Tenderers where Kenyan citizens hold shares of less than fifty one percent (51%).
+6.4 All evaluated tenders in each group shall, as a first evaluation step, be compared to determine the lowest tender, and the lowest evaluated tender in each group shall be further compared with each other. If, as a result of this comparison, a tender from Group A is the lowest, it shall be selected for the award of contract. If a tender from Group B is the lowest, an amount equal to the percentage indicated in Item 6.1 of the respective tender price, including unconditional discounts and excluding provisional sums and the cost of day works, if any, shall be added to the evaluated price offered in each tender from Group B. All tenders shall then be compared using new prices with added prices to Group B and the lowest evaluated tender from Group A. If the tender from Group A is still the lowest tender, it shall be selected for award. If not, the lowest evaluated tender from Group B based on the first evaluation price shall be selected.
+7. Post qualification and Contract ward (ITT 39), more specifically: REFER TO QUALIFICATION TABLE IN THE NEXT PAGE
+a) In case the tender was subject to post-qualification, the contract shall be awarded to the lowest evaluated tenderer, subject to confirmation of pre-qualification data, if so required.
+b) In case the tender was not subject to post-qualification, the tender that has been determined to be the lowest evaluated tenderer shall be considered for contract award, subject to meeting each of the following conditions.
+i) The Tenderer shall demonstrate that it has access to, or has available, liquid assets, unencumbered real assets, lines of credit, and other financial means (independent of any contractual advance payment) sufficient to meet the construction cash flow of Kenya Shillings
+ii) Minimum average annual construction turnover of Kenya Shillings [insert amount], equivalent calculated as total certified payments received for contracts in progress and/or completed within [insert of year] years.
+iii) At least (insert number) of contract(s) of a similar nature executed within Kenya, or the East African Community or a broad, that have been satisfactorily and substantially completed as a prime contractor, or joint venture member or sub-contractor each of minimum value Kenya shillings equivalent.
+iv) Contractor's Representative and Key Personnel, which are specified as
+v) Contractors key equipment listed on the table “Contractor's Equipment” below and more specifically listed as [specify requirements for each lot as applicable]
+iv) Other conditions depending on their seriousness.
+a) History of non-performing contracts:
+Tenderer and each member of JV in case the Tenderer is a JV, shall demonstrate that Nonperformance of a contract did not occur because of the default of the Tenderer, or the member of a JV in the last (specify years). The required information shall be furnished in the appropriate form.
+b) Pending Litigation
+Financial position and prospective long-term profit ability of the Single Tenderer, and in the case the Tenderer is a JV, of each member of the JV, shall remain sound according to criteria established with respect to Financial Capability under Paragraph (i) above if all pending litigation will be resolved against the Tenderer. Tenderer shall provide information on pending litigations in the appropriate form.
+c) Litigation History
+There shall be no consistent history of court/arbitral award decisions against the Tenderer, in the last (specify years). All parties to the contract shall furnish the information in the appropriate form about any litigation or arbitration resulting from contracts completed or on going under its execution over the years specified. A consistent history of awards against the Tenderer or any member of a JV may result in rejection of the tender.
+Tenders that pass the preliminary evaluation shall be subjected to the following table of technical evaluation. Tenderers are required to provide the required information using the forms provided and attach documents required to proof that they meet the qualification requirements.
+QUALIFICATION FORM*
+1 I2 1 3 1 4 15
+Item
+No.
+Qualification Subject Qualification Requirement Document To be Completed by Tenderer For Procuring Entity's Use (Qualification met or Not Met)
+1 I Nationality I Nationality in accordance with ITT 3.6 Forms ELI - 1.1 and 1.2, with attachments
+2 Tax Obligations for
+Kenyan Tenderers
+Has produced a current tax clearance certificate or tax exemption certificate issued by Kenya Revenue Authority in accordance with ITT 3.14.
+Attachment
+3 I Conflict of Interest No conflicts of interest in accordance with ITT 3.3 Form of Tender
+4 PPRA Eligibility Not having been declared ineligible by the PPRA as described in ITT 3.7 Form of Tender
+5 State- owned Enterprise Meets conditions of ITT 3.8 Forms ELI - 1.1 and 1.2, with attachments
+6 Goods, equipment and services to be supplied under the contract To have their origin in any country that is not determined ineligible under ITT 4.1 Forms ELI - 1.1 and 1.2, with attachments
+7 History of Non- Performing Contracts
+Non-performance of a contract did not occur as a result of contractor default since 1st January 2016 Form CON-2
+8 Suspension Based on
+Execution of
+Tender/Proposal Securing
+Declaration by the
+Procuring Entity
+Not under suspension based on-execution of a
+Tender/Proposal Securing Declaration pursuant to ITT 19.9 Form of Tender
+9 Pending Litigation Tender's financial position and prospective long-term profitability still sound according to criteria established in
+3.1 and assuming that all pending litigation will NOT be resolved against the Tenderer.
+FormCON-2 against the Tenderer since 1st January [insert yearJ.
+2 1 2 3 4 5
+Item
+No.
+Qualification Subject Qualification Requirement Document To be Completed by Tenderer For Procuring Entity's Use (Qualification met or Not Met)
+10 I Litigation History I No consistent history of court/arbitral award decisions Form CON - 2 Year 2016
+11 Financial Capabilities (i) The Tenderer shall demonstrate that it has access to, or has available, liquid assets, unencumbered real assets, lines of credit, and other financial means (independent of any contractual advance payment) sufficient to meet the construction cash flow requirements estimated as Kenya Shillings [50% of tender sum] equivalent for the subject contract(s) net of the Tenderer's other commitments.
+(ii) The Tenderers shall also demonstrate, to the satisfaction of the Procuring Entity, that it has adequate sources of finance to meet the cash flow requirements on works currently in progress and for future contract commitments.
+(iii) The audited balance sheets or, if not required by the laws of the Tenderer's country, other financial statements acceptable to the Procuring Entity, for the last [last Three years certified and complete Audited accounts i.e 2018,2019 and 2020] years shall be submitted and must demonstrate the current soundness of the Tenderer's Financial position and indicate its prospective longterm profitability. (should have made profits in at least two years requested above Form FIN - 3.1, with attachments
+12 Average Annual
+Construction Turnover
+Minimum average annual construction turnover of Kenya Shillings [50% of tender sum], equivalent calculated as total certified payments received for contracts in progress and/or completed within the last [three] years, divided by [three] years Form FIN - 3.2 and attachments (Attach payment certificates)
+13 General Construction
+Experience
+Experience under construction contracts in the role of prime contractor, JV member, sub-contractor, or management contractor for at least the last [three] years, starting 1st January [2018].
+4. Form EXP - 4.1
+Experience
+1 2 3 4 5
+Item
+No.
+Qualification Subject Qualification Requirement Document To be Completed by Tenderer For Procuring Entity's Use (Qualification met or Not Met)
+14 Specific Construction &
+Contract Management
+Experience
+A minimum number of [Three] similar contracts specified below that have been satisfactorily and substantially completed as a prime contractor, joint venture member, management contractor or sub-contractor between 1st January [2016] and tender submission deadline i.e. .. Three.. (number) contracts, each of minimum value Kenya shillings........50% of tender sum ..... .. equivalent.
+The similarity of the contracts shall be based on the following: [Type of work and value] Form EXP 4.2(a) and attachments Attach completion certificates or recommendation letters
+15 Contractor’s equipment Contractor to demonstrate equipment capability. (Minimum
+1 number vehicle)
+FORM EQU with ownership/lease documents attachments
+16 Contractors personnel Contractor to demonstrate availability of qualified personnel for the works (Minimum 1 number Project Manager/Supervisor) with minimum of a diploma in the relevant engineering field and Minimum 2 number artisans with minimum of a trade test certificate in the relevant engineering field) FORMS PER 1 AND PER 2 with certificates attached Only tenders that meet all the qualification requirements above and comply with section VI (Particular specification) shall proceed to the next stage (determination of the lowest evaluated bidder) in accordance with ITT 36-40 SECTION IV - TENDERING FORMS QUALIFICATION FORMS
+1. FOREIGN TENDERERS 40%RULE
+Pursuant to ITT 3.9, a foreign tenderer must complete this form to demonstrate that the tender fulfils this condition.
+2. FORM EQU: EQUIPMENT
+The Tenderer shall provide adequate information to demonstrate clearly that it has the capability to meet the requirements for the key equipment listed in Section III, Evaluation and Qualification Criteria. A separate Form shall be prepared for each item of equipment listed, or for alternative equipment proposed by the Tenderer.
+3. FORM PER -1
+Contractor's Representative and Key Personnel Schedule Tenderers should provide the names and details of the suitably qualified Contractor's Re presentative and Key Personnel to perform the Contract. The data on their experience should be supplied using the Form PER-2 below for each candidate.
+Contractor' Representative and Key Personnel
+4. FORM PER - 2:
+Resume and Declaration - Contractor's Representative and Key Personnel.
+Summarize professional experience in reverse chronological order. Indicate particular technical and managerial experience relevant to the project.
+Declaration
+I, the undersigned [insert either “Contractor's Representative” or “Key Personnel” as applicable], certify that to the best of my knowledge and belief, the information contained in this Form PER-2 correctly describes myself, my qualifications and my experience.
+I confirm that I am available as certified in the following table and throughout the expected time schedule for this position as provided in the Tender:
+I understand that any misrepresentation or omission in this Form may:
+a) be taken into consideration during Tender evaluation;
+b) result in my disqualification from participating in the Tender;
+c) result in my dismissal from the contract.
+Name of Contractor's Representative or Key Personnel: [insert name] Signature:
+Date: (day month year):
+Counter signature of authorized representative of the Tenderer:
+Signature:
+Date: (day month year):
+5. TENDERERS QUALIFICATION
+To establish its qualifications to perform the contract in accordance with Section III, Evaluation and Qualification Criteria the Tenderer shall provide the information requested in the corresponding Information Sheets included hereunder.
+5.1 FORM ELI -1.1
+Tenderer InformationForm
+Date:
+ITT No. and title:
+5.2 FORM ELI -1.2
+Tenderer's JV Information Form
+(to be completed for each member of Tenderer's JV) Date:
+ITT No. and title:
+5.3 FORM CON –2
+Historical Contract Non-Performance, Pending Litigation and Litigation History Tenderer's Name: Date:
+JV Member's Name ITT No. and title:
+Include details relating to potential bid-rigging practices such as previous occasions where tenders were withdrawn, joint bids with competitors, subcontracting work to unsuccessful tenderers, etc.
+5.4 Form FIN – 3.1
+Financial Situation and Performance
+Tenderer's Name:
+Date:
+JV Member's Name
+ITT No. and title:
+5.4.1. Financial Data
+*Refer to ITT 15 for the exchange rate
+5.4.2 Sources of Finance
+Specify sources of finance to meet the cash flow requirements on works currently in progress and for future contract commitments.
+5.4.3 Financial documents
+The Tenderer and its parties shall provide copies of financial statements for 3 previous years pursuant Section III, Evaluation and Qualifications Criteria. The financial statements shall:
+a) Reflect the financial situation of the Tenderer or incase of JV member, and not an affiliated entity (such as parent company or group member).
+b) Be independently audited or certified in accordance with local legislation.
+c) Be complete, including all notes to the financial statements.
+d) Correspond to accounting periods already completed and audited.
+Attached are copies of financial statements1 for the years required above; and complying with the requirements.
+If the most recent set of financial statements is for a period earlier than 12 months from the date of Tender, the reason for this should be justified.
+5.5 FORM FIN 3.2
+Average Annual Construction Turnover
+Tenderer's Name:
+Date:
+JV Member's Name
+ITT No. and title:
+* See Section III, Evaluation and Qualification Criteria
+5.6 FORMFIN–3.3:
+Financial Resources
+Specify proposed sources of financing, such as liquid assets, unencumbered real assets, lines of credit, and other financial means, net of current commitments, available to meet the total construction cash flow demands of the subject contractor contracts as specified in Section III, Evaluation and Qualification Criteria.
+5.7 FORMFIN–3.4:
+Current Contract Commitments / Works in Progress Tenderers and each member to a JV should provide information on their current commitments on all contracts that have been awarded, or for which a letter of intent or acceptance has been received, or for contracts approaching completion, but for which an unqualified, full completion certificate has yet to be issued.
+5.8 FORM EXP -4.1
+General Construction Experience
+Tenderer's Name: Date:
+JVMember's Name
+Page of pages
+ITT No. and title:
+5.9 FORM EXP - 4.2(a)
+Specific Construction and Contract Management Experience Tenderer's Name:
+Date:
+JV Member's Name
+ITT No. and title:
+Description of similarity
+5.10 FORM EXP - 4.2 (b)
+Construction Experience in Key Activities
+Tenderer's Name:
+Date:
+Tenderer's JV Member Name:
+Sub-contractor's Name2 (as per ITT 34):
+ITT No. and title:
+All Sub-contractors for key activities must complete the information in this form as per ITT 34 and Section III, Evaluation and Qualification Criteria
+1. Key Activity No One:
+Description of key activities
+2If applicable
+OTHER FORMS
+6. FORM OF TENDER
+INSTRUCTIONS TO TENDERERS
+i) The Tenderer must prepare this Form of Tender on stationery with its letterhead clearly showing the Tenderer's complete name and business address.
+ii) All italicized text is to help Tenderer in preparing this form.
+iii) Tenderer must complete and sign CERTIFICATE OF INDEPENDENT TENDER DETERMINATION and the SELF DECLARATION OF THE TENDERER attached to this Form of Tender.
+iv) The Form of Tender shall include the following Forms duly completed and signed by the Tenderer.
+• Tenderer's Eligibility- Confidential Business Questionnaire
+• Certificate of Independent Tender Determination
+• Self-Declaration of the Tenderer
+Date of this Tender submission: [insert date (as day, month and year) of Tender submission] Request for Tender No.: [insert identification] Name and description of Tender [Insert as per ITT) Alternative No.: [insert identification No if this is a Tender for an alternative] To: [insert complete name of Procuring Entity] Dear Sirs,
+1. In accordance with the Conditions of Contract, Specifications, Drawings and Bills of Quantities for the execution of the above-named Works, we, the undersigned offer to construct and complete the Works and remedy any defects there in for the sum3 of Kenya Shillings [[Amount in figures] Kenya Shillings [amount in words]
+2. We undertake, if our tender is accepted, to commence the Works as soon as is reasonably possible after the receipt of the Architect notice to commence, and to complete the whole of the Works comprised in the Contract within the time stated in the Special Conditions of Contract.
+3. We agree to adhere by this tender until [Insert date at least 120days from opening date], and it shall remain binding upon us and may be accepted at any time before that date.
+4. We understand that you are not bound to accept the lowest or any tender you may receive.
+5. We, the under signed, further declare that:
+i) No reservations: We have examined and have no reservations to the tender document, including Addenda issued in accordance with ITT 28;
+ii) Eligibility: We meet the eligibility requirements and have no conflict of interest in accordance with ITT 3 and 4;
+iii) Tender - Securing Declaration: We have not been suspended nor declared ineligible by the Procuring Entity based on execution of a Tender-Securing or Proposal-Securing Declaration in the Procuring Entity's Country in accordance with ITT 19.8;
+iv) Conformity: We offer to execute in conformity with the tendering documents and in accordance with the implementation and completion specified in the construction schedule, the following Works: [insert a brief description of the Works];
+v) Tender Price: The total price of our Tender, excluding any discounts offered in item 1 above is: [Insert one of the options below as appropriate] vi Option 1, incase of one lot: Total price is: [insert the total price of the Tender in words and figures, indicating the various amounts and the respective currencies]; or Option2, in case of multiple lots:
+(a) Total price of each lot [insert the total price of each lot in words and figures, indicating the various amounts and the respective currencies]; and
+(b) Total price of all lots (sum of all lots) [insert the total price of all lots in words and figures, indicating the various amounts and the respective currencies];
+vii) Discounts: The discounts offered and the methodology for their application are:
+viii) The discounts offered are: [Specify in detail each discount offered.]
+ix) The exact method of calculations to determine the net price after application of discounts is shown below:
+[Specify in detail the method that shall be used to apply the discounts];
+x) Tender Validity Period: Our Tender shall be valid for the period specified in TDS 18.1 (as amended, if applicable) from the date fixed for the Tender submission deadline specified in TDS 22.1 (as amended, if applicable), and it shall remain binding upon us and may be accepted at any time before the expiration of that period;
+xi) Performance Security: If our Tender is accepted, we commit to obtain a Performance Security in accordance with the Tendering document;
+xii) One Tender Per Tender: We are not submitting any other Tender(s) as an individual Tender, and we are not participating in any other Tender(s) as a Joint Venture member or as a sub-contractor, and meet the requirements of ITT 3.4, other than alternative Tenders submitted in accordance with ITT 13.3;
+xiii) Suspension and Debarment: We, along with any of our subcontractors, suppliers, Engineer, manufacturers, or service providers for any part of the contract, are not subject to, and not controlled by any entity or individual that is subject to, a temporary suspension or a debarment imposed by the Public Procurement Regulatory Authority or any other entity of the Government of Kenya, or any international organization.
+xiv) State-owned enterprise or institution: [select the appropriate option and delete the other] [We are not a state- owned enterprise or institution]/[We are a state-owned enterprise or institution but meet the requirements of ITT3.8];
+xv) Commissions, gratuities, fees: We have paid, or will pay the following commissions, gratuities, or fees with respect to the tender process or execution of the Contract: [insert complete name of each Recipient, its full address, the reason for which each commission or gratuity was paid and the amount and currency of each such commission or gratuity].
+(If none has been paid or is to be paid, indicate “none.”)
+3This sum should be carried forward from the Summary of the Bills of Quantities.
+xvi) Binding Contract: We understand that this Tender, together with your written acceptance thereof included in your Letter of Acceptance, shall constitute a binding contract between us, until a formal contract is prepared and executed;
+xvii) Not Bound to Accept: We understand that you are not bound to accept the lowest evaluated cost Tender, the Most Advantageous Tender or any other Tender that you may receive;
+xviii) Fraud and Corruption: We here by certify that we have taken steps to ensure that no person acting for us or on our behalf engages in any type of Fraud and Corruption; and xix) Collusive practices: We hereby certify and confirm that the tender is genuine, non-collusive and made with the intention of accepting the contract if awarded. To this effect we have signed the “Certificate of Independent Tender Determination” attached below.
+xx) We undertake to adhere by the Code of Ethics for Persons Participating in Public Procurement and Asset Disposal, copy available from (specify website) during the procurement process and the execution of any resulting contract.
+xxi) We, the Tenderer, have completed fully and signed the following Forms as part of our Tender:
+a) Tenderer's Eligibility; Confidential Business Questionnaire - to establish we are no tin any conflict to interest.
+(b) Certificate of Independent Tender Determination - to declare that we completed the tender without colluding with other tenderers.
+(a) Self-Declaration of the Tenderer - to declare that we will, if awarded a contract, not engage in any form of fraud and corruption.
+(d) Declaration and commitment to the Code of Ethics for Persons Participating in Public Procurement and Asset Disposal.
+Further, we confirm that we have read and understood the full content and scope of fraud and corruption as informed in “Appendix 1 - Fraud and Corruption” attached to the Form of Tender.
+Name of the Tenderer: *[insert complete name of person signing the Tender] Name of the person duly authorized to sign the Tender on behalf of the Tenderer: **[insert complete name of person duly authorized to sign the Tender] Title of the person signing the Tender: [insert complete title of the person signing the Tender] Signature of the person named above: [insert signature of person whose name and capacity are shown above] Date signed [insert date of signing] day of [insert month], [insert year] Date signed day of , Notes
+* In the case of the Tender submitted by joint venture specify the name of the Joint Venture as Tenderer.
+**Person signing the Tender shall have the power of attorney given by the Tenderer to be attached with the Tender.
+(a) TENDERER'S ELIGIBILITY-CONFIDENTIAL BUSINESS QUESTIONNAIRE
+Instruction to Tenderer
+Tender is in structed to complete the particulars required in this Form, one form for each entity if Tender is a JV.
+Tenderer is further reminded that it is an offence to give false information on this Form.
+(a) Tenderer's details
+General and Specific Details
+(b) Sole Proprietor, provide the following details.
+Name in full Age
+Nationality Country of Origin
+Citizenship
+(c) Partnership, provide the following details.
+(d) Registered Company, provide the following details.
+I) Private or public Company
+ii) State the nominal and issued capital of the Company Nominal Kenya Shillings (Equivalent)...........................................................
+Issued Kenya Shillings (Equivalent)...............................................................
+iii) Give details of Directors as follows.
+(e) DISCLOSURE OF INTEREST - Interest of the Firm in the Procuring Entity.
+i) Are there any person/persons in…………………… (Name of Procuring Entity) who has/have an interest or relationship in this firm? Yes/No……………………… If yes, provide details as follows.
+(ii) Conflict of interest disclosure pe of Conflict Disclosure YES ORNO If YES provide details of the relationship with Tenderer
+1 Tenderer is directly or indirectly controls, is controlled by or is under common control with another tenderer.
+2 Tenderer receives or has received any direct or indirect subsidy from another tenderer.
+3 Tenderer has the same legal representative as another tenderer
+4 Tender has a relationship with another tenderer, directly or through common third parties, that puts it in a position to influence the tender of another tenderer, or influence the decisions of the Procuring Entity regarding this tendering process.
+5 Any of the Tenderer's affiliates participated as a consultant in the preparation of the design or technical specifications of the works that are the subject of the tender.
+6 Tenderer would be providing goods, works, non-consulting services or consulting services during implementation of the contract Specified in this Tender Document.
+7 Tenderer has a close business or family relationship with a professional staff of the Procuring Entity who are directly or indirectly involved in the preparation of the Tender document or specifications of the Contract, and/or the Tender evaluation process of such contract.
+8 Tenderer has a close business or family relationship with a professional staff of the Procuring Entity who would be involved in the implementation or supervision of the such Contract.
+9 Has the conflict stemming from such relationship stated in item 7 and 8 above been resolved in a manner acceptable to the Procuring Entity throughout the tendering process and execution of the Contract.
+Certification
+On behalf of the Tenderer, I certify that the information given above is complete, current and accurate as at the date of submission.
+Full Name
+Title or Designation
+(Signature) (Date)
+b) CERTIFICATE OF INDEPENDENT TENDER DETERMINATION
+I, the undersigned, in submitting the accompanying Letter of Tender to the [Name of Procuring Entity] for:
+[Name and number of tender] in response to the request for tenders made by: [Name of Tenderer] do hereby make the following statements that I certify to be true and complete in every respect:
+I certify, on behalf of [Name of Tenderer]that:
+1. I have read and I understand the contents of this Certificate;
+2. I understand that the Tender will be disqualified if this Certificate is found not to be true and complete in every respect;
+3. I am the authorized representative of the Tenderer with authority to sign this Certificate, and to submit the Tender on behalf of the Tenderer;
+4. For the purposes of this Certificate and the Tender, I understand that the word “competitor” shall include any individual or organization, other than the Tenderer, whether or not affiliated with the Tenderer, who:
+a) Has been requested to submit a Tender in response to this request for tenders;
+b) could potentially submit a tender in response to this request for tenders, based on their qualifications, abilities or experience;
+5. The Tenderer discloses that [check one of the following, as applicable]:
+a) The Tenderer has arrived at the Tender independently from, and without consultation, communication, agreement or arrangement with, any competitor;
+b) The Tenderer has entered into consultations, communications, agreements or arrangements with one or more competitors regarding this request for tenders, and the Tenderer discloses, in the attached document(s), complete details thereof, including the names of the competitors and the nature of, and reasons for, such consultations, communications, agreements or arrangements;
+6. I nparticular, without limiting the generality of paragraphs (5)(a) or(5)(b) above, there has been no consultation, communication, agreement or arrangement with any competitor regarding:
+a) prices;
+b) methods, factors or formulas used to calculate prices;
+c) the intention or decision to submit, or not to submit, a tender; or
+d) the submission of a tender which does not meet the specifications of the request for Tenders; except as specifically disclosed pursuant to paragraph (5)(b) above;
+7. In addition, there has been no consultation, communication, agreement or arrangement with any competitor regarding the quality, quantity, specifications or delivery particulars of the works or services to which this request for tenders relates, except as specifically authorized by the procuring authority or as specifically disclosed pursuant to paragraph(5)(b) above;
+8. The terms of the Tender have not been, and will not be, knowingly disclosed by the Tenderer, directly or indirectly, to any competitor, prior to the date and time of the official tender opening, or of the awarding of the Contract, which ever comes first, unless otherwise required by law or as specifically disclosed pursuant to paragraph (5)(b) above.
+Name
+Title
+Date
+[Name, title and signature of authorized agent of Tenderer and Date]
+(c) SELF- DECLARATION FORMS
+FORM SD1
+SELF DECLARATION THAT THE PERSON/TENDERER IS NOT DEBARRED IN THE
+MATTER OF THE PUBLIC PROCUREMENT AND ASSET DISPOSAL ACT 2015.
+I, ……………………………………., of Post Office Box …….………………………. being a resident of ………………………………….. in the Republic of ……………………………. do hereby make a statement as follows: -
+1. THAT I am the Company Secretary/ Chief Executive/Managing Director/Principal Officer/Director of ………....……………………………….. (insert name of the Company) who is a Bidder in respect of Tender No. ………………….. for ……………………. (insert tender title/description) for ……………………. (insert name of the Procuring entity) and duly authorized and competent to make this statement.
+2. THAT the aforesaid Bidder, its Directors and subcontractors have not been debarred from participating in procurement proceeding under Part IV of the Act.
+3. THAT what is deponed to here in above is true to the best of my knowledge, information and belief.
+…………………………………. ………………………………. ………………………
+(Title) (Signature) (Date)
+Bidder Official Stamp
+FORM SD2
+SELF DECLARATION THAT THE PERSON/TENDERER WILL NOT ENGAGE IN ANY CORRUPT OR
+FRAUDULENT PRACTICE.
+I, ……………………………………of P.O. Box ………..................………………. being a resident of ………………………………….. in the Republic of ………………. do hereby make a statement as follows: -
+1. THAT I am the Chief Executive/Managing Director/Principal Officer/Director of ……..................................
+(insert name of the Company) who is a Bidder in respect of Tender No.…………………. for ………………… (insert tender title/description) for ……………… (insert name of the Procuring entity) and duly authorized and competent to make this statement.
+2. THAT the afore said Bidder, its servants and/or agents/subcontractors will not engage in any corrupt or fraudulent practice and has not been requested to pay any inducement to any member of the Board, Management, Staff and/or employees and/or agents of ……………………. (insert name of the Procuring entity) which is the procuring entity.
+3. THAT the aforesaid Bidder, its servants and/or agents /subcontractors have not offered any inducement to any member of the Board, Management, Staff and/or employees and/or agents of ……………………. (name of the procuring entity).
+4. THAT the aforesaid Bidder will not engage /has not engaged in any corrosive practice with other bidders participating in the subject tender
+5. THAT what is deponed to here in above is true to the best of my knowledge information and belief.
+………………………………………… ……………………………… ……..........……… (Title) (Signature) (Date) Bidder's Official Stamp DECLARATION AND COMMITMENT TO THE CODE OF ETHICS I …………………………………. (person) on behalf of (Name of the Business/ Company/Firm) ..............................
+…………………………………………………….. declare that I have read and fully understood the contents of the Public Procurement & Asset Disposal Act, 2015, Regulations and the Code of Ethics for persons participating in Public Procurement and Asset Disposal and my responsibilities under the Code.
+I do here by commit to abide by the provisions of the Code of Ethics for persons participating in Public Procurement and Asset Disposal.
+Name of Authorized signatory...............................................................................................................................
+Sign……………...................................................................................................................................................
+Position.................................................................................................................................................................
+Office address................................................................... Telephone...................................................................
+E-mail………………………………………………...........................................................................................
+Name of the Firm/Company…………………………….....................................................................................
+Date………………………………………………………...................................................................................
+(Company Seal/ Rubber Stamp where applicable) Witness Name………………………………………………………................................................................................
+Sign…………………………………………………………................................................................................
+Date………………………………………………………………........................................................................
+(d) APPENDIX 1 - FRAUD AND CORRUPTION
+(Appendix 1 shall not be modified)
+1. Purpose
+1.1 The Government of Kenya's Anti-Corruption and Economic Crime laws and their sanction's policies and procedures, Public Procurement and Asset Disposal Act (no. 33 of 2015) and its Regulation, and any other Kenya's Acts or Regulations related to Fraud and Corruption, and similar offences, shall apply with respect to Public Procurement Processes and Contracts that are governed by the laws of Kenya.
+2. Requirements
+2.1 The Government of Kenya requires that all parties including Procuring Entities, Tenderers, (applicants/proposers), Consultants, Contractors and Suppliers; any Sub-contractors, Sub-consultants, Service providers or Suppliers; any Agents (whether declared or not); and any of their Personnel, involved and engaged in procurement under Kenya's Laws and Regulation, observe the highest standard of ethics during the procurement process, selection and contract execution of all contracts, and refrain from Fraud and Corruption and fully comply with Kenya's laws and Regulations as per paragraphs 1.1 above.
+2.2 Kenya's public procurement and asset disposal act (no. 33 of 2015) under Section 66 describes rules to be followed and actions to be taken in dealing with Corrupt, Coercive, Obstructive, Collusive or Fraudulent practices, and Conflicts of Interest in procurement including consequences for offences committed. A few of the provisions noted below highlight Kenya's policy of no tolerance for such practices and behavior:
+1) A person to whom this Act applies shall not be involved in any corrupt, coercive, obstructive, collusive or fraudulent practice; or conflicts of interest in any procurement or as set disposal proceeding;
+2) A person referred to under subsection (1) who contravenes the provisions of that sub-section commits an offence;
+3) Without limiting the generality of the subsection (1) and (2), the person shall be: -
+a) disqualified from entering into a contract for a procurement or asset disposal proceeding; or
+b) if a contract has already been entered into with the person, the contract shall be voidable;
+4) The voiding of a contract by the procuring entity under subsection (7) does not limit any legal remedy the procuring entity may have;
+5) An employee or agent of the procuring entity or a member of the Board or committee of the procuring entity who has a conflict of interest with respect to a procurement: -
+a) Shall not take part in the procurement proceedings;
+b) shall not, after a procurement contract has been entered in to, take part in any decision relating to the procurement or contract; and
+c) shall not be a subcontract or for the tender to whom was awarded contract, or a member of the group of tenderers to whom the contract was awarded, but the subcontractor appointed shall meet all the requirements of this Act.
+6) An employee, agent or member described in subsection (1) who refrains from doing anything prohibited under that subsection, but for that subsection, would have been within his or her duties shall disclose the conflict of interest to the procuring entity;
+7) If a person contravenes subsection (1) with respect to a conflict of interest described in subsection (5)(a) and the contract is awarded to the person or his relative or to another person in whom one of them had a direct or indirect pecuniary interest, the contract shall be terminated and all costs incurred by the public entity shall be made good by the awarding officer. Etc.
+3. In compliance with Kenya's laws, regulations and policies mentioned above, the Procuring Entity:
+a) Defines broadly, for the purposes of the above provisions, the terms set forth below as follows:
+i) “corrupt practice” is the offering, giving, receiving, or soliciting, directly or indirectly, of anything of value to influence improperly the actions of another party;
+ii) “fraudulent practice” is any act or omission, including is representation, that knowingly or recklessly misleads, or attempts to mislead, a party to obtain financial or other benefit or to avoid an obligation;
+iii) “collusive practice” is an arrangement between two or more parties designed to achieve an improper purpose, including to influence improperly the actions of another party; “coercive practice” is impairing or harming, or threatening to impair or harm, directly or indirectly, any party or the property of the party to influence improperly the actions of a party;
+iv) “obstructive practice” is:
+• Deliberately destroying, falsifying, altering, or concealing of evidence material to the investigation or making false statements to investigators in order to materially impede investigation by Public Procurement Regulatory Authority (PPRA) or any other appropriate authority appointed by Government of Kenya into allegations of a corrupt, fraudulent, coercive, or collusive practice; and/or threatening, harassing, or intimidating any party to prevent it from disclosing its knowledge of matters relevant to the investigation or from pursuing the investigation; or
+• acts intended to materially impede the exercise of the PPRA's or the appointed authority's inspection and audit rights provided for under paragraph 2.3 e. below.
+b) Defines more specifically, in accordance with the above procurement Act provisions set forth for fraudulent and collusive practices as follows:
+"fraudulent practice" includes a misrepresentation of fact in order to influence a procurement or disposal process or the exercise of a contract to the detriment of the procuring entity or the tenderer or the contractor, and includes collusive practices amongst tenderers prior to or after tender submission designed to establish tender prices at artificial non-competitive levels and to deprive the procuring entity of the benefits of free and open competition.
+c) Rejects a proposal for award1 of a contract if PPRA determines that the firm or individual recommended for award, any of its personnel, or its agents, or its sub-consultants, sub-contractors, service providers, suppliers and/ or their employees, has, directly or indirectly, engaged in corrupt, fraudulent, collusive, coercive, or obstructive practices in competing for the contract in question;
+d) Pursuant to the Kenya's above stated Acts and Regulations, may recommend to appropriate authority(ies) for sanctioning and debarment of a firm or individual, as applicable under the Acts and Regulations;
+e) Requires that a clause be included in Tender documents and Request for Proposal documents requiring(i) Tenderers (applicants/proposers), Consultants, Contractors, and Suppliers, and their Sub-contractors, Subconsultants, Service providers, Suppliers, Agents personnel, permit the PPRA or any other appropriate authority appointed by Government of Kenya to inspect2 all accounts, records and other documents relating to the procurement process, selection and/or contract execution, and to have them audited by auditors appointed by the PPRA or any other appropriate authority appointed by Government of Kenya; and
+f) Pursuant to Section 62 of the above Act, requires Applicants/Tenderers to submit along with their Applications/Tenders/Proposals a “Self-Declaration Form” as included in the procurement document declaring that they and all parties involved in the procurement process and contract execution have not engaged/will not engage in any corrupt or fraudulent practices.
+For the avoidance of doubt, a party's in eligibility to be awarded a contract shall includee, without limitation, (i) applying for pre-qualification, expressing interest in a consultancy, and tendering, either directly or as a nominated sub-contractor, nominated consultant, nominated manufacturer or supplier, or nominated service provider, in respect of such contract, and (ii) entering into an addendum or amendment introducing a material modification to any existing contract.
+2 Inspections in this context usually are investigative (i.e., forensic) in nature. They involve fact-finding activities undertaken by the Investigating Authority or persons appointed by the Procuring Entity to address specific matters related to investigations/audits, suc has evaluating the veracity of an allegation of possible Fraud and Corruption, through the appropriate mechanisms. Such activity includes but is not limited to: accessing and examining a firm's or individual's financial records and information, and making copies thereof as relevant; accessing and examining any other documents, data and information (whether in hard copyor electronic format) deemed relevant for th einvestigation/audit, and making copies there of as relevant; interviewing staff and other relevant individuals;
+performing physical inspections and site visits; and obtaining third party verification of information.
+2. FORM OF TENDER SECURITY-DEMAND BANK GUARANTEE
+Beneficiary:
+Request for Tenders No:
+Date:
+TENDER GUARANTEE No.:
+Guarantor:
+1. We have been informed that (here in after called "the Applicant") has submitted or will submit to the Beneficiary its Tender (here in after called" the Tender") for the execution of under Request for Tenders No. (“the ITT”).
+2. Furthermore, we understand that, according to the Beneficiary's conditions, Tenders must be supported by a Tender guarantee.
+3. At the request of the Applicant, we, as Guarantor, hereby irrevocably undertake to pay the Beneficiary any sum or sums not exceeding in total an amount of ( ) upon receipt by us of the Beneficiary's complying demand, supported by the Beneficiary's statement, whether in the demand itself or a separate signed document accompanying or identifying the demand, stating that either the Applicant:
+(a) has withdrawn its Tender during the period of Tender validity set forth in the Applicant's Letter of Tender (“the Tender Validity Period”), or any extension thereto provided by the Applicant; or
+b) having been notified of the acceptance of its Tender by the Beneficiary during the Tender Validity Period or any extension there to provided by the Applicant, (i) has failed to execute the contract agreement, or (ii) has failed to furnish the Performance.
+4. This guarantee will expire: (a) if the Applicant is the successful Tenderer, upon our receipt of copies of the contract agreement signed by the Applicant and the Performance Security and, or (b) if the Applicant is not the successful Tenderer, upon the earlier of (i) our receipt of a copy of the Beneficiary's notification to the Applicant of the results of the Tendering process; or (ii) thirty days after the end of the Tender Validity Period.
+5. Consequently, any demand for payment under this guarantee must be received by us at the office indicated above on or before that date.
+[signature(s)]
+4. FORM OF TENDER SECURITY (TENDER BOND)
+[The Surety shall fill in this Tender Bond Form in accordance with the instructions indicated.] BOND NO.
+1. BY THIS BOND [name of tenderer] as Principal (hereinafter called “the Principal”), and [name, legal title,and address of surety],authorized to transact business in [name of country of Purchaser], as Surety (hereinafter called “the Surety”), are held and firmly bound unto [name of Purchaser] as Obligee (hereinafter called “the Purchaser”) in the sum of [amount of Bond][amount in words],for the payment of which sum,well and truly to be made, we, the said Principal and Surety, bind ourselves, our successors and as signs, jointly and severally, firmly by these presents.
+2. WHERE AS the Principal has submitted or will submit a written Tender to the Purchaser dated the day of , 20, for the supply of [name of Contract] (herein after called the “Tender”).
+3. NOW, THEREFORE, THE CONDITION OF THIS OBLIGATION is such that if the Principal:
+a) Has withdrawn its Tender during the period of Tender validity set forth in the Principal's Letter of Tender (“the Tender Validity Period”), or any extension there to provided by the Principal; or
+b) Having been notified of the acceptance of its Tender by the Purchaser during the Tender Validity Period or any extension there to provided by the Principal;(i) failed to execute the Contract agreement; or (ii) has failed to furnish the Performance Security, in accordance with the Instructions to tenderers (“ITT”) of the Purchaser's Tendering document.
+then the Surety undertakes to immediately pay to the Purchaser up to the above amount upon receipt of the Purchaser's first written demand, without the Purchaser having to substantiate its demand, provided that in its demand the Purchaser shall state that the demand arises from the occurrence of any of the above events, specifying which event (s) has occurred.
+4. The Surety here by agrees that its obligation will remain in full force and effect upto and including the date 30 days after the date of expiration of the Tender Validity Period set forth in the Principal's Letter of Tender or any extension thereto provided by the Principal.
+5. IN TESTIMONY WHEREOF, the Principal and the Surety have caused these presents to be executed in their respective names this day of 20.
+Principal:
+Corporate Seal (where appropriate)
+Surety:
+(Signature) (Signature)
+(Printed name and title) (Printed name and title)
+4. FORM OF TENDER - SECURING DECLARATION
+[The Bidder shall complete this Form in accordance with the instructions indicated] Date: .................................................... [insert date (as day, month and year) of Tender Submission] Tender No.: .................................................... [insert number of tendering process] To: .................................................... [insert complete name of Purchaser] I/We, the undersigned, declare that:
+1. I/We understand that, according to your conditions, bids must be supported by a Tender-Securing Declaration.
+2. I/We accept that I/we will automatically be suspended from being eligible for tendering in any contract with the Purchaser for the period of time of [insert number of months or years] starting on [insert date], if we are in breach of our obligation(s) under the bid conditions, because we–(a) have withdrawn our tender during the period of tender validity specified by us in the Tendering Data Sheet; or (b) having been notified of the acceptance of our Bid by the Purchaser during the period of bid validity, (i) fail or refuse to execute the Contract, if required, or
+(ii) fail or refuse to furnish the Performance Security, in accordance with the instructions to tenders.
+3. I/We understand that this Tender Securing Declaration shall expire if we are not the successful Tenderer(s), upon the earlier of:
+a) Our receipt of a copy of your notification of the name of the successful Tenderer; or
+b) thirty days after the expiration of our Tender.
+4. I/We understand that if I am /we are/ in a Joint Venture, the Tender Securing Declaration must be in the name of the Joint Venture that submits the bid, and the Joint Venture has not been legally constituted at the time of bidding, the Tender Securing Declaration shall be in the names of all future partners as named in the letter of intent.
+Signed:…………………………………………………………..……….. Capacity/title (director or partner or sole proprietor, etc.) ……….…………........…….
+Name:……………………………………………………………………………….. Duly authorized to sign the bid for and on behalf of: [insert complete name of Tenderer] Dated on …………………. day of ……………., ……. [Insert date of signing] Seal orstamp
+5. Appendix to Tender
+Schedule of Currency requirements (Not applicable) Summary of currencies of the Tender for [insert name of Section of the Works] PART II - THE CONDITIONS OF CONTRACT AND CONTRACT CONDITIONS OF SUB-CONTRACT AND APPENDIX The successful tenderer shall be required to enter in a sub- contract agreement with the main contractor under the terms of the standard Kenya Association of Building and Civil Engineering Contractors (KABCEC) conditions of sub-contract which shall be amended and completed as follows:
+Clause 28: Fluctuations; Sub-clause 28.2-28.4 shall be omitted. The contract shall be a fixed price contract.
+The appendix shall be completed as follows:
+APPENDIX Clause
+Name of sub-contractor’s insurers 6.0......To be approved Name of sub-contractor’s surety 7.0....... To be approved Amount of surety 7.0: ….10% of contract sum Period of possession of site 8.1........To be agreed Date of commencement of works 8.2........To be agreed Date for practical completion 8.2........To be calculated based on above Interval for application of payment certificates 23.1......1 month Minimum amount of payment certificate 23.4...... Kshs. 500,000.00 Percentage of certified value retained 23.6........ 10% Limit of retention fund, if any 23.6..........5% Name of the bank for purposes of interest calculation. 23.7, 23.8........As per main contract Defects liability period 23.11....... 12 Months Period of final measurement and valuation 23.12....... 12 Months Damages of delay in completion 27.1 at the rate of Kshs................
+.. As per Main contract
+SECTION V - CONTRACT FORMS (TENDERERS SHOULD NOTE THAT THE FORMS UNDER
+THIS SECTION ARE FOR YOUR INFORMATION ONLY AND SHOULD NOT BE FILLED AS
+PART OF THE BID)
+FORM No. 1 - NOTIFICATION OF INTENTION TO AWARD
+FORM No. 2 - NOTIFICATION OF AWARD - LETTER OF ACCEPTANCE
+FORM No. 3- PERFORMANCE SECURITY [Performance Bond] FORM No 1: NOTIFICATION OF INTENTION TO AWARD OF CONTRACT This Notification of Award shall be sent to each Tenderer that submitted a Tender and was not successful. Send this Notification to the Tenderer's Authorized Representative named in the Tender Information Form on the format below.
+FORMAT
+1. For the attention of Tenderer's Authorized Representative
+i) Name: [insert Authorized Representative's name]
+ii) Address: [insert Authorized Representative's Address] iii) Telephone: [insert Authorized Representative's telephone/fax numbers]
+iv) Email Address: [insert Authorized Representative's email address] [IMPORTANT: insert the date that this Notification is transmitted to Tenderers. The Notification must be sent to all Tenderers simultaneously. This means on the same date and as close to the same time as possible.]
+2. Date of transmission: [email] on [date] (local time) This Notification is sent by (Name and designation)
+3. Notification of Award
+i) Procuring Entity: [insert the name of the Procuring Entity]
+ii) Project: [insert name of project] iii) Contract title: [insert the name of the contract]
+iv) ITT No: [insert ITT reference number from Procurement Plan] This Notification of Intention to Award (Notification) notifies you of our decision to award the above contract.
+The transmission of this Notification begins the Standstill Period. During the Standstill Period, you may:
+4. Request a debriefing in relation to the evaluation of your tender by submitting a Procurement-related Complaint in relation to the decision to award the contracts.
+a) The successful tenderers
+i) Name of successful Tender
+ii) Address of the successful Tender iii) Contract price of the successful Tender Kenya Shillings (in words )
+b) The reasons for your tender being unsuccessful are as follows:
+c) Other Tenderers
+Names of all Tenderers that submitted a Tender. If the Tender's price was evaluated include the evaluated price as well as the Tender price as read out.
+(Note a) State NE if not evaluated
+5. How to request a debriefing
+a) DEADLINE: The dead line to request a debriefing expires at midnight on [insert date] (local time).
+b) You may request a debriefing in relation to the results of the evaluation of your Tender. If you decide to request a debriefing your written request must be made within three (5) Business Days of receipt of this Notification of Intention to Award.
+c) Provide the contract name, reference number, name of the Tenderer, contact details; and address the request for debriefing as follows:
+i) Attention: [insert full name of person, if applicable]
+ii) Title/position: [insert title/position] iii) Agency: [insert name of Procuring Entity]
+iv) Email address: [insert email address]
+d) If your request for a debriefing is received within the 3 Days deadline, we will provide the debriefing within five (3) Business Days of receipt of your request. If we are unable to provide the debriefing within this period, the Standstill Period shall be extended by five (3) Days after the date that the debriefing is provided.
+If this happens, we will notify you and confirm the date that the extended Standstill Period will end.
+e) The debriefing may be in writing, by phone, video conference call or in person. We shall promptly advise you in writing how the debriefing will take place and confirm the date and time.
+f) If the deadline to request a debriefing has expired, you may still request a debriefing. In this case, we will provide the debriefing as soon as practicable, and normally no later than fifteen (15) Days from the date of publication of the Contract Award Notice.
+6. How to make a complaint?
+a) Period: Procurement-related Complaint challenging the decision to award shall be submitted by midnight, [insert date] (local time).
+b) Provide the contract name, reference number, name of the Tenderer, contact details; and address the Procurement-related Complaint as follows:
+i) Attention: [insert full name of person, if applicable]
+ii) Title/position: [insert title/ position] iii) Agency: [insert name of Procuring Entity]
+iv) Email address: [insert email address]
+c) At this point in the procurement process, you may submit a Procurement-related Complaint challenging the decision to award the contract. You do not need to have requested, or received, a debriefing before making this complaint. Your complaint must be submitted within the Standstill Period and received by us before the Standstill Period ends.
+d) Further information: For more information refer to the Public Procurement and Disposals Act 2015 and its Regulations available from the Website www.ppra.go.ke.
+Signature:
+Name:
+Title/position:
+Telephone:
+Email:
+You should read these documents before preparing and submitting your complaint.
+e) There are four essential requirements:
+i) You must be an 'interested party'. In this case, that means a Tenderer who submitted a Tender in this tendering process and is the recipient of a Notification of Intention to Award.
+ii) The complaint can only challenge the decision to award the contract.
+iii) You must submit the complaint within the period stated above.
+iv) You must include, in your complaint, all of the information required to support your complaint.
+7. Standstill Period
+i) DEADLINE: The Standstill Period is due to end at midnight on [insert date] (local time).
+ii) The Standstill Period lasts ten (14) Days after the date of transmission of this Notification of Intention to Award.
+iii) The Standstill Period may be extended as stated in paragraph Section 5(d) above.
+If you have any questions regarding this Notification please do not hesitate to contact
+us. On behalf of the Procuring Entity:
+FORM NO 2: LETTER OF AWARD
+[letterhead paper of the Procuring Entity]
+[date]
+To: [name and address of the Contractor]
+This is to notify you that your Tender dated [date] for execution of the [name of the Contract and identification number, as given in the Contract Data] for the Accepted Contract Amount [amount in numbers and words] [name of currency], as corrected and modified in accordance with the Instructions to Tenderers, is here by accepted by……………… (name of Procuring Entity).
+You are requested to furnish the Performance Security within in accordance with the Conditions of Contract, using, for that purpose, one of the Performance Security Forms included in Section VIII, Contract Forms, of the Tender Document.
+Authorized Signature: ........................................................................................................................
+Name and Title of Signatory: ..............................................................................................................
+Name of Procuring Entity: ..................................................................................................................
+Attachment: Contract Agreement: .....................................................................................................
+FORM No. 3- PERFORMANCE SECURITY
+[Performance Bond]
+[Guarantor letterhead or SWIFT identifier code] Beneficiary: [insert name and Address of Procuring Entity] Date:
+[Insert date of issue] PERFORMANCE BOND
+No.:
+Guarantor: [Insert name and address of place of issue, unless indicated in the letterhead]
+1. By this Bond_________________________________ as Principal (hereinafter called “the Contractor”) and ] as Surety (hereinafter called “the Surety”),are held and firmly bound unto ] as Obligee (hereinafter called “the Procuring Entity”) in the amount of for the payment of which sum well and truly to be made in the types and proportions of currencies in which the Contract Price is payable, the Contractor and the Surety bind themselves, their heirs, executors, administrators, successors and assigns, jointly and severally, firmly by these presents.
+2. WHEREAS the Contractor has entered into a written Agreement with the Procuring Entity dated the day of ,20 , for in accordance with the documents, plans, specifications, and amendments there to, which to the extent here in provided for, are by reference made part here of and are here in after referred to as the Contract.
+3. NOW, THEREFORE, the Condition of this Obligation is such that, if the Contractor shall promptly and faithfully perform the said Contract (including any amendments thereto), then this obligation shall be null and void;
+otherwise, it shall remain in full force and effect. Whenever the Contractor shall be, and declared by the Procuring Entity to be, in default under the Contract, the Procuring Entity having performed the Procuring Entity's obligations there under, the Surety may promptly remedy the default, or shall promptly:
+a) Complete the Contract in accordance with its terms and conditions; or
+b) Obtain a tender or tenders from qualified tenderers for submission to the Procuring Entity for completing the Contract in accordance with its terms and conditions, and upon determination by the Procuring Entity and the Surety of the lowest responsive Tenderers, arrange for a Contract between such Tenderer, and Procuring Entity and make available as work progresses (even though there should be a default or a succession of defaults under the Contract or Contracts of completion arranged under this paragraph) sufficient funds to pay the cost of completion less the Balance of the Contract Price; but not exceeding, including other costs and damages for which the Surety may be liable hereunder, the amount set forth in the first paragraph hereof. The term “Balance of the Contract Price,” as used in this paragraph, shall mean the total amount payable by Procuring Entity to Contractor under the Contract, less the amount properly paid by Procuring Entity to Contractor; or
+c) Pay the Procuring Entity the amount required by Procuring Entity to complete the Contract in accordance with its terms and conditions up to a total not exceeding the amount of this Bond.
+4. The Surety shall not be liable for a greater sum than the specified penalty of this Bond.
+5. Any suit under this Bond must be instituted before the expiration of one year from the date of the issuing of the Taking-Over Certificate. No right of action shall accrue on this Bond to or for the use of any person or corporation other than the Procuring Entity named here in or the heirs, executors, administrators, successors, and assigns of the Procuring Entity.
+6. In testimony whereof, the Contractor has here unto set his hand and affixed his seal, and the Surety has caused these presents to be sealed with his corporate seal duly at tested by the signature of his legal representative, this day of 20 .
+SIGNED ON on behalf of
+By in the capacity of
+In the presence of
+SIGNED ON on behalf of
+By in the capacity of
+In the presence of
+PART III - WORKS REQUIREMENTS
+SECTION VI – SPECIFICATIONS
+PARTICULAR SPECIFICATIONS
+EMPLOYER
+The “Employer” is the KARATINA UNIVERSITY whose address unless otherwise notified is P.O. BOX 1957-10101 KARATINA.
+PROJECT MANAGER
+The term "P.M." wherever used in the Bills of Quantities shall be deemed to imply the Project Manager as defined in the Conditions of Contract or such person or persons as may be duly authorized to represent him.
+ARCHITECT
+The term “Architect” shall be deemed to mean “The P.M.” as defined above whose address unless otherwise notified is JOMO KENYATTA UNIVERSITY OF AGRICULTURE AND TECHNOLOGY ENTERPRISES LTD (JKUATES), P.O. BOX 62000-00200 NAIROBI.
+QUANTITY SURVEYOR
+The term “Quantity Surveyor” shall be deemed to mean ‘The P.M.” as defined above.
+ELECTRICAL ENGINEER
+The term “Electrical Engineer” shall be deemed to mean “The P.M.” as defined above.
+MECHANICAL ENGINEER
+The term “Mechanical Engineer” shall be deemed to mean “The P.M.”
+as defined above.
+STRUCTURAL ENGINEER
+The term “Structural Engineer” shall be deemed to mean “The P.M. as defined above THE CONTRACTOR OR MAIN CONTRACTOR The term ‘contractor’ or ‘main contractor’ shall be deemed to mean the firm appointed by the employer to carry out the main building works. The terms ‘contractor’ and ‘main contractor’ shall be synonymous.
+WORKS
+The expression ‘work’ or ‘works’ shall mean all or any portion of the work, material and plant to be provided and the labour to be performed for the execution and in fulfillment of this contract, and whether the same may be on site or not.
+THE SITE
+The proposed works shall be situated at KAGOCI, MATHIRA SUB-COUNTY, NYERI COUNTY.
+The tenderer is advised to visit the site and will be deemed to have satisfied himself with regard to the existing conditions thereof, the means of access, the risk of injury or damage to existing property and property adjacent to the site or to the occupiers of such property. No claim by the contractor will be allowed on the ground of any misunderstanding or misapprehension in respect of any such matter or otherwise.
+The contractor must obtain the approval of the Engineer regarding the use of any materials found on the site.
+GENERAL DESCRIPTION OF THE WORKS
+The works comprise supply, installation and commissioning of 1No.Passenger/Goods Lifts SPECIFICATION Shall mean the whole of the contract document including but not restricted to:-
+a) This document comprising definitions and preliminaries, General specifications, particular specifications and schedules as contained herein.
+b) The contract drawings.
+BILLS OF QUANTITIES
+Where the term ‘Bills of Quantities’ bears any relation to subcontract, it shall mean the ‘specification’ and the prices or any other schedules contained therein.
+CONTRACT DRAWINGS
+Shall mean those drawings listed in the schedules or referred to herein, forming part of this specification.
+MANUFACTURER’S RECOMMENDATIONS
+Shall mean the manufacturer’s recommendation or instructions, printed or in writing and current at the time of execution of the works.
+OR OTHER APPROVED
+Shall mean that commodities of a manufacturer other than that specified by the proprietary name may be substituted provided they meet the standards specified and that express approval has been obtained from the Engineer. The rates of prices will be held to be of the commodity specified and current at the time of tender.
+PROPRIETARY NAME
+The phrase ‘or other approved’ shall be deemed to be included in every case where commodities are specified by proprietary name.
+APPROVED, DIRECTED AND SELECTED
+Shall mean approved, directed or selected by the Engineer and shall not be binding unless put in writing and signed by the Engineer.
+ABBREVIATIONS
+NO - shall mean number m - shall mean metre
+L.M - shall mean linear metre mm - shall mean millimetre kg - shall mean kilogramme Ltr. - shall mean litre S.S - shall mean stainless steel G.M.S - shall mean galvanised mild steel M.O.P.W- shall mean ministry of public works B.S - shall mean the Current British standards specification published by The British standard Institution C.P - shall mean the current British standard code of practice published together with the B.S I.E.E - shall mean the Institute of Electrical Engineers, Savoy Place , London.
+I.S.O - shall mean the International organization for standardization K.B.S - shall mean the Kenya Bureau of Standards.
+Ditto - shall mean the whole of the preceding description except as qualified in the description in which it occurs.
+GENERAL SPECIFICATIONS OF MATERIALS AND WORKS
+This specification is to be read in conjunction with any other information herein issued with it. Bills of quantities and schedule of unit rates shall be the basis of all additions and omissions during the progress of the works.
+STANDARD OF MATERIALS
+Where the material and equipment are specifically described and named in the Specification followed by approved equal, they are so named or described for the purpose of establishing a standard to which the contractor shall adhere.
+Should the contractor install any material not specified herein before receiving approval from the proper authorities, the Engineer shall direct the contractor to remove the material in question immediately. The fact that this material has been installed shall have no bearing or influence on the decision by the Engineer.
+All materials condemned by the Engineer as not approved for use, are to be removed from the premises and suitable materials delivered and installed in their place at the expense of the Contractor. All materials required for the works shall be from branded manufacturers, and shall be new and the best of the respective kind and shall be of a uniform pattern.
+WORKMANSHIP
+The workmanship and method of installation shall conform to the best standard practice. All work shall be performed by a skilled tradesman and to the satisfaction of the Engineer. Helpers shall have qualified supervision.
+Any work that does not in the opinion of the Engineer conform to the best standard practice will be removed and reinstated at the contractor’s expense.
+Permits, Certificates or Licences must be held by all tradesmen for the type of work; in which they are involved where such permits, certificates or licences exist under Government legislation.
+PROCUREMENT OF MATERIALS
+The contractor is advised that no assistance can be given in the procurement or allotment of any materials or products to be used in and necessary for the construction and completion of the work.
+Contractors are warned that they must make their own arrangements for the supply of materials and/or products specified or required. Where necessary, advance payment shall be granted as stipulated in the Appendix to Instruction to Tenderers clause 9 page A/17 RECORD DRAWINGS These diagrams and drawings shall show the completed installation including sizes, runs and arrangements of the installation. The drawings shall be to scale not less than 1:50 and shall include plan views and section.
+The drawings shall include all the details which may be useful in the operation, maintenance or subsequent modifications or extensions to the installation.
+Three sets of diagrams and drawings shall be provided, all to the approval of the Engineer.
+One coloured set of line diagrams relating to operating and maintenance instructions shall be framed and, mounted in a suitable location.
+REGULATIONS AND STANDARDS
+All work executed by the contractor shall comply with the current edition of the “Regulations” for the Electrical Equipment of Buildings, issued by the Institution of Electrical Engineers, Electric Power Act, Kenya Bureau of Standards (KBS), Institution of Electrical Engineers (I.E.E) Wiring Regulations, Current recommendation of CCITT and CCIR, and with the Regulations of the Local Electricity Authority and the Communications Authority of Kenya (CAK) Where the sets of regulations appear to conflict, they shall be clarified with the Engineer.
+SETTING OUT WORK
+The contractor, at his own expenses, is to set out works and take all measurements and dimensions required for the erection of his materials on site; making any modifications in details as may be found necessary during the progress of the works, submitting any such modifications or alterations in detail to the Engineer before proceeding and must allow in his tender for all such modifications and for the provision of any such sketches or drawings related thereto.
+TESTING ON SITE
+The contractor shall conduct during and at the completion of the installation and, if required, again at the expiration of the maintenance period, tests in accordance with the relevant section of the current edition of the Regulations for the electrical equipment of buildings issued by the I.E.E of Great Britain, the Government Electrical Specifications
+No. 1 and No.2, Electric Supply Company’s By-Laws, Communications Authority of Kenya (CAK) requirements or any other supplementary Regulations as may be produced by the engineer.
+Any faults, defects or omissions or faulty workmanship, incorrectly positioned or installed parts of the installation shall be rectified by the contractor at his own expense.
+GENERAL SPECIFICATIONS FOR LIFTS INSTALLATIONS
+REGULATIONS
+All Apparatus and materials supplied and work carried out shall comply with the provisions of the following documents: -
+(a) The latest Edition of I.E.E Regulations
+(b) The Kenya Power Ltd By-laws
+(c) The Electric Power Act and the Rules made there under.
+(d) EN81 and C.P 407 (1972)
+(e) The requirements of the Directorate of Safety and Health Services for the Kenya Government, Factories Act of 2007 SECTION 63. The contractor shall avail all the certificates.
+(f) Any other regulations governing lift and escalator installations in Kenya
+(g) Kenya Bureau of Standards (KBS) lifts standard KS 2169 – 1 BUILDER’S WORK BY LIFT CONTRACTOR Lifts Shaft
+(i) The dimensions of the lift shafts are 2300mm (width) by 2780mm (depth) at narrowest points. It shall be the responsibility of the lifts Contractor to verify the dimensions of the lifts shaft before placing any orders for importation. The Employer/employer’s representative will bear neither responsibility nor liability for any approximate dimensions issued – as a guide to the Contractor.
+(ii) The lift Contractor shall provide cut-outs for hall buttons, hall position indicators, hall lanterns, shaft ventilations and fire man’s switch.
+It shall be the responsibility of the lifts Contractor to provide, properly position and fix the hall buttons, hall indicators, hall lanterns, fire man’s switches, door frames, sills and architraves.
+(iii) The lift Contractor shall provide the necessary scaffolding for erection of equipment and hoarding to secure the work area from general public and maintain safety of the people and other installations in the building.
+(iv) The lift Contractor shall provide temporary electricity supply for erection and shaft lighting, and thereafter a permanent supply from an appropriate isolator.
+Lifts Pits
+The lifts contractor shall provide and fix ladders where such facility may be required as stipulated in BS 5655, and terminal and over travel limit switches.
+Lift Motor Room
+The lift Contractor shall provide the following in the lifts motor room:
+(i) Cut-outs for roping, safety gear ropes, selector tapes (where provided) cabling etc. in the lift room floor.
+(ii) Lifting beam in the form of a rolled steel joist if required.
+(iii) General lighting cable ducts and conduits and power and ventilation equipment.
+Access
+The lift Contractor shall provide stairway access with lockable doors to the lifts motor room. On the outer side of the door shall be written in red letters:
+“DANGERS 415 VOLTS – LIFT MOTOR ROOM – NO
+UNAUTHORISED PERSON ALLOWED INSIDE”
+Builder’s Work
+The lifts Contractor shall provide for:
+(i) All chasing, shaft ventilation and making good
+(ii) All drilling and plugging of holes in floors, walls, ceiling and roofs for security services, and for equipment requiring screw or bolt fixing.
+(iii) Any purpose made fixing brackets
+FIREMAN’S SWITCH FOR THE LIFTS
+A fireman’s control switch shall be provided in the down terminal floor, main entrance lobby. The Fireman‘s switch shall be of the type approved by the Engineer.
+Operation of the Fireman’s switch shall stop the lift car on the next landing but without opening the car and landing doors and immediately return the lift to the ground floor irrespective of any other calls and park lift with doors open. The car will then become in-operative.
+EMERGENCY ALARM SYSTEM
+An emergency alarm system and an intercom shall be installed between the car, the motor room, and the reception desk on the ground floor.
+The alarm system shall be clearly labeled “Emergency Alarm”. On pushing an alarm button, the system should ring simultaneously in the car, motor room and the reception desk.
+The lift Contractor shall carry out the wiring in the lift car and between machine and the reception desk. The power supply for the alarm system shall be derived from a self-recharging unit.
+EMERGENCY DOOR KEYS
+It shall be possible to open every lift-landing door by the use of a release key whether or not the lift car is in the landing zone. The key hole shall be unobtrusive and located at high level.
+CALL STATION AND OPERATING PANEL BUTTONS
+The call station, distributed between the lifts on each landing, and operating panel buttons shall be micro-motion push button.
+INTERFERENCE SUPPRESSION
+The lift motor and auxiliary controls shall be suppressed so as not to interfere with local radio and television reception and closed circuit television or Electro mechanical equipment within the building.
+The suppression shall be carried out in accordance with B.S. 800 and all suppression devices incorporated shall comply with B.S. 5655.
+PROTECTION PADS
+The lifts Contractor shall supply one set of protective quilted cover pads to approval for passenger lift cars.
+CAR EMERGENCY LIGHTING
+The lift car shall be provided with an emergency light fitting operating from a self-recharging battery unit. The emergency light will be built in the car-operating panel.
+TEST
+Both on completion of his work on the lift and at the end of the guarantee period, the lift Contractor shall carry out all the tests as required and in accordance with B.S 5655 part 7 in the presence of the Engineer and shall provide all the necessary instruments, labour and materials to do so at his cost.
+Damage occurring, as a result of these tests will be made good by the Lifts Contractor to the Engineer’s satisfaction at his expense.
+1No. (one) copy of the test certificate for lift should be forwarded to the Engineer within 4 days of completion of the last test.
+TRAINING
+The tenderer shall provide in his tender for the attachment on site, for training in the maintenance of the lifts, of 3No.technicians during the dismantling, installation, testing and commissioning period.
+PROTECTION AGAINST POWER/VOLTAGE FLUCTUATIONS, SURGE AND TRANSIENT
+CURRENTS
+The lift equipment and all its controls shall be protected against power/ voltage fluctuations, surges and transient currents. The contractor shall provide for and install all the necessary equipment for this protection.
+The protective switchgear shall be verified by the Engineer during the overseas factory inspection.
+INITIAL STATUTORY INSPECTION
+The tenderer shall allow in his tender for the initial statutory inspection of the lifts by an Approved Government Lift Inspector during the commissioning of the new lifts, and thereafter for inspection at intervals of six (6) months periodic time during the 12 months defects liability period. One of the inspections shall be done after the expiry of the defects liability period on confirming that all the defects (if any) have been corrected by the lifts contractor.
+The employer and the contractor shall, at each inspection, each retain a copy of the lift inspection certificate while the original will be submitted to the Ministry of Labour and Human Resources Development.
+INITIAL MAINTENANCE
+The tenderer shall allow in his tender for the initial routine service maintenance of the new lifts once a month during the 12 months defects liability period and shall carry out all necessary adjustments and repairs, cleaning, greasing and oiling of moving parts.
+During the initial maintenance of the new lifts, the tenderer shall also allow in his tender for all tools, instruments, plant and scaffolding and the transportation thereof, as required for the correct and full execution of these obligations and the provision, use or installation of all materials or parts which are periodically renewed such as brake linings etc., or parts which are faulty for any reason whatsoever excepting always acts of God such as storm, tempest, flood, earthquake and civil revolt, acts of war and vandalism.
+The contractor shall also provide a 24 -hour break-down service to attend to faults on or malfunctioning of the installation between the routine visits of the defects liability period.
+A monthly report of any works done upon the installation shall be supplied to the Engineer.
+REGISTRATION OF THE NEW LIFTS
+The tenderer shall allow in his tender for the registration of the new lifts with the Ministry of Labour including payments of any fees that may be required. It is the responsibility of the Contractor to avail the registration certificate to the client once the registration has been done.
+INTERIOR LIFT CAR FINISHES
+The interior lift car finishes including ceiling, floor, cabin panels, car door, landing door and architraves shall be to the Engineers approval in liaison with the Client. The approval will be within the range of the manufacturers’ range of finishes in their brochures. The tenderer must therefore allow for this in their bid.
+FACTORY INSPECTION
+The employer shall be entitled to have the quantity and quality of the imported lifts materials inspected by two number (2No.) engineers appointed by the Project Manager, and one (1No.) representative for the employer.
+The said inspection shall be carried out at the factory of manufacture of the lifts materials during normal working hours and the successful tenderer shall give written notice to the Project Manager at the latest thirty
+(30) calendar days in advance of the date that the lifts materials are ready for inspection.
+Travel (including ground, air travel and airport passage taxes) and full board accommodation expenses in at least a three (3) star hotel incurred by the engineers appointed by the Project Manager, and the employer’s representative shall (see clause 17.1) be borne by the contractor. The contractor shall also meet out of pocket expenses for the officers at Government of Kenya rates for the duration of the factory inspection. The costs incurred shall be re-imbursed to the contractor from the provisional sum allowed in page (I/7) of the Bills of Quantities.
+The inspection period shall be five (5) working days excluding travelling time.
+If as a result of the inspection any of the lift materials are found to be defective, the successful tenderer shall replace the defective materials and determine a new date as when a new inspection shall be performed at the expense of the contractor.
+The successful tenderer shall only ship the lift materials after the said factory inspection.
+PARTICULAR SPECIFICATIONS FOR LIFTS INSTALLATIONS
+LOCATION OF SITE
+The site of the proposed works is at Karatina University, Nyeri County.
+DESCRIPTION OF THE WORKS
+The project comprises the supply, installation, testing and commissioning of Modern microprocessor control based lifts including associated builders and electrical works.
+CLIMATE CONDITIONS
+The following climatic conditions apply at the site of the contract work and the equipment, materials and the installations shall be suitable for these conditions.
+Altitude 1798M above Sea level
+Mean Maximum Temperature 28.7°C
+Mean Minimum Temperature 12.8°C
+Range of Relative Humidity 48%-93%
+Salt in the atmosphere 0.02%
+Mean Rainfall 897mm
+Extremely heavy rainfall is experienced at certain periods of the year and the contractor shall be deemed to have taken account of this factor both in his prices and his planning of the execution of the contract works.
+GENERAL REQUIREMENTS
+The lift Contractor shall supply, deliver unload, hoist, fix and erect, test and commission all the equipment, plant and materials in accordance with all specifications contained in this document including the Building plans to provide a complete and operable installation.
+The lift Contractor shall become liable for defects and be responsible for the initial maintenance of the lifts installed all as specified here in.
+PARTICULAR REQUIREMENTS
+The tenderer shall provide factory compliance certificate for EN 81 – 1/1998 to prove compliance with this European code. Failure to provide this shall render the tender non –responsive and hence the bid will not be considered.
+TECHNICAL SPECIFICATION FOR THE LIFT
+LIFT
+No. of Units : One (1No.)
+Load : 1350Kg (18 persons)
+Speed : 1.5 m/s
+Drive : AC gearless closed loop digital VVVF (microprocessor controlled) Control system : Electronic. Fully software based microprocessor controlled system
+No. of stops : 4No. (G, 1, 2 and 3 Floors)
+Travelling cable : To have a travelling cable to serve as interface for fire alarm system, C.C.T.V and Audio System.
+Lift Pit : Minimum 1700mm (subject to confirmation on site) Head room : 4050mm - (subject to confirmation on site) Normal Operation : Simplex Power requirements : 415V ac, 3 phase, at 50Hz complete with Power stabilizer / regulator Machinery : Gearless, Machine Room Less (MRL). Any other machinery to be located in shaft.
+Travel Height : 15M i.e floor to floor height =3750mm (subject to confirmation on site) Shaft size : 2300mm (width) by 2780mm (depth) minimum (subject to confirmation on site) Other main facilities and functions to be include : Car door operation shall be fully automatic with (infra-red) electronic door sensors : Car position indicator on every floor : Door button – re-open : Voice guidance system (voice synthesizer) : Emergency power operation and system backing : Intercom facility – 3 way : Alarm power unit and bell complete with a maintained back-up power supply : Safe landing with deviation of not more than 3mm : Floor position indicator at every floor : Independent service key operation : Signal floor lantern with sounders or car arrival chimes on all floors : All the lift call buttons and car operation pannels must have buttons for the disabled (Braille for the blind and button for wheel chair users) : Remote control car stop (emergency) : Cabin ventilation shall be tropicalised high Capacity cylinder type operation.
+: Car extract fan should be powerful, quiet, drought maintained back-up power supply : Shall incorporate an Audio Visual car overload device.
+: Shall have forced ventilation key switch.
+Code compliance : The lift shall comply with BS 5655 or European Specification equivalent code EN 81-20, EN81-50 and KS 2169 -1 Structural Openings: The lift Contractor shall set the landing doors at 10mm from the finished floor levels so as to get a fall away from the landing to prevent water from flowing down the lift shafts when washing up.
+Entrances: The lift car shall have automatic high speed power operated centre opening telescopic door of 1000mm wide by 2100mm high Car door: - Stainless steel to Engineer’s approval.
+Landing door: -Stainless steel to Engineer’s approval.
+Landing door architraves: -Architraves to be granite tiles of a client approved colour with an aluminium strip at the edge, all to the Engineer’s approval.
+Wall switches: - All operating switches in the lifts shaft shall be of the totally enclosed drip proof type.
+Lighting: - Indirect LED Lighting shall be fitted in the car to a level of 150 lux. The fittings shall be fully recessed to prevent damage by tall items and have automatic ON/OFF energy saving features. Emergency car lighting to be incorporated Cabin walls: - Stainless steel with padded canvas to Engineer’s approval.
+Mirror: - Three Quarters of height and full width of the car rear panel.
+Door Operation: - Heavy duty variable frequency driven door operators on a frame above the lift car.
+Fully adjustable door open and close speeds- Micro-processor controlled.
+o Intelligent speed adjustments to cope with traffic requirements o Full curtain electronic infrared 3 dimensional detectors.
+o An electro mechanical type tested interlock shall be provided, fitted on the landing door and operated by the door lock cam on the lift car to prevent movement of the lift car until the landing door is both mechanically and electronically locked.
+Hand rails: - Flat sectioned with bright brass plating hand rails to be provided on the three panel sides. Additionally, Goods lift to have Brushed stainless steel protective bumper guard strips around the circumference.
+Emergency light: - Emergency light in the lift cars shall be 6 watts complete with a maintained back-up power supply Signal Hall Lanterns: -LCD displays and different tones for up and down motions.
+Signal fixtures: - Wide angle view car position indicator unit with high reliable LED technology.
+Floor buttons: - Micro motion with ring illumination Brushed stainless steel plate with Braille indication and button for wheel chair users.
+Floor: - Lift to have atleast 20mm granite tiles of a client approved colour.
+Car position indicators: - Car position indicators shall be digital LCD type & Buzzers.
+Car direction indicators: - Car direction indicators shall have polycarbonate Covers and 160o angle view.
+Manual operation: - Provision shall be made for manual raising and Lowering by means of pokeless Wheel. This wheel shall be mounted on the drive motor or provided at the controls for the machine-room less lifts.
+Guarantee of Spare parts: - The tenderer must confirm in writing and provide Written commitment from manufacturer, the availability of parts for the make of lift proposed for installation, for a continuous period of at least 10 (Ten) years.
+Painting: All parts of the control equipment, switchgear trunking bed plates and closed sections of metal parts which will not be accessible for painting after erection shall be given three coats of paint at the manufacture’s works. All bright surfaces shall be coated with lacquer or other protective coating before leaving the manufacturer’s works. Metal works in the lift shaft shall be painted on site with three coats of best quality oil paint.
+The lifts machine and other machinery located in the lifts motor room shall be painted with three coats of best quality oil paint one coat being applied after erection.
+Construction: - In general, the lift car shall be constructed from pressed steel. The method of construction and strength of lift cars, doors and panels shall comply with B.S. 5655. Part
+1 1970 and the amendments and in accordance with European code EN 81.
+Base frame:- The complete hoisting equipment shall be mounted on a base frame of fabricated steel which when installed shall be insulated from the building structure by means of rubber or other approved sound and vibration isolated material provided and fixed in an approved manner between frame and the supporting beams.
+Facilities for the Disabled: Shall comply to EN81 Communication & Monitoring Equipment wiring:
+The lifts shall be fully equipped with an industry standard interface (LON, BACnetetc,) for Building management system interconnection for remote monitoring and control. The lifts shall also have an interface for integration with the facility’s access control system SECTION VII: STATEMENT OF COMPLIANCE
+a) I confirm that my bid is in compliance with all clauses of the General Conditions, General Specifications and Particular Specifications in this Tender.
+Signed ………………………………………………….……… for and on behalf of the tenderer In the capacity of ………………………………………………………………… Date. ……………………………………………………………..
+Official Rubber Stamp ……………………………………………………………………………… SECTION VIII: TECHNICAL SCHEDULE
+1. General Notes to the Tenderer
+1.1 The tenderer shall submit technical schedules for all materials and equipment upon which he has based his tender sum.
+1.2 The tenderer shall also submit separate comprehensive descriptive and performance details for all plant apparatus and fittings described in the technical schedules. Manufacturer’s literature shall be accepted. Failure to comply with this may have his tender disqualified.
+1.3 Completion of the technical schedule shall not relieve the Contractor from complying with the requirements of the specifications except as may be approved by the Engineer.
+TECHNICAL SCHEDULE
+The tenderer must complete in full the technical schedule. Apart from the information required in the technical schedule, the tenderer MUST SUBMIT comprehensive manufacturer’s technical brochures and performance details for all items listed in this schedule (fill forms attached).
+ITE
+M
+DESCRIPTION MANUFACTURER COUNTRY
+OF
+ORIGIN
+REMARKS
+(Catalogue No. etc.)
+A Lift
+Catalogue must be attached for all the items in the schedule of material above SECTION IX - BILLS OF QUANTITIES
+(a) Preambles
+1. The method of measurement of completed work for payment shall be in accordance with THE STANDARD METHOD OF MEASUREMENT FOR BUILDING WORKS FOR EAST AFRICA 2008 EDITION
+2. The Site is situated in KAGOCI, MATHIRA, NYERI COUNTY It is approximately 130 Kilometers from Nairobi. Access to the site shall be through KARATINA TO KAGOCI ROAD, Which is an existing public road. Any damage caused to the surfaces of this road shall be made good at the Sub- Contractor's expense. The Contractor shall visit the site and acquaint itself with its nature and position, the nature of the ground, substrata and other local conditions, positions of existing power, water and other services, access roads or any other limitations that might affect his cost or progress. No claim for extras shall be considered on account of lack of knowledge in this respect.
+3. The Sub-Contractor shall allow for the payment of all bank charges in connection with the procurement of Bank Guarantees and stamp charges in connection with this contract Agreement.
+4. The Sub-Contractor shall carry out the various sections of the Works in such an order as the Architect May direct. The Procuring Entity reserves the right to occupy the Works by sections on completion provided that such occupation is considered to be both practical and reasonable and will not interfere with the Works. The Contractor shall allow any costs associated with such occupation.
+5. The Sub-Contractor shall complete and deliver the Works in the period inserted in the Form of Tender as his time for completion of the Works from the date for Possession, to be agreed with the Engineer. The Contract Period is presumed to have been calculated making due allowance for seasonal inclement weather conditions.
+No claim for extension of time due to the normal in clement weather for this area shall be entertained.
+6. The Sub-Contractor shall, upon receiving instructions to proceed with the Works, draw up a Programme and Progress Chart setting out the order in which the Works are to be carried out, with the appropriate dates there
+of. This Chart shall be agreed with the Architect and no deviation from the order set out in it will be permitted without the written consent of the Engineer. The Contractor will be responsible for arranging the above programme with all his sub-Contractors and Specialties. The Contractor shall allow in his rates for carrying out this exercise, and for updating it as required.
+7. The Sub-Contractor shall submit to the Architect on the first day of each week or such longer period as the Architect from time to time direct, a Progress Report and any information for the proceeding period, showing the progress during the period and the up-to-date cumulative progress on all important items of each section or portion of the Works.
+8. The Sub-Contractor shall arrange for photographs of the Site to be taken by a professional photographer approved by the Engineer. The Photographs shall provide a record of the Site and adjacent are as prior to the commencement of the Works and shall cover such portion of the works in progress and completion as the Architect shall direct. All prints shall be full plate size, unmounted, and marked on the reverse side with the date of exposure, identification reference and brief description. The copyright of all photographs shall be vested in the Procuring Entity. The negatives and four prints from each negative shall be delivered to the Architect within two weeks of exposure.
+9. Figured dimensions are to be followed in preference to dimensions scaled from the Drawings, but whenever possible dimensions are to be taken on the Site or from the buildings. Before any work is commenced by Sub- Contractors or Specialist Firms, dimensions must be checked on the site comparable dimensions shown on the drawings. The Contractor shall be responsible for the accuracy of such dimensions.
+10. Prior to commencement of any work the Sub-Contractor is to ascertain from the relevant Authorities the exact position, depth and level of all existing electric cables, waterpipes or other services in the area and he shall make whatever provisions may be required by the Authorities concerned for the support and protection of such services. Any damage or disturbance caused to any services shall be reported immediately to the Architect and the relevant Authority and shall be made good to their satisfaction at the Contractor's expense. Where appropriate the Contractor shall open up the ground in advance of the main work by hand digging if necessary, to locate precisely the position and details of the services which are likely to affect his operations.
+11. The Sub-Contractor shall include in his prices for the transport of materials, workmen, etc./, to and from the site of the proposed works, at such hours and by such route as are permitted by the Authorities.
+12. The Sub-Contractor will be required to make good, at his own expense and damage he may cause to the present road surface and pavements within or beyond the boundary of the Site, during the period of the works. All existing paths, storm water channels, etc., that may be destroyed or damaged during the progress of the Works shall be reinstated by the Contractor to the satisfaction of the Engineer.
+13. The Sub-Contractor is to allow for complying with all instructions and regulations of the Police Authorities.
+14. The Sub-Contractor shall constantly keep on the Works a Literate English-speaking Agent or Representative, competent and experienced in the kind of work involved, who shall give his whole time to the superintendence of the works. (Including works of sub – contractors). Such Agent or Representative shall receive on behalf of the Contractor directions and instruction from the Engineer, and such directions and instructions shall be deemed to be given to the contractor in accordance with the Conditions of Contract. The Agent shall not be replaced without the specific approval of the Engineer.
+15. The Sub-Contractor shall give the Architect reasonable notice of the intention to set out or take levels for any part of the Works so that arrangements may be made for checking the work. The accuracy of setting out and leveling shall be within the tolerances specified in the Specifications or on the Drawings. The checking of setting out or leveling by the Architect shall not relieve the Contractor of his duties or responsibilities under the Contract.
+16. Sub-Contractor must take steps necessary to safe guard and shall beheld fully responsible for any damage caused to existing and adjacent property, including buildings that are not a subject of demolition. He shall make good at his own cost damage to persons and property caused there on, and he shall indemnify the Procuring Entity against any loss or claim that may arise.
+17. The Sub-Contractor shall take such steps and exercise such care and diligence as to minimize nuisance arising from dust, noise or any other cause to the occupiers of the existing and adjacent property. He must provide such temporary and special screens and tarpaulins or gummy bags, hoarding, barriers, warning signs etc. as he considers necessary and sufficient for the protection of the existing and adjacent property and or prevention of nuisance etc. as directed by Engineer.
+18. The Sub-Contractor s attention is drawn to the standards levy order which was amended on 15thOctober 1998.Legal notice No.154 of 1998. The Contractor is required to pay a monthly level of 0.2% of his factory price of construction works with effect from January 1999. Tenderer shall allow for this in the build-upo f his rates.
+19. The Sub-Contractor shall provide all necessary hoists, tackle, plant, equipment, vehicles, tools and appliances of every description for the due and satisfactory completion of the Works and shall remove the same on completion. All such plant, tools and equipment shall comply with all regulations in force throughout the period of the Contract and shall be altered or adopted during the Contract period as may be necessary to comply with any amendments in or additions to such regulations.
+20. Cover up all and protect from damage, including damage from in clement weather, all finished work and unfixed materials, including that of Sub-Contractors, etc., to the satisfaction of the Architect until the completion of the Contract.
+21. The Sub-Contractor shall, after completion of the works, at his own expense, remove and clear away all surplus excavated demolition materials, plant, rubbish and unused materials and shall leave the whole of the Site and Works in a clean and tidy state to the satisfaction of the Engineer, sheds, camps, etc. Particular care shall be taken to leave clean all floors and windows and tore move all paint and cement all rubbish and dirt as it accumulates. The Contractor is to find his own dump and shall pay all charges in connection there with.
+22. The Sub-Contractor hall furnish at the earliest possible opportunity before work commences, and at his own cost, any samples of materials and workmanship that may be called for by the Architect for the approval or rejection, and any further samples in the case of rejection, until such samples are approved by the Engineer.
+Such samples, when approved, shall be the minimum standard for the work to which they apply. The procedure for submitting samples of materials for testing or approval and the method of marking for identification shall be as laid down by the Engineer. The Sub-Contractor shall allow in his Tender for such samples and tests, including those in connection with his Sub-Contractors work.
+23. The Sub-Contractors attention is drawn to the Finance Bill of the year 2000/2001 on withholding tax on contractual payment section 35(7)(i)(ii) which became effective on 1st July 2000. A 3% withholding tax will be applicable to all interim. The contractor shall allow for any costs arising resulting there from in the build-up of rates.
+24. The National Construction Authority is a state corporation established under the national construction authority Act No.14 of 2011. The broad Mandate of the Authority is to oversee the construction industry and coordinate its development. The National Construction Authority Regulations 2014 with an effective date of 6thJune 2014, regulation 25, - Allow 0.5% of the tender sum/contract sum for construction levy.
+25. The Contractor attention is drawn to Finance Bill of 1993 where VAT was introduced in all contracts for construction services. The tenderer is also drawn to VAT Act Cap 476 clause 19(9). The tenderer must allow for VAT
+26. The contractor shall allow and pay for all insurance to cover risks and indemnities required in the Conditions of Sub-Contract.
+27. It will be deemed that the tenderer will have visited the site, and to have taken into consideration any special difficulties and requirements not referred to herein but associated with the conditions of existing facilities, ground levels etc, as the case maybe, and to have made allowance for such in this tender
+28. The tenderer shall be required to supply equipment/items which comply with the technical specifications set out in the bid document
+29. The tenderer shall, where applicable, provide leaflets and catalogues giving technical and physical details of the equipment/items being offered by them as an integral part of his bid.
+30. Unless otherwise specified in the particular specification, Tenderers shall assume that all fittings required will be import duty paid.
+31. The Sub-Contractor shall allow for and provide at their own cost as-built drawings to Engineer’s approval
+(b) Measured work items
+KARATINA UNIVERSITY LIBARARY - LIFT SUB-CONTRACT
+PRICE SCHEDULE No. 1.0 - CONTRACT PRELIMINARIES
+Item Description Qnt Unit Rate
+(Kshs)
+Cost (Kshs)
+1.1 Performance bond Sum
+1.2 Insurances Sum
+1.3 Samples Sum
+1.4 Record Drawings(As Installed) Sum
+1.5 Testing and Inspection Sum
+1.6 Initial Maintenance Sum
+Total Carried Forward to Price Summary Page
+KARATINA UNIVERSITY LIBARARY - LIFT SUB-CONTRACT
+PRICE SCHEDULE 2.0 – PRICE FOR 1NO. LIFT
+Item Description Qnt Unit Rate (Kshs) Cost (Kshs)
+2.01 Price for all imported materials (give break-down on a separate sheet)
+1 Item
+2.02 Price for locally purchased materials, installation, testing and commissioning costs (give breakdown on separate sheet).
+1 Item
+2.03 Allow for any statutory registration of the new lift with the Ministry of Labour
+1 Item
+2.04 Price for full service maintenance of the 1No.new lifts during the
+12 months defects liability period for whole period "Initial maintainenace" clause @ Kshs. ………….........………per month
+1 Item
+2.05 Price for statutory inspection of the 1No.new lift on commisioning and there after two times during the12 months defects liability period for whole period as described on page 36 "Initial statutory inspection" clause
+1 Item
+2.06 Price for 4 sets of operation and maintenance manuals as described in the specifications.
+1 Item
+2.07 Price for 2 sets of record drawing as described in the specifications.
+1 Item
+2.08 Associated Electrical Installation Works Allow for related electrical installation works (power distribution and shaft lighting) to the new lift
+1 Item
+2.09 Price for the travelling cable for interfacing fire alarm system, C.C.T.V, telephone and Audio system (the systems to be installed by others). Include high quality speakers connected to the cable and installed in the lift cars to engineers’ approval.
+1 Item
+2.10 Provide for testing and commissioning of the Lift 1 Item Sub-Total For 1No. Lift Carried Forward to Price Summary Page KARATINA UNIVERSITY LIBARARY - LIFT SUB-CONTRACT PRICE SUMMARY Item Description Cost (Kshs)
+1 Subtotal for Schedule 1.0 – Preliminaries
+2 Subtotal for Schedule 2.0 - 1No. Lift
+3 Allow for training of technicians as described in the "Training" Clause
+4 Contigency
+Allow a Provisional Sum of Kenya Shillings Kshs. 400,000/- contingency to be used at the discretion of the Project Engineer 400,000
+5 Allow for any discounts
+Grand Total of Prices Carried Forward to Form of Tender including VAT Signed by Tenderer …………………………………………………………….
+P.I.N. ……………………..VAT Reg. No ……………………………………………… Date ………………………………………………………………………………………… Official rubber stamp …………………………………………………………………….
+Signed by Witness ………………………………………………………………………….
+Name of Witness …………………………………………………………………………..
+Address ……………………………………………………………………………………
+Date ………………………………………………………………………………………….
