@@ -422,6 +422,79 @@ A compliance verdict is the one-word answer a matrix row carries after its quote
 Most do. Certifications, insurance policies and registrations carry an expiry or renewal date, and a tender usually asks for the certificate to be valid at the closing date. Record the expiry beside the fact and compare it with the closing date, not with today. A certificate that lapses before the deadline is a gap you want to see weeks early.
 `;
 
+const POST5_BODY = `
+Loopio's pricing page publishes no price. Read on 28 December 2026, it lists three tiers, Foundations, Enhanced and Enterprise, with "Let's Talk" on Foundations and "Request Pricing" on the other two, and ends in a custom quote. The page's FAQ says the Foundations tier includes 10 seats. Here is what the page does say, what to ask before you get on a call, and what a one-person bid manager can buy today.
+
+Last updated 28 December 2026.
+
+## What does Loopio's pricing page say?
+
+The page (loopio.com/pricing, read 28 December 2026) opens with the line "Unlimited projects. Unmatched AI. Endless Possibilities." and then three plan cards. Each card carries a short description, a call to action, and a list of what the plan includes.
+
+| Tier | Who the page says it is for | Price shown | What the card lists |
+|---|---|---|---|
+| Foundations | "For smaller or sales-led proposal teams." | Let's Talk | Unlimited Projects, Unlimited Library Entries, Generative AI, 10 customizable themes, Standard customer support |
+| Enhanced | "For centralized, collaborative teams." Tagged "Most Popular". | Request Pricing | Everything in Foundations, plus Multi-Language Library, Confidential projects, Multi-step reviews, 15 customizable themes, Standard customer support |
+| Enterprise | "For global companies with multiple teams." | Request Pricing | Everything in Enhanced, plus Separate business units, Unique sandboxes, Custom number of seats, 20 customizable themes, Premium customer support |
+
+Below the three cards the page lists "Add-On Options": Project Translations ("Translate and answer RFPs in more than a dozen languages"), Onboarding Packages ("Support that sets your whole team up for success") and Industry Integrations ("Connect to your existing tools, including Copilot, ChatGPT, and more"). No add-on carries a price.
+
+A support section follows, promising training and setup from an Onboarding Manager, ongoing guidance from Customer Success, an on-demand learning hub, and customer support by phone, email and in-app. The page then invites you to "Get Started with a Custom Quote": "Our team is happy to book a call to build a custom quote, tailored to your specific requirements." There is a "Request Pricing" form with fields for work email and job title, and the FAQ invites you to "book 15 minutes with our sales team".
+
+The FAQ adds three facts that are not on the cards. On cost: "We offer flexible pricing options, starting with our Foundations tier, which includes 10 seats and is suitable for smaller, sales-led RFP teams. For more mature, collaborative proposal teams, we recommend the Enhanced or Enterprise package." On user levels: permissions can be set to one of four levels when collaborating on projects, "No Access, Participant, Creator, or Full Access". And on comparison, it points to a Loopio vs Responsive page and a guide to choosing RFP software.
+
+## What does the page not say?
+
+The page states no price, in any currency, for any tier. It states no contract length, no billing period, no per-seat rate and no add-on price. It does not say whether Foundations can be bought with fewer than 10 seats, or what happens to the seat count beyond them; only Enterprise lists "Custom number of seats". It names no certification or security standard on the pricing page itself, though a Security & Compliance page sits in the site navigation. It also does not say what migrating an existing answer library involves.
+
+None of that means Loopio is expensive or cheap. It means the page is a sales enquiry, not a price list, and the figure you plan against only arrives after a call. That is the honest answer to "how much does Loopio cost": as of 28 December 2026, Loopio does not publish it.
+
+## What should you ask Loopio before a quote?
+
+Go to the call with the questions that move the number, and write the answers down:
+
+1. **Seats.** How many seats does the quote include, and what does each additional seat cost? Foundations "includes 10 seats"; ask what a team of two or three pays, and whether a smaller seat count is possible.
+2. **Library migration.** Does the quote include moving your existing answers, case studies and boilerplate into Loopio's library, and is migration priced separately? Ask what format they need and how long it takes.
+3. **Add-ons.** Project Translations, Onboarding Packages and Industry Integrations are listed as add-ons with no price on the page. Ask which ones are in the quote, which are optional, and what each costs.
+4. **Contract length and billing.** The page states no term. Ask for the minimum term, the billing period, the payment schedule, the renewal date, the notice period to leave, and whether the price is fixed or rises on renewal.
+5. **Support level.** Standard support on Foundations and Enhanced, Premium on Enterprise. Ask what the difference is in response times and channels, and whether onboarding is included or an add-on.
+6. **What happens to your content if you leave.** Ask how you export the library and projects, and in what format.
+
+Two more are worth asking because the page does not answer them: what the product does with a tender beyond answering questions (does it extract requirements and score compliance?), and whether the price includes the generative AI features listed on every card. If the answers are vague, ask for them in writing before you sign.
+
+## When is a team the right answer?
+
+Be honest about this: if you are buying for a team, Loopio's page is describing the right kind of tool. Unlimited library entries, multi-step reviews, confidential projects, a multi-language library, separate business units for Enterprise, and four permission levels from No Access to Full Access. Those are features for a group of people maintaining a shared bank of approved answers and sending drafts through review. The page's own framing says as much: Foundations is "for smaller, sales-led proposal teams", Enhanced "for centralized, collaborative teams", Enterprise "for global companies with multiple teams".
+
+If that is your situation, a shared library with reviews and roles is the thing you are buying, and a tool built around a single user will not replace it. TenderShred is not that tool. It is a single-user workspace, it does not write your response, and it has no shared multi-user library. The comparison of the two, field by field, is on the [TenderShred and Loopio comparison page](/compare/loopio), and the wider set of comparisons is on the [compare hub](/compare).
+
+## What can a one-person bid manager buy today?
+
+If you are one bid manager who rebuilds a compliance matrix in a spreadsheet every time an RFP lands, you do not have to wait for a quote. TenderShred publishes its prices on the [pricing page](/pricing), in USD:
+
+- **Single Tender Pack, $49 one-time.** One tender credit: one shred, the matrix, coverage scoring and gap list, and the outline export. No recurring charge.
+- **Bid Pro Workspace, $499 a month.** Up to 15 active tenders, the evidence library and coverage scoring, the executive summary and all exports.
+
+TenderShred is a different job from Loopio's. Paste a tender or drop a PDF, DOCX or TXT on the [demo on the homepage](/) and press "Shred Tender": you get every requirement quoted word for word with its section, line and PDF page, a mandatory or desirable flag, any word limit and deadline, and a dealbreaker flag with a named reason. Add a company compliance profile of 28 fixed facts and every row gains a verdict: Met, Expiring soon, Expired, Not met or Needs answer. A "Met" means the account holder recorded that fact, with that reference and that expiry; TenderShred does not verify certificates with the issuer.
+
+Everything is deterministic code, with no LLM and no model: the same tender text always produces the same matrix, and the SHA-256 fingerprints of the source text and of the matrix are printed on the project view and in the export header. Exports are an Excel matrix, a Word skeleton and a Markdown outline. Each account is a single-user workspace, one seat, and both prices are sold in USD through Paddle as merchant of record.
+
+So the choice is not "which is cheaper" but "what are you buying". A team buying a shared answer library and a review workflow is looking at Loopio, and should get its quote. A single bid manager buying a fast, repeatable read of a tender, with a compliance matrix and a gap list, can start today at a published price.
+
+Loopio details read from loopio.com/pricing on 28 December 2026. Prices change; check Loopio's page before you buy.
+
+## FAQ
+
+**Does Loopio publish pricing?**
+No. As of 28 December 2026, loopio.com/pricing shows three tiers, Foundations, Enhanced and Enterprise, with "Let's Talk" on Foundations and "Request Pricing" on Enhanced and Enterprise. The page states no price, no currency and no contract length; it invites you to book a call or request pricing to build a custom quote.
+
+**What is Loopio's cheapest tier?**
+The page names Foundations as the starting point: "starting with our Foundations tier, which includes 10 seats and is suitable for smaller, sales-led RFP teams". It does not publish a price for Foundations. The card lists Unlimited Projects, Unlimited Library Entries, Generative AI, 10 customizable themes and Standard customer support.
+
+**Is there an RFP tool with a published price?**
+Yes. TenderShred publishes both of its prices on its pricing page, in USD: $49 one-time for a Single Tender Pack (one tender credit, with the matrix, coverage and gap list and outline export) and $499 a month for the Bid Pro Workspace (up to 15 active tenders, evidence library, coverage scoring, executive summary and all exports). Each account is a single-user workspace. The demo on the homepage needs no account.
+`;
+
 export const POSTS: Post[] = [
   {
     slug: "tender-compliance-matrix",
@@ -500,6 +573,24 @@ export const POSTS: Post[] = [
       "/pricing",
     ],
     body: POST4_BODY,
+  },
+  {
+    slug: "loopio-pricing",
+    title: "Loopio pricing: what its pricing page says (and does not)",
+    description:
+      "Loopio's pricing page publishes no price: Foundations is \"Let's Talk\", Enhanced and Enterprise are \"Request Pricing\". What the page says as of 28 December 2026, what to ask before a quote, and TenderShred's published prices.",
+    date: "2026-12-28",
+    targetQuery: "Loopio pricing",
+    image: "/images/blog/loopio-pricing.png",
+    imageAlt:
+      "Illustration of three pricing tier cards, each with an empty red-outlined price slot and grey placeholder bars",
+    relatedPages: [
+      "/compare/loopio",
+      "/pricing",
+      "/",
+      "/compare",
+    ],
+    body: POST5_BODY,
   },
 ]
 
