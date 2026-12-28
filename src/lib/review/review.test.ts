@@ -16,7 +16,13 @@ import { diffMatrices } from "~/lib/amendments/diff";
 import { fingerprintMatrix } from "~/lib/fingerprint";
 import { matrixRowsFromParsed } from "~/lib/matrix/rederive";
 import { parseTender } from "~/lib/parser";
-import { applyCorrections, correctionLines, reviewCountsLine, toParsedRequirements } from "./apply";
+import {
+  applyCorrections,
+  applyCorrectionsToAmended,
+  correctionLines,
+  reviewCountsLine,
+  toParsedRequirements,
+} from "./apply";
 import { applyReview, readReviewInput } from "./actions";
 import type { ReviewInput } from "./actions";
 import type { Correction, EffectiveRequirement } from "./types";
@@ -120,9 +126,12 @@ describe("corrections persist beside the parsed rows", () => {
   test("deleting a project deletes its corrections; another project's stay", async () => {
     const { store, user, project, rows } = await seeded();
     const other = await store.projects.create(user.id, { name: "Kept", sourceText: SOURCE });
-    await store.requirements.replaceForProject(other.id, matrixRowsFromParsed(PARSED));
+    const otherRows = await store.requirements.replaceForProject(
+      other.id,
+      matrixRowsFromParsed(PARSED),
+    );
     await applyReview(store, user.id, review(project.id, { requirementId: rows[0].id }));
-    await applyReview(store, user.id, review(other.id, { requirementId: rows[0].id }));
+    await applyReview(store, user.id, review(other.id, { requirementId: otherRows[0].id }));
 
     expect(await store.projects.remove(project.id, user.id)).toBe(true);
     expect(await store.corrections.listByProject(project.id)).toEqual([]);
@@ -449,7 +458,7 @@ describe("corrections reach the fingerprint, exports and amendment diff", () => 
       review: matrix,
     });
     expect(markdown).toContain("## Review corrections");
-    expect(markdown).toContain("Category: Legal → Commercial");
+    expect(markdown).toContain("Category: Technical → Commercial");
     expect(markdown).toContain("Commercial condition");
     expect(markdown).toContain("Rows removed from the matrix by a reviewer");
     expect(markdown).toContain(rows[0].quote);
@@ -470,10 +479,26 @@ describe("corrections reach the fingerprint, exports and amendment diff", () => 
     );
     // An amendment that changes nothing: against the raw parse the corrected
     // row would look like a change, against the reviewed matrix it does not.
-    const amended = parseTender(SOURCE).requirements;
+    const amended = applyCorrectionsToAmended(parseTender(SOURCE).requirements, matrix);
     const diff = diffMatrices(toParsedRequirements(matrix.rows), amended);
     expect(diff.modified).toHaveLength(0);
     expect(diff.unchanged).toBe(rows.length);
+  });
+
+  test("a rejected row stays out of the amended matrix", async () => {
+    const { store, user, project, rows } = await seeded();
+    await applyReview(store, user.id, review(project.id, { requirementId: rows[0].id, action: "reject" }));
+    const matrix = applyCorrections(
+      await store.requirements.listByProject(project.id),
+      await store.corrections.listByProject(project.id),
+    );
+    const amended = applyCorrectionsToAmended(parseTender(SOURCE).requirements, matrix);
+    expect(amended.map((row) => row.quote)).not.toContain(rows[0].quote);
+    const diff = diffMatrices(toParsedRequirements(matrix.rows), amended);
+    expect(diff.added).toHaveLength(0);
+    expect(diff.removed).toHaveLength(0);
+    expect(diff.modified).toHaveLength(0);
+    expect(diff.unchanged).toBe(rows.length - 1);
   });
 });
 

@@ -13,6 +13,7 @@
  *     `excluded` with its quote intact, so the exports can list it.
  */
 
+import { matchKey } from "~/lib/amendments/diff";
 import type { ParsedRequirement } from "~/lib/parser/types";
 import type { StoredRequirement } from "~/lib/store/types";
 import { ACTION_LABEL } from "./types";
@@ -400,6 +401,62 @@ export function correctionLines(matrix: {
     lines.push(parts.join(" · "));
   }
   return lines;
+}
+
+/**
+ * Carry the reviewer's corrections onto an amended parse, by quote match.
+ *
+ * The amended document is parsed fresh, so its rows come back with the parser's
+ * own values. A row whose quote matches a row in the reviewed matrix takes the
+ * reviewer's field overrides, so the amendment diff does not report a
+ * correction as a change; a row the reviewer rejected or merged away stays out
+ * of the amended matrix. Anything the amendment changed (a rewritten quote, a
+ * new word limit) is left as the parser found it and shows up in the diff.
+ */
+export function applyCorrectionsToAmended(
+  amended: readonly ParsedRequirement[],
+  matrix: Pick<EffectiveMatrix, "rows" | "excluded">,
+): ParsedRequirement[] {
+  const excludedKeys = new Set<string>();
+  for (const row of matrix.excluded) {
+    const key = matchKey(row.quote);
+    if (key.length > 0) excludedKeys.add(key);
+  }
+  const byKey = new Map<string, EffectiveRequirement>();
+  for (const row of matrix.rows) {
+    const key = matchKey(row.quote);
+    if (key.length > 0) byKey.set(key, row);
+  }
+
+  const out: ParsedRequirement[] = [];
+  for (const row of amended) {
+    const key = matchKey(row.quote);
+    if (key.length === 0) {
+      out.push(row);
+      continue;
+    }
+    if (excludedKeys.has(key)) continue;
+    const corrected = byKey.get(key);
+    if (!corrected) {
+      out.push(row);
+      continue;
+    }
+    const flagged = corrected.potentialDealbreaker === true;
+    out.push({
+      ...row,
+      category: corrected.category,
+      obligation: corrected.obligation,
+      requirementType: corrected.requirementType ?? row.requirementType,
+      actor: corrected.actor ?? row.actor,
+      responseType: corrected.responseType ?? row.responseType,
+      reviewStatus: corrected.reviewStatus ?? row.reviewStatus,
+      potentialDealbreaker: flagged,
+      potentialDealbreakerReason: flagged
+        ? corrected.potentialDealbreakerReason ?? row.potentialDealbreakerReason ?? null
+        : null,
+    });
+  }
+  return out;
 }
 
 /**

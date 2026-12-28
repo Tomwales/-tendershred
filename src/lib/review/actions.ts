@@ -46,7 +46,7 @@ import type {
 import { parseTender } from "~/lib/parser";
 import { getStore } from "~/lib/store";
 import type { Store, StoredRequirement } from "~/lib/store/types";
-import { toParsedRequirements } from "./apply";
+import { applyCorrections, applyCorrectionsToAmended, toParsedRequirements } from "./apply";
 import { CORRECTION_ACTIONS } from "./types";
 import type { Correction, CorrectionAction, CorrectionRowInput } from "./types";
 
@@ -445,7 +445,9 @@ export const getProjectAmendmentDiff = createServerFn({ method: "POST" })
       if (!found) return { ok: false, error: "Project not found." };
 
       const { requirements } = await refreshProjectMatrix(store, found);
-      const amended = parseTender(data.text).requirements;
-      return { ok: true, diff: diffMatrices(toParsedRequirements(requirements), amended) };
+      const corrections = await store.corrections.listByProject(found.id);
+      const matrix = applyCorrections(requirements, corrections);
+      const amended = applyCorrectionsToAmended(parseTender(data.text).requirements, matrix);
+      return { ok: true, diff: diffMatrices(toParsedRequirements(matrix.rows), amended) };
     },
   );
