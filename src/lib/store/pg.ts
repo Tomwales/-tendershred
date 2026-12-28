@@ -21,10 +21,12 @@ import type {
 import type {
   BillingState,
   BillingUpdate,
+  Correction,
   CreditGrant,
   CreditGrantResult,
   CreditSpendResult,
   Evidence,
+  NewCorrection,
   NewEvidence,
   NewProject,
   NewShareLink,
@@ -37,6 +39,7 @@ import type {
   StoredRequirement,
   User,
 } from "./types";
+import type { CorrectionRowInput } from "~/lib/review/types";
 import type { EvaluationCriterion, ExtractionReason } from "~/lib/parser/types";
 
 interface UserRow {
@@ -89,6 +92,25 @@ interface RequirementRow {
   evaluation_criteria: EvaluationCriterion[] | null;
   triggers: TriggerKeyword[] | null;
   markers: string[];
+}
+
+interface CorrectionRow {
+  id: string;
+  project_id: string;
+  requirement_id: string;
+  action: string;
+  review_status: string;
+  category: string | null;
+  obligation: string | null;
+  requirement_type: string | null;
+  actor: string | null;
+  response_type: string | null;
+  potential_dealbreaker: boolean | null;
+  note: string | null;
+  added_row: CorrectionRowInput | null;
+  merged_from: string[] | null;
+  created_at: Date;
+  updated_at: Date;
 }
 
 interface BillingRow {
@@ -290,6 +312,31 @@ CREATE TABLE IF NOT EXISTS bidpilot_credit_grants (
   price_id TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+-- Review corrections: one record per (project, row), stored alongside the
+-- parsed rows so the verbatim quote and its source location are never overwritten.
+CREATE TABLE IF NOT EXISTS bidpilot_corrections (
+  id TEXT PRIMARY KEY,
+  project_id TEXT NOT NULL REFERENCES bidpilot_projects(id) ON DELETE CASCADE,
+  requirement_id TEXT NOT NULL,
+  action TEXT NOT NULL,
+  review_status TEXT NOT NULL DEFAULT 'unreviewed',
+  category TEXT,
+  obligation TEXT,
+  requirement_type TEXT,
+  actor TEXT,
+  response_type TEXT,
+  -- NULL means "as parsed"; true confirmed, false removed.
+  potential_dealbreaker BOOLEAN,
+  note TEXT,
+  -- The row a reviewer introduced (a missed requirement, or half of a split).
+  added_row JSONB,
+  merged_from JSONB NOT NULL DEFAULT '[]'::jsonb,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (project_id, requirement_id)
+);
+CREATE INDEX IF NOT EXISTS bidpilot_corrections_project_idx
+  ON bidpilot_corrections(project_id);
 `;
 
 function toUser(row: UserRow): User {
@@ -407,6 +454,27 @@ function toEvidence(row: EvidenceRow): Evidence {
     type: row.type as Evidence["type"],
     body: row.body,
     tags: Array.isArray(row.tags) ? row.tags : [],
+    createdAt: new Date(row.created_at).toISOString(),
+    updatedAt: new Date(row.updated_at).toISOString(),
+  };
+}
+
+function toCorrection(row: CorrectionRow): Correction {
+  return {
+    id: row.id,
+    projectId: row.project_id,
+    requirementId: row.requirement_id,
+    action: row.action as Correction["action"],
+    reviewStatus: row.review_status as Correction["reviewStatus"],
+    category: (row.category ?? null) as Correction["category"],
+    obligation: (row.obligation ?? null) as Correction["obligation"],
+    requirementType: (row.requirement_type ?? null) as Correction["requirementType"],
+    actor: (row.actor ?? null) as Correction["actor"],
+    responseType: (row.response_type ?? null) as Correction["responseType"],
+    potentialDealbreaker: row.potential_dealbreaker ?? null,
+    note: row.note ?? null,
+    addedRow: row.added_row ?? null,
+    mergedFrom: Array.isArray(row.merged_from) ? row.merged_from : [],
     createdAt: new Date(row.created_at).toISOString(),
     updatedAt: new Date(row.updated_at).toISOString(),
   };
@@ -680,6 +748,74 @@ export class PgStore implements Store {
         }
         return written;
       }),
+  };
+
+  corrections = {
+    listByProject: async (projectId: string): Promise<Correction[]> => {
+      const rows = await this.query<CorrectionRow>(
+        `SELECT * FROM bidpilot_corrections
+          WHERE project_id = $1
+          ORDER BY created_at ASC, id ASC`,
+        [projectId],
+      );
+      return rows.map(toCorrection);
+    },
+
+    upsert: async (projectId: string, input: NewCorrection): Promise<Correction> => {
+      const rows = await this.query<CorrectionRow>(
+        `INSERT INTO bidpilot_corrections
+           (id, project_id, requirement_id, action, review_status, category, obligation,
+            requirement_type, actor, response_type, potential_dealbreaker, note,
+            added_row, merged_from)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12,
+                 $13::jsonb, $14::jsonb)
+         ON CONFLICT (project_id, requirement_id) DO UPDATE SET
+           action = EXCLUDED.action,
+           review_status = EXCLUDED.review_status,
+           category = EXCLUDED.category,
+           obligation = EXCLUDED.obligation,
+           requirement_type = EXCLUDED.requirement_type,
+           actor = EXCLUDED.actor,
+           response_type = EXCLUDED.response_type,
+           potential_dealbreaker = EXCLUDED.potential_dealbreaker,
+           note = EXCLUDED.note,
+           added_row = EXCLUDED.added_row,
+           merged_from = EXCLUDED.merged_from,
+           updated_at = now()
+         RETURNING *`,
+        [
+          randomUUID(),
+          projectId,
+          input.requirementId,
+          input.action,
+          input.reviewStatus,
+          input.category,
+          input.obligation,
+          input.requirementType,
+          input.actor,
+          input.responseType,
+          input.potentialDealbreaker,
+          input.note,
+          input.addedRow === null ? null : JSON.stringify(input.addedRow),
+          JSON.stringify(input.mergedFrom),
+        ],
+      );
+      return toCorrection(rows[0]);
+    },
+
+    remove: async (projectId: string, requirementId: string): Promise<boolean> => {
+      const rows = await this.query<{ id: string }>(
+        `DELETE FROM bidpilot_corrections
+          WHERE project_id = $1 AND requirement_id = $2
+          RETURNING id`,
+        [projectId, requirementId],
+      );
+      return rows.length > 0;
+    },
+
+    removeForProject: async (projectId: string): Promise<void> => {
+      await this.query("DELETE FROM bidpilot_corrections WHERE project_id = $1", [projectId]);
+    },
   };
 
   shareLinks = {

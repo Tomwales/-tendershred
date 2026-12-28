@@ -29,6 +29,8 @@
 import { parseTender } from "~/lib/parser";
 import type { ParsedRequirement } from "~/lib/parser/types";
 import { PARSER_VERSION } from "~/lib/parser/version";
+import { applyCorrections } from "~/lib/review/apply";
+import type { EffectiveMatrix, EffectiveRequirement } from "~/lib/review/types";
 import type { Project, RequirementWrite, Store, StoredRequirement } from "~/lib/store/types";
 
 export { PARSER_VERSION };
@@ -103,7 +105,14 @@ export function rederiveMatrix(
 
 export interface MatrixRefresh {
   project: Project;
-  requirements: StoredRequirement[];
+  /**
+   * The effective matrix: the stored rows with the project's review corrections
+   * applied (added and split rows in, rejected and merged-away rows out). The
+   * parsed rows themselves are never edited.
+   */
+  requirements: EffectiveRequirement[];
+  /** The corrections applied, with the rows they took out of the matrix. */
+  matrix: EffectiveMatrix;
   /** True when the stored matrix was rewritten from the source text. */
   rederived: boolean;
 }
@@ -114,26 +123,33 @@ export interface MatrixRefresh {
  * Cheap on the normal path: a project already stamped with the current version
  * is read and returned untouched. Callers should use the returned project and
  * requirements rather than the ones they passed in.
+ *
+ * Corrections are applied after the re-derive, never before: a re-derive
+ * rewrites the parsed rows from the text (keeping row ids), and the stored
+ * corrections are laid back on top by row id, so a reviewer's decision survives
+ * a parser upgrade.
  */
 export async function refreshProjectMatrix(
   store: Store,
   project: Project,
 ): Promise<MatrixRefresh> {
   const stored = await store.requirements.listByProject(project.id);
-  if (project.parserVersion === PARSER_VERSION) {
-    return { project, requirements: stored, rederived: false };
-  }
+  const corrections = await store.corrections.listByProject(project.id);
+  const effective = (rows: StoredRequirement[]): MatrixRefresh => {
+    const matrix = applyCorrections(rows, corrections);
+    return { project, requirements: matrix.rows, matrix, rederived: false };
+  };
+
+  if (project.parserVersion === PARSER_VERSION) return effective(stored);
 
   const parsed = project.sourceText.trim().length === 0 ? [] : parseTender(project.sourceText).requirements;
 
   // A re-run that finds nothing in a tender that has rows is not a matrix worth
   // writing: keep what is stored and leave the stamp alone, so a later open (or
   // a fixed parser) tries again rather than silently emptying the project.
-  if (parsed.length === 0 && stored.length > 0) {
-    return { project, requirements: stored, rederived: false };
-  }
+  if (parsed.length === 0 && stored.length > 0) return effective(stored);
 
-  const requirements = await store.requirements.replaceForProject(
+  const rows = await store.requirements.replaceForProject(
     project.id,
     rederiveMatrix(stored, parsed),
   );
@@ -142,5 +158,11 @@ export async function refreshProjectMatrix(
     project.userId,
     PARSER_VERSION,
   );
-  return { project: stamped ?? project, requirements, rederived: true };
+  const matrix = applyCorrections(rows, corrections);
+  return {
+    project: stamped ?? project,
+    requirements: matrix.rows,
+    matrix,
+    rederived: true,
+  };
 }

@@ -23,10 +23,12 @@ import type {
 import type {
   BillingState,
   BillingUpdate,
+  Correction,
   CreditGrant,
   CreditGrantResult,
   CreditSpendResult,
   Evidence,
+  NewCorrection,
   NewEvidence,
   NewProject,
   NewShareLink,
@@ -76,6 +78,7 @@ interface Database {
   shareLinks: ShareLink[];
   credits: CreditAccount[];
   creditGrants: CreditGrantRecord[];
+  corrections: Correction[];
 }
 
 const EMPTY: Database = {
@@ -91,6 +94,7 @@ const EMPTY: Database = {
   shareLinks: [],
   credits: [],
   creditGrants: [],
+  corrections: [],
 };
 
 /** Where the JSON store lives. Kept inside the site dir so it survives restarts. */
@@ -141,6 +145,7 @@ export class JsonStore implements Store {
         shareLinks: parsed.shareLinks ?? [],
         credits: parsed.credits ?? [],
         creditGrants: parsed.creditGrants ?? [],
+        corrections: parsed.corrections ?? [],
       };
     } catch {
       // A corrupt or missing file must not take the site down.
@@ -307,6 +312,7 @@ export class JsonStore implements Store {
         db.projects = db.projects.filter((p) => p.id !== id);
         db.requirements = db.requirements.filter((r) => r.projectId !== id);
         db.shareLinks = db.shareLinks.filter((l) => l.projectId !== id);
+        db.corrections = db.corrections.filter((c) => c.projectId !== id);
         return true;
       }),
   };
@@ -357,6 +363,61 @@ export class JsonStore implements Store {
         db.requirements.push(...written);
         return written.sort((a, b) => a.ordinal - b.ordinal);
       }),
+  };
+
+  corrections = {
+    listByProject: async (projectId: string): Promise<Correction[]> =>
+      this.read((db) =>
+        db.corrections
+          .filter((c) => c.projectId === projectId)
+          .sort((a, b) => a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id))
+          .map((c) => ({ ...c, mergedFrom: [...c.mergedFrom] })),
+      ),
+
+    upsert: async (projectId: string, input: NewCorrection): Promise<Correction> =>
+      this.write((db) => {
+        const stamp = nowIso();
+        const existing = db.corrections.find(
+          (c) => c.projectId === projectId && c.requirementId === input.requirementId,
+        );
+        const record: Correction = {
+          id: existing?.id ?? randomUUID(),
+          projectId,
+          requirementId: input.requirementId,
+          action: input.action,
+          reviewStatus: input.reviewStatus,
+          category: input.category,
+          obligation: input.obligation,
+          requirementType: input.requirementType,
+          actor: input.actor,
+          responseType: input.responseType,
+          potentialDealbreaker: input.potentialDealbreaker,
+          note: input.note,
+          addedRow: input.addedRow,
+          mergedFrom: [...input.mergedFrom],
+          // The first time this row was reviewed is kept when the decision changes.
+          createdAt: existing?.createdAt ?? stamp,
+          updatedAt: stamp,
+        };
+        if (existing) Object.assign(existing, record);
+        else db.corrections.push(record);
+        return { ...record, mergedFrom: [...record.mergedFrom] };
+      }),
+
+    remove: async (projectId: string, requirementId: string): Promise<boolean> =>
+      this.write((db) => {
+        const before = db.corrections.length;
+        db.corrections = db.corrections.filter(
+          (c) => !(c.projectId === projectId && c.requirementId === requirementId),
+        );
+        return db.corrections.length < before;
+      }),
+
+    removeForProject: async (projectId: string): Promise<void> => {
+      await this.write((db) => {
+        db.corrections = db.corrections.filter((c) => c.projectId !== projectId);
+      });
+    },
   };
 
   shareLinks = {

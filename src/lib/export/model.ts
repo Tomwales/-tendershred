@@ -15,6 +15,8 @@ import {
 } from "~/lib/fingerprint";
 import { COVER_THRESHOLD } from "~/lib/match";
 import { locationLabel, sourceLabel } from "~/lib/parser/provenance";
+import { correctionLines, reviewCountsLine } from "~/lib/review/apply";
+import type { EffectiveRequirement, ReviewCounts, ReviewSummary } from "~/lib/review/types";
 import { COVERED_THRESHOLD } from "~/lib/summary/summary";
 import type { OutlineInput } from "~/lib/summary/outline";
 
@@ -43,8 +45,9 @@ export const FINGERPRINT_NOTE =
   "Same document, same matrix: the source hash covers the tender text with line breaks, repeated " +
   "spaces, curly quotes and dashes folded to one canonical form; the matrix hash covers every " +
   "row's reference, verbatim quote, category, obligation, word limit, deadline and source " +
-  "location. Re-hash the document and the matrix and compare: a different hash means this " +
-  "matrix was not built from that text.";
+  "location, plus, for a row a reviewer corrected, its review status, requirement type, actor, " +
+  "response type and risk flag. Re-hash the document and the matrix and compare: a different " +
+  "hash means this matrix was not built from that text, or a reviewer has changed it.";
 
 const DASH = "·";
 
@@ -97,6 +100,36 @@ export interface ExportModel {
   mandatory: number;
   desirable: number;
   dealbreakers: number;
+  /** Review corrections carried into the export; null when nothing was corrected. */
+  review: ExportReview | null;
+}
+
+/** What the exports print about a reviewer's corrections. */
+export interface ExportReview {
+  counts: ReviewCounts;
+  /** `2 accepted · 1 rejected · 40 unreviewed`. */
+  progress: string;
+  /** One line per correction: ref, action, what changed, the note. */
+  lines: string[];
+  /** Rows a reviewer took out of the matrix, verbatim quote kept. */
+  excluded: Array<{ ref: string; how: string; quote: string }>;
+}
+
+function buildExportReview(
+  summary: ReviewSummary | undefined,
+  rows: readonly EffectiveRequirement[],
+): ExportReview | null {
+  if (!summary || summary.corrections.length === 0) return null;
+  return {
+    counts: summary.counts,
+    progress: reviewCountsLine(summary.counts),
+    lines: correctionLines({ rows, excluded: summary.excluded, corrections: summary.corrections }),
+    excluded: summary.excluded.map((row) => ({
+      ref: row.ref,
+      how: row.mergedInto ? "merged into another row" : "rejected",
+      quote: row.quote,
+    })),
+  };
 }
 
 function timestamp(date: Date): string {
@@ -170,6 +203,7 @@ export function buildExportModel(input: OutlineInput): ExportModel {
     mandatory: requirements.filter((requirement) => requirement.obligation === "Mandatory").length,
     desirable: requirements.filter((requirement) => requirement.obligation === "Desirable").length,
     dealbreakers: requirements.filter((requirement) => requirement.potentialDealbreaker === true).length,
+    review: buildExportReview(input.review, rows as EffectiveRequirement[]),
   };
 }
 

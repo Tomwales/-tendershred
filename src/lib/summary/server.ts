@@ -40,7 +40,7 @@ async function loadBundle(projectId: string) {
   // The summary, exports and coverage all read this matrix, so it is re-derived
   // here too, a share link or an export must never show numbers the project
   // page has already replaced.
-  const { project, requirements } = await refreshProjectMatrix(store, found);
+  const { project, requirements, matrix } = await refreshProjectMatrix(store, found);
   const evidence = await store.evidence.listByUser(user.id);
   const facts = await store.compliance.listByAccount(user.id);
   const results = scoreRequirements(requirements, evidence);
@@ -52,7 +52,17 @@ async function loadBundle(projectId: string) {
   // Verdicts come from the account's own stored facts, never from the tender.
   const compliance = evaluateProject(requirements, facts, serverToday());
 
-  return { project, requirements, evidence, coverage, compliance, facts, today: serverToday() };
+  return {
+    project,
+    requirements,
+    evidence,
+    coverage,
+    compliance,
+    facts,
+    today: serverToday(),
+    // The reviewer's corrections travel with the matrix into every export.
+    review: matrix,
+  };
 }
 
 /** Fit score, covered/partial/gap counts and the risk-ranked mandatory gaps. */
@@ -100,6 +110,7 @@ export const getProjectXlsx = createServerFn({ method: "POST" })
         coverage: bundle.coverage,
         evidence: bundle.evidence,
         compliance: bundle.compliance,
+        review: bundle.review,
         generatedAt,
       });
       return {
@@ -126,6 +137,7 @@ export const getProjectDocx = createServerFn({ method: "POST" })
         coverage: bundle.coverage,
         evidence: bundle.evidence,
         compliance: bundle.compliance,
+        review: bundle.review,
         generatedAt,
       });
       return {
@@ -157,6 +169,7 @@ export const getProjectOutline = createServerFn({ method: "POST" })
           coverage: bundle.coverage,
           evidence: bundle.evidence,
           compliance: bundle.compliance,
+          review: bundle.review,
           generatedAt,
         }),
       };

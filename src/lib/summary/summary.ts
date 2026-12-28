@@ -19,7 +19,14 @@ import { countVerdicts } from "~/lib/compliance/apply";
 import type { RequirementCompliance, VerdictCounts } from "~/lib/compliance/apply";
 import { COVER_THRESHOLD } from "~/lib/match";
 import type { MatchResult } from "~/lib/match";
-import type { Category, Obligation, RequirementType, ResponseType } from "~/lib/parser/types";
+import type {
+  Actor,
+  Category,
+  Obligation,
+  RequirementType,
+  ResponseType,
+  ReviewStatus,
+} from "~/lib/parser/types";
 
 /** At or above this a row is fully covered, not merely matched. */
 export const COVERED_THRESHOLD = 70;
@@ -55,6 +62,12 @@ export interface SummaryRequirement {
   requirementType?: RequirementType;
   /** Narrative, evidence or none. */
   responseType?: ResponseType;
+  /** Actor the requirement binds; a correction may have changed it. */
+  actor?: Actor;
+  /** Review state after any correction. */
+  reviewStatus?: ReviewStatus;
+  /** True when a reviewer's correction touched this row (hashed into the fingerprint). */
+  corrected?: boolean;
 }
 
 export type CoverageBand = "covered" | "partial" | "gap";

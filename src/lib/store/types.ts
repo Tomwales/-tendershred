@@ -27,6 +27,9 @@ import type {
   ReviewStatus,
   TriggerKeyword,
 } from "~/lib/parser/types";
+import type { Correction, NewCorrection } from "~/lib/review/types";
+
+export type { Correction, NewCorrection };
 
 export type DriverName = "postgres" | "json";
 
@@ -279,6 +282,22 @@ export interface Store {
      * identity; rows without one get a fresh id.
      */
     replaceForProject(projectId: string, rows: RequirementWrite[]): Promise<StoredRequirement[]>;
+  };
+
+  /**
+   * Review corrections: one record per (project, row), stored alongside the
+   * parsed rows so the verbatim quote and source location are never overwritten.
+   * Deleting a project deletes its corrections.
+   */
+  corrections: {
+    /** Every correction on a project, oldest first. */
+    listByProject(projectId: string): Promise<Correction[]>;
+    /** Insert or replace the correction for one row; returns the stored record. */
+    upsert(projectId: string, input: NewCorrection): Promise<Correction>;
+    /** Delete one row's correction. False when the row had none. */
+    remove(projectId: string, requirementId: string): Promise<boolean>;
+    /** Delete every correction on a project, e.g. when new tender text replaces the matrix. */
+    removeForProject(projectId: string): Promise<void>;
   };
 
   /** Expiring read-only links. Deleting a project deletes its links. */

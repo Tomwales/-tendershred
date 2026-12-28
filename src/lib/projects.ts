@@ -15,8 +15,10 @@ import type { MatchResult } from "~/lib/match";
 import { matrixRowsFromParsed, PARSER_VERSION, refreshProjectMatrix } from "~/lib/matrix/rederive";
 import { parseTender } from "~/lib/parser";
 import type { PageSpan } from "~/lib/parser";
+import { applyCorrections } from "~/lib/review/apply";
+import type { Correction, EffectiveRequirement, ReviewCounts } from "~/lib/review/types";
 import { getStore } from "~/lib/store";
-import type { Project, StoredRequirement } from "~/lib/store/types";
+import type { Project } from "~/lib/store/types";
 
 export interface ProjectSummary {
   id: string;
@@ -33,13 +35,18 @@ export interface ProjectDetail {
   sourceText: string;
   createdAt: string;
   updatedAt: string;
-  requirements: StoredRequirement[];
+  /** The effective matrix: stored rows with review corrections applied. */
+  requirements: EffectiveRequirement[];
   /** Coverage per requirement, keyed by requirement id. */
   coverage: Record<string, MatchResult>;
   /** SHA-256 of the normalised tender text the matrix was built from. */
   sourceFingerprint: string;
   /** SHA-256 of every matrix row: quote, category, obligation, deadline, location. */
   matrixFingerprint: string;
+  /** The reviewer's corrections on this project, oldest first. */
+  corrections: Correction[];
+  /** Accepted / rejected / unreviewed counts across the matrix. */
+  review: ReviewCounts;
 }
 
 function readString(value: unknown): string {
@@ -64,7 +71,7 @@ function readPageSpans(value: unknown): PageSpan[] {
 
 function toDetail(
   project: Project,
-  requirements: StoredRequirement[],
+  matrix: MatrixRefresh["matrix"],
   coverage: Record<string, MatchResult> = {},
 ): ProjectDetail {
   return {
@@ -73,11 +80,19 @@ function toDetail(
     sourceText: project.sourceText,
     createdAt: project.createdAt,
     updatedAt: project.updatedAt,
-    requirements,
+    requirements: matrix.rows,
     coverage,
     sourceFingerprint: fingerprintSource(project.sourceText),
-    matrixFingerprint: fingerprintMatrix(requirements),
+    matrixFingerprint: fingerprintMatrix(matrix.rows),
+    corrections: matrix.corrections,
+    review: matrix.counts,
   };
+}
+
+/** An empty project: no rows, no corrections, nothing to review. */
+function emptyMatrix(): MatrixRefresh["matrix"] {
+  const matrix = applyCorrections([], []);
+  return matrix;
 }
 
 /** Tender projects belonging to the signed-in user, newest first. */
@@ -88,7 +103,11 @@ export const listProjects = createServerFn({ method: "GET" }).handler(
     const projects = await store.projects.listByUser(user.id);
     const summaries = await Promise.all(
       projects.map(async (project) => {
-        const requirements = await store.requirements.listByProject(project.id);
+        // The counts follow the reviewed matrix: an added row counts, a rejected
+        // row does not.
+        const stored = await store.requirements.listByProject(project.id);
+        const corrections = await store.corrections.listByProject(project.id);
+        const requirements = applyCorrections(stored, corrections).rows;
         return {
           id: project.id,
           name: project.name,
@@ -117,7 +136,7 @@ export const createProject = createServerFn({ method: "POST" })
 
     const store = getStore();
     const project = await store.projects.create(user.id, { name: data.name });
-    return { ok: true, project: toDetail(project, []) };
+    return { ok: true, project: toDetail(project, emptyMatrix()) };
   });
 
 export const renameProject = createServerFn({ method: "POST" })
@@ -165,14 +184,14 @@ export const getProject = createServerFn({ method: "POST" })
     // Opening a project is what re-derives a matrix saved by an older parser:
     // the dealbreaker count, effort estimate and every other derived field are
     // today's answer, while the rows keep their ids and anything typed on them.
-    const { project, requirements } = await refreshProjectMatrix(store, found);
+    const { project, requirements, matrix } = await refreshProjectMatrix(store, found);
     const evidence = await store.evidence.listByUser(user.id);
     const results = scoreRequirements(requirements, evidence);
     const coverage: Record<string, MatchResult> = {};
     requirements.forEach((requirement, index) => {
       coverage[requirement.id] = results[index] as MatchResult;
     });
-    return { project: toDetail(project, requirements, coverage) };
+    return { project: toDetail(project, matrix, coverage) };
   });
 
 /**
@@ -242,6 +261,9 @@ export const saveTenderToProject = createServerFn({ method: "POST" })
 
       if (data.projectId && project) {
         project = await store.projects.setSourceText(project.id, user.id, data.text);
+        // New tender text is a new matrix: the review decisions were made about
+        // the old rows and would be attached to nothing.
+        if (!sameTender) await store.corrections.removeForProject(project.id);
       } else {
         const name = data.name.length > 0 ? data.name : "Untitled tender";
         project = await store.projects.create(user.id, { name, sourceText: data.text });

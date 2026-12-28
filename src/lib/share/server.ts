@@ -61,7 +61,7 @@ async function loadSharedBundle(token: string) {
   if (!resolved) return null;
 
   const { link, project: shared } = resolved;
-  const { project, requirements } = await refreshProjectMatrix(store, shared);
+  const { project, requirements, matrix } = await refreshProjectMatrix(store, shared);
   const evidence = await store.evidence.listByUser(project.userId);
   const facts = await store.compliance.listByAccount(project.userId);
 
@@ -87,6 +87,8 @@ async function loadSharedBundle(token: string) {
     coverage,
     compliance,
     summary,
+    // The reviewer's corrections travel with the matrix into every export.
+    review: matrix,
   };
 }
 
@@ -239,6 +241,7 @@ export const getSharedXlsx = createServerFn({ method: "GET" })
         coverage: bundle.coverage,
         evidence: bundle.evidence,
         compliance: bundle.compliance,
+        review: bundle.review,
         generatedAt,
       });
       return {
@@ -270,6 +273,7 @@ export const getSharedDocx = createServerFn({ method: "GET" })
         coverage: bundle.coverage,
         evidence: bundle.evidence,
         compliance: bundle.compliance,
+        review: bundle.review,
         generatedAt,
       });
       return {
@@ -306,6 +310,7 @@ export const getSharedOutline = createServerFn({ method: "GET" })
           coverage: bundle.coverage,
           evidence: bundle.evidence,
           compliance: bundle.compliance,
+          review: bundle.review,
           generatedAt,
         }),
       };

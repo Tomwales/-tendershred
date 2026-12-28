@@ -161,6 +161,38 @@ function complianceAppendix(model: ExportModel): string[] {
   return blocks;
 }
 
+/** What a reviewer changed about the parsed matrix; nothing when unreviewed. */
+function reviewAppendix(model: ExportModel): string[] {
+  const review = model.review;
+  if (!review) return [];
+  const blocks: string[] = [pageBreak()];
+  blocks.push(
+    paragraph("Review corrections: what a reviewer changed about the parsed matrix", "Heading1"),
+  );
+  blocks.push(
+    paragraph(
+      "The parser's rows are never edited: the verbatim quote and source location stand, and the " +
+        "reviewer's correction sits beside them.",
+      "Note",
+    ),
+  );
+  blocks.push(
+    paragraph(
+      `Review progress: ${review.progress} · rows in the matrix: ${review.counts.active} of ${review.counts.total}`,
+      "Meta",
+    ),
+  );
+  for (const line of review.lines) blocks.push(paragraph(line, "Meta"));
+  if (review.excluded.length > 0) {
+    blocks.push(paragraph("Rows removed from the matrix by a reviewer", "Heading2"));
+    for (const removed of review.excluded) {
+      blocks.push(paragraph(`[${removed.ref}] ${removed.how}`, "Heading2"));
+      blocks.push(paragraph(removed.quote, "Callout"));
+    }
+  }
+  return blocks;
+}
+
 /** The document body, in document order. */
 export function buildResponseSkeletonBody(model: ExportModel): string[] {
   const blocks: string[] = titleBlock(model);
@@ -180,6 +212,7 @@ export function buildResponseSkeletonBody(model: ExportModel): string[] {
   }
   blocks.push(...auditAppendix(model));
   blocks.push(...complianceAppendix(model));
+  blocks.push(...reviewAppendix(model));
   return blocks;
 }
 

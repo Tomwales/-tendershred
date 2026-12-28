@@ -14,6 +14,8 @@ import {
   normaliseQuote,
   normaliseSourceText,
 } from "~/lib/fingerprint";
+import { correctionLines, reviewCountsLine } from "~/lib/review/apply";
+import type { EffectiveRequirement, ReviewSummary } from "~/lib/review/types";
 import type { Evidence } from "~/lib/store/types";
 import {
   ESTIMATED_WORDS_PER_REQUIREMENT,
@@ -28,12 +30,15 @@ export interface OutlineInput {
   projectName: string;
   /** Tender text the matrix was built from, hashed, never quoted in full. */
   sourceText: string;
+  /** The effective matrix: stored rows with review corrections applied. */
   requirements: SummaryRequirement[];
   coverage: Record<string, MatchResult>;
   evidence: Evidence[];
   generatedAt: Date;
   /** Verdicts from the account's compliance profile, keyed by requirement id. */
   compliance?: Record<string, RequirementCompliance>;
+  /** The reviewer's corrections, so the export says what changed and what was removed. */
+  review?: ReviewSummary;
 }
 
 const DASH = "·";
@@ -108,8 +113,9 @@ export function buildResponseOutline(input: OutlineInput): string {
     "- Same document, same matrix: the source hash covers the tender text with line breaks, " +
       "repeated spaces, curly quotes and dashes folded to one canonical form; the matrix hash " +
       "covers every row's reference, verbatim quote, category, obligation, word limit, deadline " +
-      "and source location. Re-hash the document and the matrix and compare: a different hash " +
-      "means this matrix was not built from that text.",
+      "and source location, plus, for a row a reviewer corrected, its review status, requirement " +
+      "type, actor, response type and risk flag. Re-hash the document and the matrix and compare: " +
+      "a different hash means this matrix was not built from that text, or a reviewer has changed it.",
   );
   lines.push("");
 
@@ -278,6 +284,35 @@ export function buildResponseOutline(input: OutlineInput): string {
       lines.push(`- **${requirement.ref}**: ${meta.join(" · ")}`);
     }
     lines.push("");
+  }
+
+  const review = input.review;
+  if (review && review.corrections.length > 0) {
+    lines.push("## Review corrections", "");
+    lines.push(
+      "What a reviewer changed about the parsed matrix. The parser's rows are never edited: the " +
+        "verbatim quote and source location stand, and the correction sits beside them.",
+      "",
+    );
+    lines.push(`- **Review progress:** ${reviewCountsLine(review.counts)}`);
+    lines.push(`- **Rows in the matrix:** ${review.counts.active} of ${review.counts.total}`);
+    lines.push("");
+    for (const line of correctionLines({ rows: requirements as EffectiveRequirement[], excluded: review.excluded, corrections: review.corrections })) lines.push(`- ${cell(line)}`);
+    lines.push("");
+
+    if (review.excluded.length > 0) {
+      lines.push("### Rows removed from the matrix by a reviewer", "");
+      lines.push(
+        "Each of these is out of the matrix above. Its verbatim quote is kept here, so nothing " +
+          "the tender said disappears without a record.",
+        "",
+      );
+      for (const row of review.excluded) {
+        const how = row.mergedInto ? "merged into another row" : "rejected";
+        lines.push(`- **${row.ref}** (${how}): ${cell(row.quote)}`);
+      }
+      lines.push("");
+    }
   }
 
   return `${lines.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd()}\n`;

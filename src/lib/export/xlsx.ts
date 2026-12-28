@@ -366,9 +366,54 @@ function complianceSheet(model: ExportModel): Sheet {
   };
 }
 
+/**
+ * What a reviewer changed about the parsed matrix. Only present when the
+ * project has corrections: an unreviewed project exports the same three sheets
+ * it always did.
+ */
+function reviewSheet(model: ExportModel): Sheet {
+  const review = model.review;
+  const head = appendixHead(
+    "Review corrections: what a reviewer changed about the parsed matrix",
+    model,
+    "The parser's rows are never edited: the verbatim quote and source location stand, and the " +
+      "reviewer's correction sits beside them. Rows a reviewer rejected or merged away are listed " +
+      "at the bottom with their quote kept, so nothing the tender said disappears without a record.",
+  );
+  const rows: Cell[][] = [
+    ...head,
+    [],
+    [{ value: "Review progress", style: STYLE.bold }, { value: review ? review.progress : "" }],
+    [
+      { value: "Rows in the matrix", style: STYLE.bold },
+      { value: review ? `${review.counts.active} of ${review.counts.total}` : "" },
+    ],
+    [],
+    [{ value: "Correction", style: STYLE.header }],
+  ];
+  for (const line of review?.lines ?? []) rows.push([{ value: line, style: STYLE.body }]);
+  rows.push([]);
+  rows.push([
+    { value: "Removed from the matrix", style: STYLE.header },
+    { value: "Verbatim quote", style: STYLE.header },
+  ]);
+  for (const removed of review?.excluded ?? []) {
+    rows.push([
+      { value: `${removed.ref} · ${removed.how}`, style: STYLE.body },
+      { value: removed.quote, style: STYLE.body },
+    ]);
+  }
+  return {
+    name: "Review corrections",
+    columns: [46, 62].map((width) => ({ width, wrap: true })),
+    rows,
+  };
+}
+
 /** The workbook, as the bytes the browser downloads. */
 export function buildBidReadyXlsxBytes(model: ExportModel): Uint8Array {
   const sheets = [matrixSheet(model), auditSheet(model), complianceSheet(model)];
+  if (model.review !== null) sheets.push(reviewSheet(model));
 
   const workbook = part(`<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="${OFFICE_REL}">
 <sheets>${sheets
