@@ -16,6 +16,7 @@ const POST1 = "tender-compliance-matrix";
 const POST2 = "how-to-read-a-tender-document";
 const POST3 = "bid-no-bid-dealbreakers";
 const POST4 = "mandatory-vs-desirable-requirements";
+const POST5 = "loopio-pricing";
 
 describe("blog data", () => {
   test("post 1 is present with its schema fields", () => {
@@ -110,6 +111,38 @@ describe("blog data", () => {
     expect(blocks.some((block) => block.kind === "ul")).toBe(true);
   });
 
+  test("post 5 is present with its schema fields and FAQ", () => {
+    const post = postBySlug(POST5);
+    expect(post).toBeDefined();
+    expect(post?.slug).toBe(POST5);
+    expect(post?.title).toBe("Loopio pricing: what its pricing page says (and does not)");
+    expect(post?.description.length).toBeGreaterThan(80);
+    expect(post?.date).toBe("2026-12-28");
+    expect(post?.targetQuery).toBe("Loopio pricing");
+    expect(post?.image).toBe("/images/blog/loopio-pricing.png");
+    expect(post?.relatedPages).toContain("/compare/loopio");
+    expect(post?.relatedPages).toContain("/pricing");
+    expect(post?.relatedPages).toContain("/compare");
+    expect(postPath(post!)).toBe("/blog/loopio-pricing");
+    expect(formatPostDate(post!.date)).toBe("28 December 2026");
+    expect(post!.body.trimStart().startsWith("# ")).toBe(false);
+    expect(post!.body).not.toContain("\u2014");
+    expect(post!.body).toContain("loopio.com/pricing");
+    expect(post!.body).toContain("$49");
+    expect(post!.body).toContain("$499");
+    const faq = parseFaq(post!.body);
+    expect(faq).toHaveLength(3);
+    for (const item of faq) {
+      expect(item.question.endsWith("?")).toBe(true);
+      expect(item.answer.length).toBeGreaterThan(40);
+      expect(item.answer).not.toContain("**");
+    }
+    const blocks = parseBlocks(post!.body);
+    expect(blocks.some((block) => block.kind === "table")).toBe(true);
+    expect(blocks.some((block) => block.kind === "ol")).toBe(true);
+    expect(blocks.some((block) => block.kind === "ul")).toBe(true);
+  });
+
   test("allPosts is newest first and slugs are unique", () => {
     const slugs = POSTS.map((post) => post.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
@@ -173,8 +206,10 @@ describe("blog data", () => {
     ]) {
       expect(furtherReading(path).map((post) => post.slug)).toEqual([POST4]);
     }
+    // Post 5 lights up the Loopio comparison page that already named its slug.
+    expect(furtherReading("/compare/loopio").map((post) => post.slug)).toEqual([POST5]);
     // Planned slugs are filtered out until their post lands.
-    expect(furtherReading("/compare/loopio")).toEqual([]);
+    expect(furtherReading("/compare/autogenai")).toEqual([]);
     expect(furtherReading("/solutions/bid-consultancies").map((post) => post.slug)).toEqual([
       POST2,
       POST3,
@@ -200,9 +235,10 @@ describe("blog data", () => {
     expect(sitemap).toContain(
       "<loc>https://www.tendershred.com/blog/mandatory-vs-desirable-requirements</loc>",
     );
+    expect(sitemap).toContain("<loc>https://www.tendershred.com/blog/loopio-pricing</loc>");
     expect(sitemap).toContain(
       "<loc>https://www.tendershred.com/resources/compliance-matrix-template</loc>",
     );
-    expect(sitemap.match(/<url>/g)?.length).toBe(27);
+    expect(sitemap.match(/<url>/g)?.length).toBe(28);
   });
 });
