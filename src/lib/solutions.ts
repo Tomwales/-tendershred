@@ -76,7 +76,7 @@ export const SOLUTIONS: SolutionPage[] = [
         bullets: [
           "Every requirement extracted with its verbatim quote, category, mandatory or desirable, word limit and deadline.",
           "A source location on every row (`Page 12 · Sec 2.3 (Line 45)`) plus a split-screen viewer that scrolls the original text to the sentence.",
-          "A dealbreaker count with a named reason, the trigger phrases found in the quote, a Dealbreakers-only filter and a Bid / No-Bid Gatekeeper card grouped by kind.",
+          "A dealbreaker count with a named reason, the trigger phrases found in the quote, a Potential-dealbreakers-only filter and a Bid / No-Bid Gatekeeper card grouped by kind.",
           "An estimated writing effort: stated word limits summed, plus roughly 250 words per open-ended mandatory row, labelled as an estimate.",
           "A 0–100% coverage score against your evidence library, a risk-ranked gap list and an overall fit score weighted ×3 for mandatory requirements.",
           "Exports: Markdown response outline, a three-sheet Excel matrix with a Compliant / Partial / Non-Compliant dropdown, and a Word response skeleton grouped by category, each carrying both SHA-256 fingerprints.",
@@ -118,9 +118,9 @@ export const SOLUTIONS: SolutionPage[] = [
         body: "Health tenders rarely arrive as a tidy list. The requirement sits inside a paragraph on page 61; the obligation is one word: shall, must, should; the word limit is in a different section. TenderShred extracts each requirement with its verbatim quote, flags it mandatory or desirable from that wording, and keeps the section heading, section number, line and PDF page with it, so anyone on the bid can navigate to the sentence in seconds.",
       },
       {
-        label: "Dealbreakers",
+        label: "Potential dealbreakers",
         heading: "A named reason for every disqualifier.",
-        body: "Every requirement is checked against the dealbreaker rules: a certification or standard, an insurance or turnover minimum, a years-of-experience or pass/fail phrase, a hard submission deadline. When one fires, the row carries the flag, the named reason and the trigger phrase with its exact offsets. The matrix shows the dealbreaker count, a Dealbreakers-only filter, and a Bid / No-Bid Gatekeeper card that groups the disqualifiers by kind, so a no-bid decision is made on the evidence, not a hunch.",
+        body: "Every requirement is checked against the dealbreaker rules: a certification or standard, an insurance or turnover minimum, a years-of-experience or pass/fail phrase, a hard submission deadline. When one fires, the row carries the flag, the named reason and the trigger phrase with its exact offsets. The matrix shows the dealbreaker count, a Potential-dealbreakers-only filter, and a Bid / No-Bid Gatekeeper card that groups the disqualifiers by kind, so a no-bid decision is made on the evidence, not a hunch.",
       },
       {
         label: "Your compliance profile",
@@ -131,7 +131,7 @@ export const SOLUTIONS: SolutionPage[] = [
       {
         label: "Proof",
         heading: "Check it against a real document.",
-        body: "The worked example is a 93-page public advertisement tender shredded live: 563 requirements, 13 dealbreakers, both SHA-256 fingerprints printed so you can re-upload the same PDF in the demo and compare. Every number on that page is computed when the page loads. [See the worked example](/examples/karu-lift-tender).",
+        body: "The worked example is a 93-page public advertisement tender shredded live: 563 requirements, 13 potential dealbreakers, both SHA-256 fingerprints printed so you can re-upload the same PDF in the demo and compare. Every number on that page is computed when the page loads. [See the worked example](/examples/karu-lift-tender).",
       },
     ],
     limitsHeading: "What it is not",
@@ -154,7 +154,7 @@ export const SOLUTIONS: SolutionPage[] = [
         body: "When a long ITT buries its obligations in continuous prose, the risk is a row you never made. TenderShred extracts each requirement with its verbatim quote (word for word, never paraphrased) and files it under Technical, Commercial, Legal or Experience by keyword rule. Every row carries its section heading, section number, line and PDF page. The category is a rule table, not a lawyer reading the clause; the quote is always there so you can re-file anything the rules got wrong.",
       },
       {
-        label: "Dealbreakers and effort",
+        label: "Potential dealbreakers and effort",
         heading: "What would disqualify you, and what writing it will cost.",
         body: "Dealbreaker rules flag certification or standard requirements, insurance and turnover minimums, years-of-experience and pass/fail wording, and hard submission deadlines, each with a named reason and the trigger phrase in the quote. The matrix also estimates writing effort: stated word limits summed, plus roughly 250 words per open-ended mandatory row, labelled as an estimate, so you can price the bid before you commit to it.",
       },
@@ -196,7 +196,7 @@ export const SOLUTIONS: SolutionPage[] = [
       {
         label: "Effort and gatekeeping",
         heading: "Bid or no-bid, before the pricing meeting.",
-        body: "The Bid / No-Bid Gatekeeper card groups the disqualifiers by kind; the Dealbreakers-only filter isolates them; the estimated writing effort sums the stated word limits and adds roughly 250 words per open-ended mandatory row, labelled as an estimate. The overall fit score is weighted ×3 for mandatory requirements, with a risk-ranked list of the weak mandatory rows underneath.",
+        body: "The Bid / No-Bid Gatekeeper card groups the disqualifiers by kind; the Potential-dealbreakers-only filter isolates them; the estimated writing effort sums the stated word limits and adds roughly 250 words per open-ended mandatory row, labelled as an estimate. The overall fit score is weighted ×3 for mandatory requirements, with a risk-ranked list of the weak mandatory rows underneath.",
       },
       {
         label: "Output",
@@ -234,9 +234,9 @@ export const SOLUTIONS: SolutionPage[] = [
         body: "Add reusable proof points to the evidence library and each row is matched by keyword and category signals for a 0–100% coverage score and the evidence that covers it. The weak mandatory rows are ranked into a gap list, and the executive summary gives the overall fit weighted ×3 for mandatory requirements. Coverage is keyword matching, not a verdict on your capability: a gap often means the evidence is phrased in-house and needs rewriting in the tender's vocabulary.",
       },
       {
-        label: "Dealbreakers",
+        label: "Potential dealbreakers",
         heading: "Where a certification requirement becomes a no-bid.",
-        body: "Certification and standard requirements, insurance and turnover minimums, pass/fail wording and hard submission deadlines are flagged as dealbreakers with a named reason and the trigger phrases found in the quote. The matrix shows the dealbreaker count, a Dealbreakers-only filter and the Bid / No-Bid Gatekeeper card grouped by kind.",
+        body: "Certification and standard requirements, insurance and turnover minimums, pass/fail wording and hard submission deadlines are flagged as dealbreakers with a named reason and the trigger phrases found in the quote. The matrix shows the dealbreaker count, a Potential-dealbreakers-only filter and the Bid / No-Bid Gatekeeper card grouped by kind.",
       },
     ],
     limitsHeading: "What it is not",
@@ -256,7 +256,7 @@ export const SOLUTIONS: SolutionPage[] = [
       {
         label: "The worked example",
         heading: "A real 93-page university tender, not a mock-up.",
-        body: "TenderShred parsed a 93-page public advertisement tender and found 563 requirements and 13 dealbreakers. Every row carries its verbatim quote, section, line and PDF page; both SHA-256 fingerprints are printed so you can re-upload the same PDF in the demo and compare. The example page shows the first 25 rows, derived at request time from the stored source text. [See the worked example](/examples/karu-lift-tender).",
+        body: "TenderShred parsed a 93-page public advertisement tender and found 563 requirements and 13 potential dealbreakers. Every row carries its verbatim quote, section, line and PDF page; both SHA-256 fingerprints are printed so you can re-upload the same PDF in the demo and compare. The example page shows the first 25 rows, derived at request time from the stored source text. [See the worked example](/examples/karu-lift-tender).",
       },
       {
         label: "What education tenders ask for",

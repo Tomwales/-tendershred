@@ -99,7 +99,7 @@ function requirementBlock(row: ExportRow): string[] {
   blocks.push(paragraph(`[${row.ref}] ${section} (${row.obligation})`, "Heading2"));
   blocks.push(paragraph(calloutText(row), "Callout"));
   const meta = [wordLimitTag(row), `[Category: ${row.category}]`];
-  if (row.isDealbreaker) meta.push(`[Dealbreaker: ${row.dealbreakerReason ?? "yes"}]`);
+  if (row.potentialDealbreaker) meta.push(`[Potential dealbreaker: ${row.potentialDealbreakerReason ?? "yes"}]`);
   blocks.push(paragraph(meta.join(" "), "Meta"));
   blocks.push(paragraph("[Insert supplier response here...]", "Placeholder"));
   return blocks;
@@ -131,7 +131,7 @@ function auditAppendix(model: ExportModel): string[] {
       `source label: ${row.source}`,
       row.wordLimit === null ? "word limit: not stated" : `word limit: ${row.wordLimit} words`,
       `deadline: ${row.deadline === null ? "not stated" : row.deadline}`,
-      `dealbreaker: ${row.isDealbreaker ? (row.dealbreakerReason ?? "yes") : "no"}`,
+      `dealbreaker: ${row.potentialDealbreaker ? (row.potentialDealbreakerReason ?? "yes") : "no"}`,
       `in source: ${row.inSource ? "yes" : "NO: quote not found in the hashed text"}`,
     ];
     blocks.push(paragraph(facts.join(" · "), "Meta"));

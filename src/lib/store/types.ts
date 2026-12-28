@@ -15,7 +15,18 @@ import type {
   FactEvidenceFile,
   FactType,
 } from "~/lib/compliance/types";
-import type { Category, Obligation, TriggerKeyword } from "~/lib/parser/types";
+import type {
+  Actor,
+  Category,
+  EvaluationCriterion,
+  ExtractionReason,
+  Obligation,
+  Polarity,
+  RequirementType,
+  ResponseType,
+  ReviewStatus,
+  TriggerKeyword,
+} from "~/lib/parser/types";
 
 export type DriverName = "postgres" | "json";
 
@@ -75,10 +86,22 @@ export interface StoredRequirement {
    * saved before section numbering existed have none.
    */
   sectionNumber?: string | null;
-  /** True when a dealbreaker rule fired on this row's own quote. */
-  isDealbreaker?: boolean;
+  /** True when a potential-dealbreaker rule fired on this row's own quote. */
+  potentialDealbreaker?: boolean;
   /** Which phrase fired, e.g. `Certification or standard: "ISO 27001"`. */
-  dealbreakerReason?: string | null;
+  potentialDealbreakerReason?: string | null;
+  /**
+   * Requirement typing. Optional because rows saved before typing existed
+   * carry none of these; a re-derive fills them in.
+   */
+  requirementType?: RequirementType;
+  actor?: Actor;
+  polarity?: Polarity;
+  responseType?: ResponseType;
+  /** Human review state; "unreviewed" until someone accepts or rejects the row. */
+  reviewStatus?: ReviewStatus;
+  extractionReason?: ExtractionReason | null;
+  evaluationCriteria?: EvaluationCriterion[];
   /** Trigger phrases with character offsets into `quote`; the text is untouched. */
   triggers?: TriggerKeyword[];
   markers: string[];

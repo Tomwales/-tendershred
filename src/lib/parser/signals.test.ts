@@ -18,7 +18,7 @@ describe("detectDealbreaker: certifications and standards", () => {
   for (const { quote, phrase } of cases) {
     test(`fires on "${phrase}"`, () => {
       const result = detectDealbreaker(quote);
-      expect(result.isDealbreaker).toBe(true);
+      expect(result.potentialDealbreaker).toBe(true);
       // The reason names the phrase that fired, so the flag can be checked.
       expect(result.reason).toContain(`"${phrase}"`);
     });
@@ -48,7 +48,7 @@ describe("detectDealbreaker: financial and insurance minimums", () => {
   for (const { quote, phrase } of cases) {
     test(`fires on "${phrase}"`, () => {
       const result = detectDealbreaker(quote);
-      expect(result.isDealbreaker).toBe(true);
+      expect(result.potentialDealbreaker).toBe(true);
       expect(result.reason).toContain(phrase);
     });
   }
@@ -66,7 +66,7 @@ describe("detectDealbreaker: hard deadlines and pass/fail phrasing", () => {
   for (const quote of cases) {
     test(`fires on: ${quote}`, () => {
       const result = detectDealbreaker(quote);
-      expect(result.isDealbreaker).toBe(true);
+      expect(result.potentialDealbreaker).toBe(true);
       expect(result.reason).not.toBeNull();
       expect(result.reason!.length).toBeGreaterThan(0);
     });
@@ -97,7 +97,7 @@ describe("detectDealbreaker: false positives it must not raise", () => {
   for (const quote of quiet) {
     test(`stays quiet on: ${quote}`, () => {
       const result = detectDealbreaker(quote);
-      expect(result.isDealbreaker).toBe(false);
+      expect(result.potentialDealbreaker).toBe(false);
       expect(result.reason).toBeNull();
     });
   }
@@ -198,11 +198,13 @@ describe("sourceLabel", () => {
 describe("estimateWritingEffort", () => {
   test("adds stated limits and estimates the open mandatory rows", () => {
     const effort = estimateWritingEffort([
-      { wordLimit: 500, obligation: "Mandatory" },
-      { wordLimit: 250, obligation: "Desirable" },
-      { wordLimit: null, obligation: "Mandatory" },
-      { wordLimit: null, obligation: "Mandatory" },
-      { wordLimit: null, obligation: "Desirable" },
+      { wordLimit: 500, obligation: "Mandatory", requirementType: "narrative response", responseType: "narrative" },
+      { wordLimit: 250, obligation: "Desirable", requirementType: "narrative response", responseType: "narrative" },
+      { wordLimit: null, obligation: "Mandatory", requirementType: "narrative response", responseType: "narrative" },
+      { wordLimit: null, obligation: "Mandatory", requirementType: "narrative response", responseType: "narrative" },
+      { wordLimit: null, obligation: "Desirable", requirementType: "narrative response", responseType: "narrative" },
+      { wordLimit: null, obligation: "Mandatory", requirementType: "evidence response", responseType: "evidence" },
+      { wordLimit: null, obligation: "Mandatory", requirementType: "buyer obligation", responseType: "none" },
     ]);
     expect(effort.stated).toBe(750);
     expect(effort.estimatedCount).toBe(2);
@@ -236,7 +238,7 @@ describe("parseTender: the new fields on every row", () => {
       expect(requirement.section).toBe("2.3 Scope of Requirements");
       expect(requirement.sectionNumber).toBe("2.3");
       expect(requirement.sourceLabel).toStartWith("Sec 2.3 (Line ");
-      expect(typeof requirement.isDealbreaker).toBe("boolean");
+      expect(typeof requirement.potentialDealbreaker).toBe("boolean");
       expect(Array.isArray(requirement.triggers)).toBe(true);
       for (const trigger of requirement.triggers) {
         expect(requirement.quote.slice(trigger.start, trigger.end)).toBe(trigger.phrase);
@@ -246,18 +248,20 @@ describe("parseTender: the new fields on every row", () => {
 
   test("flags the certification row and leaves the accessibility and regulation rows alone", () => {
     const iso = parsed.requirements[0];
-    expect(iso.isDealbreaker).toBe(true);
-    expect(iso.dealbreakerReason).toContain("ISO 27001");
+    expect(iso.potentialDealbreaker).toBe(true);
+    expect(iso.potentialDealbreakerReason).toContain("ISO 27001");
 
-    expect(parsed.requirements[1].isDealbreaker).toBe(false);
-    expect(parsed.requirements[2].isDealbreaker).toBe(false);
+    expect(parsed.requirements[1].potentialDealbreaker).toBe(false);
+    expect(parsed.requirements[2].potentialDealbreaker).toBe(false);
   });
 
-  test("reports the total writing effort for the matrix", () => {
+  test("counts only the narrative response in the writing effort", () => {
     const effort = parsed.writingEffort;
+    // Only the "describe ... in no more than 500 words" row is prose. The
+    // evidence, compliance and submission rows are excluded.
     expect(effort.stated).toBe(500);
-    expect(effort.estimatedCount).toBe(3);
-    expect(effort.total).toBe(500 + 3 * ESTIMATED_WORDS_PER_REQUIREMENT);
+    expect(effort.estimatedCount).toBe(0);
+    expect(effort.total).toBe(500);
   });
 
   test("is deterministic: the same text produces the same flags and offsets", () => {

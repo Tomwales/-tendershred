@@ -19,7 +19,7 @@ import { countVerdicts } from "~/lib/compliance/apply";
 import type { RequirementCompliance, VerdictCounts } from "~/lib/compliance/apply";
 import { COVER_THRESHOLD } from "~/lib/match";
 import type { MatchResult } from "~/lib/match";
-import type { Category, Obligation } from "~/lib/parser/types";
+import type { Category, Obligation, RequirementType, ResponseType } from "~/lib/parser/types";
 
 /** At or above this a row is fully covered, not merely matched. */
 export const COVERED_THRESHOLD = 70;
@@ -47,10 +47,14 @@ export interface SummaryRequirement {
   /** Numbering the section heading carries ("2.3"), when it has one. */
   sectionNumber?: string | null;
   line?: number | null;
-  /** True when the parser's dealbreaker table fired on this quote. */
-  isDealbreaker?: boolean;
+  /** True when the parser's potential-dealbreaker table fired on this quote. */
+  potentialDealbreaker?: boolean;
   /** Which phrase fired, e.g. `Certification or standard: "ISO 27001"`. */
-  dealbreakerReason?: string | null;
+  potentialDealbreakerReason?: string | null;
+  /** Requirement type, so the writing estimate counts narrative responses only. */
+  requirementType?: RequirementType;
+  /** Narrative, evidence or none. */
+  responseType?: ResponseType;
 }
 
 export type CoverageBand = "covered" | "partial" | "gap";

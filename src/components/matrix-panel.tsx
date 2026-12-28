@@ -83,7 +83,7 @@ export function MatrixPanel({
   const rowElements = useRef(new Map<string, HTMLTableRowElement>());
 
   const dealbreakers = useMemo(
-    () => rows.filter((row) => row.isDealbreaker === true),
+    () => rows.filter((row) => row.potentialDealbreaker === true),
     [rows],
   );
   const mandatoryDealbreakers = dealbreakers.filter(
@@ -97,7 +97,7 @@ export function MatrixPanel({
       Array<{ row: MatrixRow; phrase: string | null }>
     >();
     for (const row of dealbreakers) {
-      const { kind, phrase } = splitReason(row.dealbreakerReason);
+      const { kind, phrase } = splitReason(row.potentialDealbreakerReason);
       const bucket = byKind.get(kind) ?? [];
       bucket.push({ row, phrase });
       byKind.set(kind, bucket);
@@ -111,7 +111,7 @@ export function MatrixPanel({
         (row) =>
           (category === "All" || row.category === category) &&
           (obligation === "All" || row.obligation === obligation) &&
-          (!dealbreakersOnly || row.isDealbreaker === true),
+          (!dealbreakersOnly || row.potentialDealbreaker === true),
       ),
     [rows, category, obligation, dealbreakersOnly],
   );
@@ -208,7 +208,7 @@ export function MatrixPanel({
             )}
             <div className="flex flex-col gap-0.5">
               <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-meta">
-                Dealbreakers
+                Potential dealbreakers
               </span>
               <span
                 className={`text-[15px] font-semibold leading-tight tabular-nums ${dealbreakersTone}`}
@@ -382,7 +382,7 @@ export function MatrixPanel({
             }`}
           >
             <TriangleAlert aria-hidden className="h-3.5 w-3.5" />
-            Dealbreakers only ({dealbreakers.length})
+            Potential dealbreakers only ({dealbreakers.length})
           </button>
           <span className="ml-auto font-mono text-[11px] tabular-nums text-meta">
             {visible.length} shown

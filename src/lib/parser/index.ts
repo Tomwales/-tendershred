@@ -6,6 +6,7 @@
  * code and every output is reproducible for the same input.
  */
 
+import { classifyRequirement, extractEvaluationCriteria } from "./classify";
 import { classify, detectRequirement } from "./detect";
 import { estimateWritingEffort } from "./effort";
 import { extractDeadline, extractWordLimit } from "./extract";
@@ -13,13 +14,31 @@ import { pageForLine, sectionNumber, sourceLabel } from "./provenance";
 import type { PageSpan } from "./provenance";
 import { segmentText } from "./segments";
 import { detectDealbreaker, extractTriggers } from "./signals";
-import type { Category, Obligation, ParseResult, ParseStats, ParsedRequirement } from "./types";
-import { CATEGORIES, OBLIGATIONS } from "./types";
+import type {
+  Category,
+  EvaluationCriterion,
+  Obligation,
+  ParseResult,
+  ParseStats,
+  ParsedRequirement,
+  RequirementType,
+} from "./types";
+import { CATEGORIES, OBLIGATIONS, REQUIREMENT_TYPES } from "./types";
 
 export * from "./types";
 export type { PageSpan } from "./provenance";
 export { pageForLine, locationLabel, sectionNumber, sourceLabel } from "./provenance";
 export { detectRequirement, classify, isSubmissionDeadline } from "./detect";
+export {
+  classifyRequirement,
+  detectActor,
+  detectPolarity,
+  extractEvaluationCriteria,
+  isExemptionWording,
+  isNarrativeResponse,
+  isNonDisqualifyingWording,
+} from "./classify";
+export type { RequirementClassification, RequirementInput } from "./classify";
 export { extractDeadline, extractWordLimit } from "./extract";
 export {
   DEALBREAKER_RULES,
@@ -31,6 +50,7 @@ export {
   ESTIMATED_WORDS_PER_REQUIREMENT,
   estimateWritingEffort,
   formatWords,
+  isNarrativeRequirement,
 } from "./effort";
 export type { EffortRequirement } from "./effort";
 export { segmentText, splitSentences, stripListMarker, sectionHeading } from "./segments";
@@ -61,6 +81,8 @@ function normaliseForDedupe(quote: string): string {
 }
 
 function emptyStats(): ParseStats {
+  const byType = {} as Record<RequirementType, number>;
+  for (const type of REQUIREMENT_TYPES) byType[type] = 0;
   return {
     characters: 0,
     words: 0,
@@ -68,6 +90,7 @@ function emptyStats(): ParseStats {
     requirements: 0,
     byCategory: { Technical: 0, Commercial: 0, Legal: 0, Experience: 0 },
     byObligation: { Mandatory: 0, Desirable: 0 },
+    byType,
     withWordLimit: 0,
     withDeadline: 0,
   };
@@ -107,13 +130,19 @@ export function parseTender(rawText: string, options: ParseOptions = {}): ParseR
     const { category } = classify(segment.quote);
     const page = pageForLine(options.pageSpans, segment.line);
     const numbering = sectionNumber(segment.section);
+    const wordLimit = extractWordLimit(segment.quote);
+    const typed = classifyRequirement({
+      quote: segment.quote,
+      obligation: detection.obligation,
+      wordLimit,
+    });
     const dealbreaker = detectDealbreaker(segment.quote);
     requirements.push({
       id: `REQ-${String(requirements.length + 1).padStart(3, "0")}`,
       quote: segment.quote,
       category,
       obligation: detection.obligation,
-      wordLimit: extractWordLimit(segment.quote),
+      wordLimit,
       deadline: extractDeadline(segment.quote),
       line: segment.line,
       page,
@@ -125,8 +154,15 @@ export function parseTender(rawText: string, options: ParseOptions = {}): ParseR
         sectionNumber: numbering,
         line: segment.line,
       }),
-      isDealbreaker: dealbreaker.isDealbreaker,
-      dealbreakerReason: dealbreaker.reason,
+      requirementType: typed.requirementType,
+      actor: typed.actor,
+      polarity: typed.polarity,
+      responseType: typed.responseType,
+      reviewStatus: "unreviewed",
+      extractionReason: typed.extractionReason,
+      potentialDealbreaker: dealbreaker.potentialDealbreaker,
+      potentialDealbreakerReason: dealbreaker.reason,
+      evaluationCriteria: typed.evaluationCriteria,
       triggers: extractTriggers(segment.quote),
       markers: detection.markers,
     });
@@ -148,6 +184,7 @@ export function parseTender(rawText: string, options: ParseOptions = {}): ParseR
   for (const req of requirements) {
     stats.byCategory[req.category as Category] += 1;
     stats.byObligation[req.obligation as Obligation] += 1;
+    stats.byType[req.requirementType] += 1;
     if (req.wordLimit !== null) stats.withWordLimit += 1;
     if (req.deadline !== null) stats.withDeadline += 1;
   }
@@ -156,8 +193,37 @@ export function parseTender(rawText: string, options: ParseOptions = {}): ParseR
     notes.push("No requirement language found: look for \"shall\", \"must\" or \"should\".");
   }
 
-  return { requirements, stats, writingEffort: estimateWritingEffort(requirements), notes, capped, totalFound: found };
+  const evaluationCriteria = mergeCriteria(
+    extractEvaluationCriteria(text),
+    requirements.flatMap((req) => req.evaluationCriteria),
+  );
+
+  return {
+    requirements,
+    stats,
+    evaluationCriteria,
+    writingEffort: estimateWritingEffort(requirements),
+    notes,
+    capped,
+    totalFound: found,
+  };
+}
+
+/** Document-level criteria first, then any stated only inside a requirement. */
+function mergeCriteria(
+  documentCriteria: EvaluationCriterion[],
+  rowCriteria: EvaluationCriterion[],
+): EvaluationCriterion[] {
+  const out = [...documentCriteria];
+  const seen = new Set(out.map((criterion) => criterion.name.toLowerCase()));
+  for (const criterion of rowCriteria) {
+    const key = criterion.name.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(criterion);
+  }
+  return out;
 }
 
 /** Convenience re-exports so callers can iterate the fixed vocabularies. */
-export { CATEGORIES, OBLIGATIONS };
+export { CATEGORIES, OBLIGATIONS, REQUIREMENT_TYPES };

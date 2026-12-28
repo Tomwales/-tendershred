@@ -33,8 +33,11 @@ export interface WorkedExampleRow {
   category: Category;
   obligation: Obligation;
   wordLimit: number | null;
-  isDealbreaker: boolean;
-  dealbreakerReason: string | null;
+  potentialDealbreaker: boolean;
+  potentialDealbreakerReason: string | null;
+  requirementType?: string;
+  actor?: string;
+  polarity?: string;
 }
 
 export interface WorkedExample {
@@ -74,7 +77,7 @@ export const getKaruLiftProof = createServerFn({ method: "GET" }).handler(
     return {
       pages: karuPages.pages,
       requirements: parsed.stats.requirements,
-      dealbreakers: parsed.requirements.filter((row) => row.isDealbreaker)
+      dealbreakers: parsed.requirements.filter((row) => row.potentialDealbreaker)
         .length,
     };
   },
@@ -93,7 +96,7 @@ export const getKaruLiftExample = createServerFn({ method: "GET" }).handler(
       requirements: parsed.stats.requirements,
       totalFound: parsed.totalFound,
       capped: parsed.capped,
-      dealbreakers: parsed.requirements.filter((row) => row.isDealbreaker).length,
+      dealbreakers: parsed.requirements.filter((row) => row.potentialDealbreaker).length,
       byCategory: parsed.stats.byCategory,
       byObligation: parsed.stats.byObligation,
       withWordLimit: parsed.stats.withWordLimit,
@@ -110,8 +113,11 @@ export const getKaruLiftExample = createServerFn({ method: "GET" }).handler(
         category: row.category,
         obligation: row.obligation,
         wordLimit: row.wordLimit,
-        isDealbreaker: row.isDealbreaker,
-        dealbreakerReason: row.dealbreakerReason,
+        potentialDealbreaker: row.potentialDealbreaker,
+        potentialDealbreakerReason: row.potentialDealbreakerReason,
+        requirementType: row.requirementType,
+        actor: row.actor,
+        polarity: row.polarity,
       })),
     };
   },

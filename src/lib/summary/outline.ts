@@ -131,9 +131,9 @@ export function buildResponseOutline(input: OutlineInput): string {
         `~${ESTIMATED_WORDS_PER_REQUIREMENT} words for each of the ${effort.estimatedCount} mandatory ` +
         `requirements that state no limit).`,
     );
-    const dealbreakers = requirements.filter((requirement) => requirement.isDealbreaker === true);
+    const dealbreakers = requirements.filter((requirement) => requirement.potentialDealbreaker === true);
     lines.push(
-      `- **Dealbreakers:** ${dealbreakers.length} flagged` +
+      `- **Potential dealbreakers:** ${dealbreakers.length} flagged` +
         (dealbreakers.length > 0
           ? ` (${dealbreakers.map((requirement) => requirement.ref).join(", ")})`
           : "") +
@@ -248,7 +248,7 @@ export function buildResponseOutline(input: OutlineInput): string {
         lines.push(`- source label: ${sourceLabel(requirement)}`);
       }
       lines.push(
-        `- dealbreaker: ${requirement.isDealbreaker === true ? (requirement.dealbreakerReason ?? "yes") : "no"}`,
+        `- dealbreaker: ${requirement.potentialDealbreaker === true ? (requirement.potentialDealbreakerReason ?? "yes") : "no"}`,
       );
       lines.push(`- in source: ${found ? "yes" : "NO: quote not found in the hashed text"}`);
       lines.push("");

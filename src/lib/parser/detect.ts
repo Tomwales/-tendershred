@@ -60,6 +60,14 @@ const DESIRABLE: MarkerRule[] = [
   { re: /\bwhere\s+possible\b/i, obligation: "Desirable", label: "where possible" },
   { re: /\bideally\b/i, obligation: "Desirable", label: "ideally" },
   { re: /\boptional\b/i, obligation: "Desirable", label: "optional" },
+  // A permission is a requirement the bidder may act on: "Bidders may submit
+  // questions…". It binds nobody, so it is never Mandatory, but without this
+  // rule the optional action and its deadline never reached the matrix.
+  {
+    re: /\b(?:may|might|can)\s+(?:submit|provide|request|attend|offer|include|propose|ask|raise|choose|opt|seek|send|upload|attach|append|supply)\b/i,
+    obligation: "Desirable",
+    label: "may",
+  },
   { re: /\bwould\s+be\s+(?:an\s+)?advantage\b/i, obligation: "Desirable", label: "advantage" },
 ];
 

@@ -133,8 +133,15 @@ function toSummaryRequirements(rows: ParsedRequirement[]): SummaryRequirement[] 
     section: row.section,
     sectionNumber: row.sectionNumber,
     line: row.line,
-    isDealbreaker: row.isDealbreaker,
-    dealbreakerReason: row.dealbreakerReason,
+    potentialDealbreaker: row.potentialDealbreaker,
+    potentialDealbreakerReason: row.potentialDealbreakerReason,
+    requirementType: row.requirementType,
+    actor: row.actor,
+    polarity: row.polarity,
+    responseType: row.responseType,
+    reviewStatus: row.reviewStatus,
+    extractionReason: row.extractionReason,
+    evaluationCriteria: row.evaluationCriteria,
   }));
 }
 
@@ -357,8 +364,15 @@ function Home() {
         section: req.section,
         sectionNumber: req.sectionNumber,
         line: req.line,
-        isDealbreaker: req.isDealbreaker,
-        dealbreakerReason: req.dealbreakerReason,
+        potentialDealbreaker: req.potentialDealbreaker,
+        potentialDealbreakerReason: req.potentialDealbreakerReason,
+        requirementType: req.requirementType,
+        actor: req.actor,
+        polarity: req.polarity,
+        responseType: req.responseType,
+        reviewStatus: req.reviewStatus,
+        extractionReason: req.extractionReason,
+        evaluationCriteria: req.evaluationCriteria,
         triggers: req.triggers,
         deadline: req.deadline ? (req.deadline.iso ?? req.deadline.raw) : null,
         deadlineTitle: req.deadline?.raw ?? null,
@@ -368,7 +382,7 @@ function Home() {
 
   const stats = result?.stats;
   const dealbreakerCount = useMemo(
-    () => rows.filter((row) => row.isDealbreaker).length,
+    () => rows.filter((row) => row.potentialDealbreaker).length,
     [rows],
   );
   const sourceFingerprint = useMemo(

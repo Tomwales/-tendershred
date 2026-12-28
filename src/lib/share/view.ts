@@ -11,7 +11,18 @@
 import type { RequirementCompliance } from "~/lib/compliance/apply";
 import { fingerprintMatrix, fingerprintSource } from "~/lib/fingerprint";
 import type { MatchResult } from "~/lib/match";
-import type { Category, Obligation, TriggerKeyword } from "~/lib/parser/types";
+import type {
+  Actor,
+  Category,
+  EvaluationCriterion,
+  ExtractionReason,
+  Obligation,
+  Polarity,
+  RequirementType,
+  ResponseType,
+  ReviewStatus,
+  TriggerKeyword,
+} from "~/lib/parser/types";
 import type { Project, StoredRequirement } from "~/lib/store/types";
 import type { ExecutiveSummary } from "~/lib/summary/summary";
 
@@ -35,10 +46,18 @@ export interface SharedMatrixRow {
   /** Numbering the section heading carries ("2.3"), when it has one. */
   sectionNumber: string | null;
   line: number;
-  /** True when the parser's dealbreaker table fired on this row's quote. */
-  isDealbreaker: boolean;
+  /** True when the parser's potential-dealbreaker table fired on this row's quote. */
+  potentialDealbreaker: boolean;
   /** Which phrase fired, e.g. `Certification or standard: "ISO 27001"`. */
-  dealbreakerReason: string | null;
+  potentialDealbreakerReason: string | null;
+  /** Requirement typing, when the row was parsed with types. */
+  requirementType?: RequirementType;
+  actor?: Actor;
+  polarity?: Polarity;
+  responseType?: ResponseType;
+  reviewStatus?: ReviewStatus;
+  extractionReason?: ExtractionReason | null;
+  evaluationCriteria?: EvaluationCriterion[];
   /** Trigger offsets into `quote`, so the reader's matrix tints them in place. */
   triggers: TriggerKeyword[];
   deadlineIso: string | null;
@@ -92,8 +111,15 @@ export function buildSharedView(input: {
     section: requirement.section,
     sectionNumber: requirement.sectionNumber ?? null,
     line: requirement.line,
-    isDealbreaker: requirement.isDealbreaker === true,
-    dealbreakerReason: requirement.dealbreakerReason ?? null,
+    potentialDealbreaker: requirement.potentialDealbreaker === true,
+    potentialDealbreakerReason: requirement.potentialDealbreakerReason ?? null,
+    requirementType: requirement.requirementType,
+    actor: requirement.actor,
+    polarity: requirement.polarity,
+    responseType: requirement.responseType,
+    reviewStatus: requirement.reviewStatus,
+    extractionReason: requirement.extractionReason,
+    evaluationCriteria: requirement.evaluationCriteria,
     triggers: requirement.triggers ?? [],
     deadlineIso: requirement.deadlineIso,
     deadlineRaw: requirement.deadlineRaw,

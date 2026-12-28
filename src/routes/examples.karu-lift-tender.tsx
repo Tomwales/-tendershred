@@ -109,7 +109,7 @@ function KaruLiftExamplePage() {
             </div>
             <div className="rounded-[2px] border border-ink bg-paper p-4">
               <dt className="font-mono text-[11px] uppercase tracking-[0.16em] text-soft">
-                Dealbreakers
+                Potential dealbreakers
               </dt>
               <dd className="mt-2 font-mono text-2xl text-brand">
                 {formatWords(example.dealbreakers)}
@@ -171,7 +171,7 @@ function KaruLiftExamplePage() {
 
             <div className="rounded-[2px] border border-ink bg-paper p-4 text-[13px] leading-relaxed text-body">
               <p>
-                <span className="text-ink">Dealbreakers.</span>{" "}
+                <span className="text-ink">Potential dealbreakers.</span>{" "}
                 {example.dealbreakers > 0
                   ? `${formatWords(example.dealbreakers)} of the ${formatWords(example.requirements)} requirements carry a dealbreaker flag with a named reason: a certification or standard, an insurance or turnover minimum, or a hard submission deadline found in that row's own quote.`
                   : "The parser flagged no dealbreakers in this document: no row's quote triggered the dealbreaker rule table."}
@@ -314,9 +314,9 @@ function KaruLiftExamplePage() {
                         : `${row.wordLimit} words`}
                     </td>
                     <td className="px-4 py-3 font-mono text-[11px] leading-relaxed">
-                      {row.isDealbreaker ? (
+                      {row.potentialDealbreaker ? (
                         <span className="text-brand">
-                          {row.dealbreakerReason ?? "Flagged"}
+                          {row.potentialDealbreakerReason ?? "Flagged"}
                         </span>
                       ) : (
                         <span className="text-muted">·</span>

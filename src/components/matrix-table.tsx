@@ -5,7 +5,18 @@ import { TriangleAlert } from "lucide-react";
 import type { RequirementCompliance } from "~/lib/compliance/apply";
 import { highlightSegments } from "~/lib/parser/highlight";
 import { sourceLabel } from "~/lib/parser/provenance";
-import type { Category, Obligation, TriggerKeyword } from "~/lib/parser/types";
+import type {
+  Actor,
+  Category,
+  EvaluationCriterion,
+  ExtractionReason,
+  Obligation,
+  Polarity,
+  RequirementType,
+  ResponseType,
+  ReviewStatus,
+  TriggerKeyword,
+} from "~/lib/parser/types";
 
 export interface MatrixRow {
   key: string;
@@ -20,10 +31,18 @@ export interface MatrixRow {
   /** Numbering the section heading carries ("2.3"), when it has one. */
   sectionNumber?: string | null;
   line?: number | null;
-  /** True when the parser's dealbreaker table fired on this row's own quote. */
-  isDealbreaker?: boolean;
+  /** True when the parser's potential-dealbreaker table fired on this row's own quote. */
+  potentialDealbreaker?: boolean;
   /** Which phrase fired, e.g. `Certification or standard: "ISO 27001"`. */
-  dealbreakerReason?: string | null;
+  potentialDealbreakerReason?: string | null;
+  /** Requirement typing, when the row came from a typed parse. */
+  requirementType?: RequirementType;
+  actor?: Actor;
+  polarity?: Polarity;
+  responseType?: ResponseType;
+  reviewStatus?: ReviewStatus;
+  extractionReason?: ExtractionReason | null;
+  evaluationCriteria?: EvaluationCriterion[];
   /**
    * Trigger phrases as character offsets into `quote`. Highlighting cuts the
    * quote at these offsets; the text itself is never rewritten.
@@ -224,14 +243,14 @@ export function MatrixTable({
             >
               <td
                 className={`whitespace-nowrap px-4 py-3.5 font-mono text-[12px] font-medium text-meta ${
-                  row.isDealbreaker ? "shadow-[inset_3px_0_0_#D92D20]" : ""
+                  row.potentialDealbreaker ? "shadow-[inset_3px_0_0_#D92D20]" : ""
                 }`}
               >
                 {row.ref}
-                {row.isDealbreaker ? (
+                {row.potentialDealbreaker ? (
                   <span
                     className="mt-1.5 flex w-fit items-center gap-1 rounded-md border border-tint-border bg-tint px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.08em] text-brand"
-                    title={row.dealbreakerReason ?? "dealbreaker"}
+                    title={row.potentialDealbreakerReason ?? "dealbreaker"}
                     aria-label="dealbreaker"
                   >
                     <TriangleAlert aria-hidden className="h-2.5 w-2.5" />

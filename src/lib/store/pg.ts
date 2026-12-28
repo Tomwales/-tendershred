@@ -37,6 +37,7 @@ import type {
   StoredRequirement,
   User,
 } from "./types";
+import type { EvaluationCriterion, ExtractionReason } from "~/lib/parser/types";
 
 interface UserRow {
   id: string;
@@ -79,6 +80,13 @@ interface RequirementRow {
   section_number: string | null;
   is_dealbreaker: boolean | null;
   dealbreaker_reason: string | null;
+  requirement_type: string | null;
+  actor: string | null;
+  polarity: string | null;
+  response_type: string | null;
+  review_status: string | null;
+  extraction_reason: ExtractionReason | null;
+  evaluation_criteria: EvaluationCriterion[] | null;
   triggers: TriggerKeyword[] | null;
   markers: string[];
 }
@@ -252,6 +260,17 @@ ALTER TABLE bidpilot_requirements ADD COLUMN IF NOT EXISTS section_number TEXT;
 ALTER TABLE bidpilot_requirements ADD COLUMN IF NOT EXISTS is_dealbreaker BOOLEAN NOT NULL DEFAULT false;
 ALTER TABLE bidpilot_requirements ADD COLUMN IF NOT EXISTS dealbreaker_reason TEXT;
 ALTER TABLE bidpilot_requirements ADD COLUMN IF NOT EXISTS triggers JSONB NOT NULL DEFAULT '[]'::jsonb;
+-- Requirement typing: type, actor, polarity, response type, review state,
+-- the reason the rule fired and any evaluation weights stated in the quote.
+-- The flag columns keep their original names; the code calls the flag
+-- potentialDealbreaker, and the values are the same booleans.
+ALTER TABLE bidpilot_requirements ADD COLUMN IF NOT EXISTS requirement_type TEXT;
+ALTER TABLE bidpilot_requirements ADD COLUMN IF NOT EXISTS actor TEXT;
+ALTER TABLE bidpilot_requirements ADD COLUMN IF NOT EXISTS polarity TEXT;
+ALTER TABLE bidpilot_requirements ADD COLUMN IF NOT EXISTS response_type TEXT;
+ALTER TABLE bidpilot_requirements ADD COLUMN IF NOT EXISTS review_status TEXT NOT NULL DEFAULT 'unreviewed';
+ALTER TABLE bidpilot_requirements ADD COLUMN IF NOT EXISTS extraction_reason JSONB;
+ALTER TABLE bidpilot_requirements ADD COLUMN IF NOT EXISTS evaluation_criteria JSONB NOT NULL DEFAULT '[]'::jsonb;
 ALTER TABLE bidpilot_compliance_facts ADD COLUMN IF NOT EXISTS no_expiry BOOLEAN NOT NULL DEFAULT false;
 ALTER TABLE bidpilot_compliance_facts ADD COLUMN IF NOT EXISTS evidence_key TEXT;
 ALTER TABLE bidpilot_compliance_facts ADD COLUMN IF NOT EXISTS evidence_file_name TEXT;
@@ -319,8 +338,15 @@ function toRequirement(row: RequirementRow): StoredRequirement {
     page: row.page ?? null,
     section: row.section ?? null,
     sectionNumber: row.section_number ?? null,
-    isDealbreaker: row.is_dealbreaker === true,
-    dealbreakerReason: row.dealbreaker_reason ?? null,
+    potentialDealbreaker: row.is_dealbreaker === true,
+    potentialDealbreakerReason: row.dealbreaker_reason ?? null,
+    requirementType: (row.requirement_type ?? undefined) as StoredRequirement["requirementType"],
+    actor: (row.actor ?? undefined) as StoredRequirement["actor"],
+    polarity: (row.polarity ?? undefined) as StoredRequirement["polarity"],
+    responseType: (row.response_type ?? undefined) as StoredRequirement["responseType"],
+    reviewStatus: (row.review_status ?? "unreviewed") as StoredRequirement["reviewStatus"],
+    extractionReason: row.extraction_reason ?? null,
+    evaluationCriteria: Array.isArray(row.evaluation_criteria) ? row.evaluation_criteria : [],
     triggers: Array.isArray(row.triggers) ? row.triggers : [],
     markers: Array.isArray(row.markers) ? row.markers : [],
   };
@@ -613,9 +639,12 @@ export class PgStore implements Store {
             `INSERT INTO bidpilot_requirements
                (id, project_id, ordinal, ref, quote, category, obligation,
                 word_limit, deadline_raw, deadline_iso, line, page, section,
-                section_number, is_dealbreaker, dealbreaker_reason, triggers, markers)
+                section_number, is_dealbreaker, dealbreaker_reason, triggers, markers,
+                requirement_type, actor, polarity, response_type, review_status,
+                extraction_reason, evaluation_criteria)
              VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,
-                     $14, $15, $16, $17::jsonb, $18::jsonb)
+                     $14, $15, $16, $17::jsonb, $18::jsonb,
+                     $19, $20, $21, $22, $23, $24::jsonb, $25::jsonb)
              RETURNING *`,
             [
               // A supplied id is kept: re-deriving a matrix must not orphan
@@ -634,10 +663,17 @@ export class PgStore implements Store {
               row.page ?? null,
               row.section ?? null,
               row.sectionNumber ?? null,
-              row.isDealbreaker === true,
-              row.dealbreakerReason ?? null,
+              row.potentialDealbreaker === true,
+              row.potentialDealbreakerReason ?? null,
               JSON.stringify(row.triggers ?? []),
               JSON.stringify(row.markers),
+              row.requirementType ?? null,
+              row.actor ?? null,
+              row.polarity ?? null,
+              row.responseType ?? null,
+              row.reviewStatus ?? "unreviewed",
+              row.extractionReason ? JSON.stringify(row.extractionReason) : null,
+              JSON.stringify(row.evaluationCriteria ?? []),
             ],
           );
           written.push(toRequirement(result.rows[0]));

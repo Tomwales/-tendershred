@@ -200,8 +200,8 @@ function matrixRow(row: ExportRow): Cell[] {
   return [
     { value: row.ref, style: STYLE.bold },
     {
-      value: row.isDealbreaker ? `YES · ${row.dealbreakerReason ?? "dealbreaker"}` : "No",
-      style: row.isDealbreaker ? STYLE.dealbreaker : STYLE.body,
+      value: row.potentialDealbreaker ? `YES · ${row.potentialDealbreakerReason ?? "dealbreaker"}` : "No",
+      style: row.potentialDealbreaker ? STYLE.dealbreaker : STYLE.body,
     },
     { value: row.category, style: STYLE.body },
     { value: row.quote, style: STYLE.body },
@@ -302,8 +302,8 @@ function auditSheet(model: ExportModel): Sheet {
       { value: row.location, style: STYLE.body },
       { value: row.source, style: STYLE.body },
       {
-        value: row.isDealbreaker ? (row.dealbreakerReason ?? "yes") : "no",
-        style: row.isDealbreaker ? STYLE.dealbreaker : STYLE.body,
+        value: row.potentialDealbreaker ? (row.potentialDealbreakerReason ?? "yes") : "no",
+        style: row.potentialDealbreaker ? STYLE.dealbreaker : STYLE.body,
       },
       {
         value: row.inSource ? "yes" : "NO: quote not found in the hashed text",

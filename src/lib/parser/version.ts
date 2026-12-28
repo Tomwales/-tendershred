@@ -13,5 +13,9 @@
  * instead of the numbers it was saved with.
  *
  * 1, the first stamp: parser versioning introduced alongside re-derivation.
+ * 2, requirement typing: every row carries requirementType, actor, polarity,
+ * responseType, reviewStatus, extractionReason and evaluationCriteria, the
+ * dealbreaker flag became potentialDealbreaker with a negation guard, and the
+ * writing estimate counts narrative responses only. Saved matrices re-derive.
  */
-export const PARSER_VERSION = 1;
+export const PARSER_VERSION = 2;

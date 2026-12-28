@@ -63,8 +63,8 @@ export interface ExportRow {
   section: string | null;
   wordLimit: number | null;
   deadline: string | null;
-  isDealbreaker: boolean;
-  dealbreakerReason: string | null;
+  potentialDealbreaker: boolean;
+  potentialDealbreakerReason: string | null;
   /** Evidence coverage, 0–100. */
   coverageScore: number;
   /** The three-value dropdown, prefilled from the coverage band. */
@@ -128,8 +128,8 @@ export function buildExportModel(input: OutlineInput): ExportModel {
       section: requirement.section ?? null,
       wordLimit: requirement.wordLimit,
       deadline: requirement.deadlineIso ?? requirement.deadlineRaw ?? null,
-      isDealbreaker: requirement.isDealbreaker === true,
-      dealbreakerReason: requirement.dealbreakerReason ?? null,
+      potentialDealbreaker: requirement.potentialDealbreaker === true,
+      potentialDealbreakerReason: requirement.potentialDealbreakerReason ?? null,
       coverageScore: score,
       complianceStatus: statusFor(score),
       verdict: verdict ? VERDICT_LABEL[verdict.verdict] : "Needs answer",
@@ -169,7 +169,7 @@ export function buildExportModel(input: OutlineInput): ExportModel {
     hasCompliance: Object.keys(compliance).length > 0,
     mandatory: requirements.filter((requirement) => requirement.obligation === "Mandatory").length,
     desirable: requirements.filter((requirement) => requirement.obligation === "Desirable").length,
-    dealbreakers: requirements.filter((requirement) => requirement.isDealbreaker === true).length,
+    dealbreakers: requirements.filter((requirement) => requirement.potentialDealbreaker === true).length,
   };
 }
 

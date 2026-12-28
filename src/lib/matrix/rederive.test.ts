@@ -46,8 +46,8 @@ const TODAY = parseTender(SAMPLE_TENDER).requirements;
 function staleRowsFrom(parsed: ParsedRequirement[]) {
   return matrixRowsFromParsed(parsed).map((row) => ({
     ...row,
-    isDealbreaker: false,
-    dealbreakerReason: null,
+    potentialDealbreaker: false,
+    potentialDealbreakerReason: null,
     triggers: [],
   }));
 }
@@ -72,12 +72,12 @@ describe("rederiveMatrix", () => {
 
     const insurance = rows.find((row) => row.quote === INSURANCE_QUOTE);
     expect(insurance).toBeDefined();
-    expect(insurance?.isDealbreaker).toBe(true);
-    expect(typeof insurance?.dealbreakerReason).toBe("string");
-    expect((insurance?.dealbreakerReason ?? "").length).toBeGreaterThan(0);
+    expect(insurance?.potentialDealbreaker).toBe(true);
+    expect(typeof insurance?.potentialDealbreakerReason).toBe("string");
+    expect((insurance?.potentialDealbreakerReason ?? "").length).toBeGreaterThan(0);
     expect(insurance?.id).toBe(stored.find((row) => row.quote === INSURANCE_QUOTE)?.id);
-    expect(rows.filter((row) => row.isDealbreaker === true).length).toBe(
-      TODAY.filter((row) => row.isDealbreaker).length,
+    expect(rows.filter((row) => row.potentialDealbreaker === true).length).toBe(
+      TODAY.filter((row) => row.potentialDealbreaker).length,
     );
   });
 
@@ -104,7 +104,7 @@ describe("rederiveMatrix", () => {
     expect(insurance?.notes).toBe("Send the certificate with the bid");
     expect(insurance?.status).toBe("In progress");
     // The parser's own fields are still today's.
-    expect(insurance?.isDealbreaker).toBe(true);
+    expect(insurance?.potentialDealbreaker).toBe(true);
   });
 
   test("rows the parser no longer finds are dropped and new rows arrive without ids", () => {
@@ -143,15 +143,15 @@ describe("refreshProjectMatrix", () => {
       staleRowsFrom(TODAY).map((row) => ({ ...row, answer: "Met" })) as never,
     );
     const staleIds = stale.map((row) => row.id);
-    expect(stale.filter((row) => row.isDealbreaker === true)).toHaveLength(0);
+    expect(stale.filter((row) => row.potentialDealbreaker === true)).toHaveLength(0);
 
     const refresh = await refreshProjectMatrix(store, project);
     expect(refresh.rederived).toBe(true);
     expect(refresh.project.parserVersion).toBe(PARSER_VERSION);
 
-    const expectedDealbreakers = TODAY.filter((row) => row.isDealbreaker).length;
+    const expectedDealbreakers = TODAY.filter((row) => row.potentialDealbreaker).length;
     expect(expectedDealbreakers).toBeGreaterThan(0);
-    expect(refresh.requirements.filter((row) => row.isDealbreaker === true)).toHaveLength(
+    expect(refresh.requirements.filter((row) => row.potentialDealbreaker === true)).toHaveLength(
       expectedDealbreakers,
     );
 

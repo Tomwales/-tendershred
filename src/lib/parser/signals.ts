@@ -1,5 +1,5 @@
 /**
- * Dealbreakers and trigger keywords.
+ * Potential dealbreakers and trigger keywords.
  *
  * Both are fixed rule tables over the requirement's own quote, no model, no
  * network, no context beyond the sentence. A hit is recorded with the phrase
@@ -8,6 +8,7 @@
  * stored as character offsets only.
  */
 
+import { isExemptionWording, isNonDisqualifyingWording } from "./classify";
 import type { TriggerKeyword } from "./types";
 
 /* ------------------------------------------------------------------ */
@@ -74,7 +75,7 @@ export function extractTriggers(quote: string): TriggerKeyword[] {
 }
 
 /* ------------------------------------------------------------------ */
-/* Dealbreakers                                                        */
+/* Potential dealbreakers                                              */
 /* ------------------------------------------------------------------ */
 
 export interface DealbreakerRule {
@@ -85,13 +86,14 @@ export interface DealbreakerRule {
 }
 
 /**
- * The fixed dealbreaker table, strongest evidence first. A row is a dealbreaker
- * when one of these fires, and the reason names the phrase that did it.
+ * The fixed potential-dealbreaker table, strongest evidence first. A row is
+ * flagged when one of these fires, and the reason names the phrase that did it.
  *
  * Deliberately conservative: a hit needs the phrase in the requirement's own
  * quote, so nothing is inferred from neighbouring rows or the document title.
  * Accessibility/WCAG wording and "comply with the Regulations" are not here:
  * they are requirements on the solution, not proof the bid can be thrown out.
+ * Nor is negated wording: see `detectDealbreaker`.
  */
 export const DEALBREAKER_RULES: readonly DealbreakerRule[] = [
   // Certifications and standards.
@@ -139,23 +141,42 @@ export const DEALBREAKER_RULES: readonly DealbreakerRule[] = [
     kind: "Hard submission deadline",
     re: /\b(?:late|overdue)\s+(?:submissions?|tenders?|bids?|responses?)\s+(?:will|shall)\s+(?:not\s+be|be)\b/i,
   },
+
+  // A prohibition on the bidder is a valid negative obligation and a risk: it
+  // limits how the work can be delivered rather than excusing the bidder.
+  {
+    kind: "Subcontracting restriction",
+    re: /\b(?:shall|must|may|will)\s+not\s+sub-?contract\b|\b(?:cannot|can\s+not|is\s+not\s+permitted\s+to|are\s+not\s+permitted\s+to|is\s+prohibited\s+from|are\s+prohibited\s+from)\s+(?:\w+\s+){0,2}sub-?contract/i,
+  },
 ];
 
 export interface Dealbreaker {
-  isDealbreaker: boolean;
+  potentialDealbreaker: boolean;
   /** Names the phrase that fired, e.g. `Certification or standard: "ISO 27001"`. */
   reason: string | null;
 }
 
-/** Does this quote hit the dealbreaker table, and on which phrase? */
+/**
+ * Does this quote hit the potential-dealbreaker table, and on which phrase?
+ *
+ * A potential dealbreaker needs non-negated bidder/supplier risk wording. A
+ * quote that exempts the bidder ("shall not be required to hold ISO 27001") or
+ * says the matter is not a disqualifier ("will not be a cause for
+ * disqualification") raises nothing, however many trigger words it contains.
+ * A prohibition on the bidder ("must not subcontract") is not an exemption and
+ * still raises the flag.
+ */
 export function detectDealbreaker(quote: string): Dealbreaker {
+  if (isExemptionWording(quote) || isNonDisqualifyingWording(quote)) {
+    return { potentialDealbreaker: false, reason: null };
+  }
   for (const rule of DEALBREAKER_RULES) {
     const match = rule.re.exec(quote);
     if (!match) continue;
     return {
-      isDealbreaker: true,
+      potentialDealbreaker: true,
       reason: `${rule.kind}: "${match[0].replace(/\s+/g, " ").trim()}"`,
     };
   }
-  return { isDealbreaker: false, reason: null };
+  return { potentialDealbreaker: false, reason: null };
 }

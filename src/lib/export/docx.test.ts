@@ -63,8 +63,8 @@ const INPUT: OutlineInput = {
       section: "3. Evaluation criteria",
       sectionNumber: "3",
       line: 45,
-      isDealbreaker: true,
-      dealbreakerReason: 'Certification or standard: "ISO 27001"',
+      potentialDealbreaker: true,
+      potentialDealbreakerReason: 'Certification or standard: "ISO 27001"',
     },
     {
       id: "r2",
@@ -79,8 +79,8 @@ const INPUT: OutlineInput = {
       section: "4. Pricing",
       sectionNumber: "4",
       line: 80,
-      isDealbreaker: false,
-      dealbreakerReason: null,
+      potentialDealbreaker: false,
+      potentialDealbreakerReason: null,
     },
   ],
   coverage: { r1: COVERED, r2: { ...COVERED, score: 10, evidenceId: null, evidenceTitle: null } },
@@ -170,7 +170,7 @@ describe("the response skeleton body", () => {
     expect(DOC).toContain("[Target Word Limit: not stated]");
     expect(DOC).toContain("[Insert supplier response here...]");
     expect(DOC).toContain("[Category: Technical]");
-    expect(DOC).toContain("[Dealbreaker: Certification or standard:");
+    expect(DOC).toContain("[Potential dealbreaker: Certification or standard:");
   });
 });
 
