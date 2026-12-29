@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ExecSummary } from "~/components/exec-summary";
 import { Fingerprints } from "~/components/fingerprints";
 import { MatrixPanel } from "~/components/matrix-panel";
+import type { ReviewControl } from "~/components/matrix-panel";
 import type { MatrixRow } from "~/components/matrix-table";
 import { PageShell } from "~/components/page-shell";
 import { SharePanel } from "~/components/share-panel";
@@ -22,6 +23,10 @@ import {
 import type { PageSpan } from "~/lib/parser";
 import type { ProjectDetail } from "~/lib/projects";
 import type { RequirementCompliance } from "~/lib/compliance/apply";
+import { applyReviewCorrection, removeReviewCorrection } from "~/lib/review/actions";
+import { ACTION_LABEL } from "~/lib/review/types";
+import type { EffectiveRequirement } from "~/lib/review/types";
+import type { ReviewRequest } from "~/lib/review/ui";
 import { getProjectOutline, getProjectSummary, getProjectXlsx, getProjectDocx } from "~/lib/summary/server";
 import { seoHead } from "~/lib/seo";
 import type { ExecutiveSummary } from "~/lib/summary/summary";
@@ -36,6 +41,56 @@ export const Route = createFileRoute("/projects/$projectId")({
     }),
   component: ProjectPage,
 });
+
+/** One effective requirement, as the matrix table and the review controls take it. */
+function toSavedRow(
+  req: EffectiveRequirement,
+  match: MatchResult | undefined,
+  verdict: RequirementCompliance | undefined,
+  mergedIntoRef?: string | null,
+): MatrixRow {
+  return {
+    key: req.id,
+    ref: req.ref,
+    quote: req.quote,
+    category: req.category,
+    obligation: req.obligation,
+    wordLimit: req.wordLimit,
+    page: req.page,
+    section: req.section,
+    sectionNumber: req.sectionNumber,
+    line: req.line,
+    potentialDealbreaker: req.potentialDealbreaker === true,
+    potentialDealbreakerReason: req.potentialDealbreakerReason ?? null,
+    requirementType: req.requirementType,
+    actor: req.actor,
+    polarity: req.polarity,
+    responseType: req.responseType,
+    reviewStatus: req.reviewStatus ?? "unreviewed",
+    extractionReason: req.extractionReason ?? null,
+    evaluationCriteria: req.evaluationCriteria ?? [],
+    triggers: req.triggers ?? [],
+    deadline: req.deadlineIso ?? req.deadlineRaw ?? null,
+    deadlineTitle: req.deadlineRaw ?? null,
+    coverage: match
+      ? {
+          score: match.score,
+          evidenceTitle: match.evidenceTitle,
+          evidenceType: match.evidenceType,
+          matchedTerms: match.matchedTerms,
+        }
+      : { score: 0, evidenceTitle: null },
+    compliance: verdict,
+    corrected: req.corrected === true,
+    original: req.original ?? null,
+    introducedBy: req.introducedBy ?? null,
+    splitFrom: req.splitFrom ?? null,
+    mergedFrom: req.mergedFrom ?? [],
+    mergedInto: req.mergedInto ?? null,
+    mergedIntoRef: mergedIntoRef ?? null,
+    reviewNote: req.reviewNote ?? null,
+  };
+}
 
 function ProjectPage() {
   const { projectId } = Route.useParams();
@@ -67,6 +122,9 @@ function ProjectPage() {
   >({});
   const [exporting, setExporting] = useState(false);
   const [activeExport, setActiveExport] = useState<"md" | "xlsx" | "docx" | null>(null);
+  // The requirement id (or "add") with a review request in flight, and the last error.
+  const [reviewPending, setReviewPending] = useState<string | null>(null);
+  const [reviewError, setReviewError] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -108,6 +166,60 @@ function ProjectPage() {
       alive = false;
     };
   }, [navigate, load]);
+
+  // Every review control goes through one server action; a saved correction
+  // reloads the project, which re-applies corrections, coverage and summary.
+  const onReviewSubmit = useCallback(
+    async (request: ReviewRequest): Promise<{ ok: boolean; error?: string }> => {
+      setReviewPending(request.requirementId.length > 0 ? request.requirementId : "add");
+      setReviewError(null);
+      try {
+        const result = await applyReviewCorrection({ data: request });
+        if (!result.ok) {
+          const message = result.error ?? "Could not save that review action.";
+          setReviewError(message);
+          return { ok: false, error: message };
+        }
+        setNotice(`Review saved · ${ACTION_LABEL[request.action]}`);
+        await load();
+        return { ok: true };
+      } catch {
+        const message = "Could not save that review action.";
+        setReviewError(message);
+        return { ok: false, error: message };
+      } finally {
+        setReviewPending(null);
+      }
+    },
+    [load],
+  );
+
+  const onReviewUndo = useCallback(
+    async (requirementId: string): Promise<{ ok: boolean; error?: string }> => {
+      setReviewPending(requirementId);
+      setReviewError(null);
+      try {
+        const result = await removeReviewCorrection({
+          data: { projectId, requirementId },
+        });
+        if (!result.ok) {
+          const message = result.error ?? "That correction could not be removed.";
+          setReviewError(message);
+          return { ok: false, error: message };
+        }
+        setNotice("Correction removed");
+        await load();
+        return { ok: true };
+      } catch {
+        const message = "That correction could not be removed.";
+        setReviewError(message);
+        return { ok: false, error: message };
+      } finally {
+        setReviewPending(null);
+      }
+    },
+    [load, projectId],
+  );
 
   async function onSaveText() {
     setBusy(true);
@@ -261,44 +373,48 @@ function ProjectPage() {
 
   const savedRows = useMemo<MatrixRow[]>(
     () =>
-      (project?.requirements ?? []).map((req) => {
-        const match = project?.coverage?.[req.id];
-        return {
-          key: req.id,
-          ref: req.ref,
-          quote: req.quote,
-          category: req.category,
-          obligation: req.obligation,
-          wordLimit: req.wordLimit,
-          page: req.page,
-          section: req.section,
-          sectionNumber: req.sectionNumber,
-          line: req.line,
-          potentialDealbreaker: req.potentialDealbreaker === true,
-          potentialDealbreakerReason: req.potentialDealbreakerReason ?? null,
-          requirementType: req.requirementType,
-          actor: req.actor,
-          polarity: req.polarity,
-          responseType: req.responseType,
-          reviewStatus: req.reviewStatus,
-          extractionReason: req.extractionReason,
-          evaluationCriteria: req.evaluationCriteria,
-          triggers: req.triggers ?? [],
-          deadline: req.deadlineIso ?? req.deadlineRaw ?? null,
-          deadlineTitle: req.deadlineRaw,
-          coverage: match
-            ? {
-                score: match.score,
-                evidenceTitle: match.evidenceTitle,
-                evidenceType: match.evidenceType,
-                matchedTerms: match.matchedTerms,
-              }
-            : { score: 0, evidenceTitle: null },
-          compliance: compliance[req.id],
-        };
-      }),
+      (project?.requirements ?? []).map((req) =>
+        toSavedRow(req, project?.coverage?.[req.id], compliance[req.id]),
+      ),
     [project, compliance],
   );
+
+  // Rejected and merged-away rows keep their quotes; the table shows them in
+  // the excluded list so a reviewer can restore one.
+  const excludedRows = useMemo<MatrixRow[]>(() => {
+    const refs = new Map(
+      (project?.requirements ?? []).map((req) => [req.id, req.ref]),
+    );
+    return (project?.excluded ?? []).map((req) =>
+      toSavedRow(
+        req,
+        undefined,
+        undefined,
+        req.mergedInto ? (refs.get(req.mergedInto) ?? null) : null,
+      ),
+    );
+  }, [project]);
+
+  const reviewControl = useMemo<ReviewControl | undefined>(() => {
+    if (!project) return undefined;
+    return {
+      projectId,
+      counts: project.review,
+      excluded: excludedRows,
+      pending: reviewPending,
+      error: reviewError,
+      onSubmit: onReviewSubmit,
+      onUndo: onReviewUndo,
+    };
+  }, [
+    project,
+    projectId,
+    excludedRows,
+    reviewPending,
+    reviewError,
+    onReviewSubmit,
+    onReviewUndo,
+  ]);
 
   const previewRows = useMemo<MatrixRow[]>(
     () =>
@@ -574,6 +690,7 @@ function ProjectPage() {
               <MatrixPanel
                 rows={savedRows}
                 source={matrixSource}
+                review={reviewControl}
                 empty="No requirements saved yet: paste or upload the tender above and save."
               />
             </div>

@@ -13,15 +13,45 @@ import { ShieldCheck, TriangleAlert } from "lucide-react";
 
 import { MatrixTable } from "~/components/matrix-table";
 import type { MatrixRow } from "~/components/matrix-table";
+import {
+  AddRowForm,
+  ExcludedRows,
+  ReviewProgressStrip,
+} from "~/components/review-panel";
+import type { ReviewSubmit, ReviewUndo } from "~/components/review-panel";
 import { SourceViewer } from "~/components/source-viewer";
 import { estimateWritingEffort, formatWords } from "~/lib/parser/effort";
 import { sourceLabel } from "~/lib/parser/provenance";
 import type { PageSpan } from "~/lib/parser/provenance";
 import { CATEGORIES, OBLIGATIONS } from "~/lib/parser/types";
 import type { Category, Obligation } from "~/lib/parser/types";
+import type { ReviewCounts } from "~/lib/review/types";
+import {
+  excludedMatchesFilter,
+  matchesReviewFilter,
+  REVIEW_FILTERS,
+  reviewProgress,
+} from "~/lib/review/ui";
+import type { ReviewFilter } from "~/lib/review/ui";
 
 type CategoryFilter = "All" | Category;
 type ObligationFilter = "All" | Obligation;
+
+/**
+ * The review wiring the saved-project view passes in. Without it the panel is
+ * read-only, which is what the demo and the share link get.
+ */
+export interface ReviewControl {
+  projectId: string;
+  counts: ReviewCounts;
+  /** Rejected and merged-away rows, with their quotes intact. */
+  excluded: MatrixRow[];
+  /** The requirement id (or "add") with a request in flight, or null. */
+  pending: string | null;
+  error: string | null;
+  onSubmit: ReviewSubmit;
+  onUndo: ReviewUndo;
+}
 
 /** `Certification or standard: "ISO 27001"` → its kind and the phrase that fired. */
 function splitReason(reason: string | null | undefined): {
@@ -52,6 +82,7 @@ export function MatrixPanel({
   stats,
   fingerprint,
   actions,
+  review,
 }: {
   /** Every row of the matrix; filtering happens inside. */
   rows: MatrixRow[];
@@ -71,16 +102,35 @@ export function MatrixPanel({
   fingerprint?: { hash: string } | null;
   /** Extra controls on the right of the summary strip (export, save, ...). */
   actions?: ReactNode;
+  /**
+   * Review controls for the saved-project view. Left out on the demo and the
+   * read-only share link, which is what keeps both read-only.
+   */
+  review?: ReviewControl;
 }) {
   const [category, setCategory] = useState<CategoryFilter>("All");
   const [obligation, setObligation] = useState<ObligationFilter>("All");
   const [dealbreakersOnly, setDealbreakersOnly] = useState(false);
+  const [status, setStatus] = useState<ReviewFilter>("All");
+  const [adding, setAdding] = useState(false);
   const [gatekeeperOpen, setGatekeeperOpen] = useState(true);
   const [expanded, setExpanded] = useState(false);
   const [reveal, setReveal] = useState<string | null>(null);
   // The row whose source is open in the split-screen pane, by key.
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   const rowElements = useRef(new Map<string, HTMLTableRowElement>());
+
+  const progress = useMemo(
+    () => (review ? reviewProgress(review.counts) : null),
+    [review],
+  );
+  const excludedVisible = useMemo(
+    () =>
+      review
+        ? review.excluded.filter((row) => excludedMatchesFilter(row, status))
+        : [],
+    [review, status],
+  );
 
   const dealbreakers = useMemo(
     () => rows.filter((row) => row.potentialDealbreaker === true),
@@ -111,18 +161,20 @@ export function MatrixPanel({
         (row) =>
           (category === "All" || row.category === category) &&
           (obligation === "All" || row.obligation === obligation) &&
-          (!dealbreakersOnly || row.potentialDealbreaker === true),
+          (!dealbreakersOnly || row.potentialDealbreaker === true) &&
+          matchesReviewFilter(row, status),
       ),
-    [rows, category, obligation, dealbreakersOnly],
+    [rows, category, obligation, dealbreakersOnly, status],
   );
 
   const filtersActive =
-    category !== "All" || obligation !== "All" || dealbreakersOnly;
+    category !== "All" || obligation !== "All" || dealbreakersOnly || status !== "All";
 
   const resetFilters = useCallback(() => {
     setCategory("All");
     setObligation("All");
     setDealbreakersOnly(false);
+    setStatus("All");
   }, []);
 
   // A gatekeeper entry jumps to its row: clear any filter hiding it, then scroll.
@@ -137,6 +189,7 @@ export function MatrixPanel({
     setCategory("All");
     setObligation("All");
     setDealbreakersOnly(false);
+    setStatus("All");
     setReveal(key);
   }
 
@@ -256,6 +309,13 @@ export function MatrixPanel({
           ) : null}
         </div>
 
+        {progress ? <ReviewProgressStrip progress={progress} /> : null}
+        {review?.error ? (
+          <p role="alert" className="font-mono text-[11px] text-brand">
+            {review.error}
+          </p>
+        ) : null}
+
         <section
           aria-label="Bid / No-Bid Gatekeeper Summary"
           className="card-elevated overflow-hidden"
@@ -371,6 +431,14 @@ export function MatrixPanel({
             value={obligation}
             onChange={setObligation}
           />
+          {review ? (
+            <FilterGroup
+              label="Review status"
+              options={[...REVIEW_FILTERS]}
+              value={status}
+              onChange={setStatus}
+            />
+          ) : null}
           <button
             type="button"
             onClick={() => setDealbreakersOnly((on) => !on)}
@@ -384,10 +452,29 @@ export function MatrixPanel({
             <TriangleAlert aria-hidden className="h-3.5 w-3.5" />
             Potential dealbreakers only ({dealbreakers.length})
           </button>
+          {review ? (
+            <button
+              type="button"
+              onClick={() => setAdding((on) => !on)}
+              aria-expanded={adding}
+              className="btn-ui btn-ui-secondary btn-ui-sm"
+            >
+              {adding ? "Close add row form" : "Add missed row"}
+            </button>
+          ) : null}
           <span className="ml-auto font-mono text-[11px] tabular-nums text-meta">
             {visible.length} shown
           </span>
         </div>
+
+        {review && adding ? (
+          <AddRowForm
+            projectId={review.projectId}
+            pending={review.pending}
+            onSubmit={review.onSubmit}
+            onCancel={() => setAdding(false)}
+          />
+        ) : null}
 
         <MatrixTable
           rows={visible}
@@ -398,7 +485,25 @@ export function MatrixPanel({
           selectedKey={selectedKey}
           registerRow={registerRow}
           maxHeightClass={expanded ? undefined : "max-h-[640px]"}
+          review={
+            review
+              ? {
+                  projectId: review.projectId,
+                  pending: review.pending,
+                  onSubmit: review.onSubmit,
+                  onUndo: review.onUndo,
+                }
+              : undefined
+          }
         />
+
+        {review ? (
+          <ExcludedRows
+            rows={excludedVisible}
+            pending={review.pending}
+            onUndo={review.onUndo}
+          />
+        ) : null}
 
         {visible.length === 0 && rows.length > 0 && filtersActive ? (
           <div>

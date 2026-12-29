@@ -17,8 +17,6 @@
  *   - a merge that names the row itself or a row that is not in the matrix.
  */
 
-import { randomUUID } from "node:crypto";
-
 import { createServerFn } from "@tanstack/react-start";
 
 import { requireUser } from "~/lib/auth/session";
@@ -304,6 +302,9 @@ export async function applyReview(
     }
     const built = buildAddedRow(input, project.sourceText, rows, null);
     if (!built.ok) return built;
+    // Imported here, not at the top, so the browser bundle this module is
+    // also part of never pulls in a Node builtin.
+    const { randomUUID } = await import("node:crypto");
     correction.requirementId = `add-${randomUUID()}`;
     correction.addedRow = built.row;
     const saved = await store.corrections.upsert(project.id, correction);

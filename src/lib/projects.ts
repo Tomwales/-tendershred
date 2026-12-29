@@ -37,6 +37,8 @@ export interface ProjectDetail {
   updatedAt: string;
   /** The effective matrix: stored rows with review corrections applied. */
   requirements: EffectiveRequirement[];
+  /** Rejected and merged-away rows, with their quotes intact and out of the matrix. */
+  excluded: EffectiveRequirement[];
   /** Coverage per requirement, keyed by requirement id. */
   coverage: Record<string, MatchResult>;
   /** SHA-256 of the normalised tender text the matrix was built from. */
@@ -81,6 +83,7 @@ function toDetail(
     createdAt: project.createdAt,
     updatedAt: project.updatedAt,
     requirements: matrix.rows,
+    excluded: matrix.excluded,
     coverage,
     sourceFingerprint: fingerprintSource(project.sourceText),
     matrixFingerprint: fingerprintMatrix(matrix.rows),

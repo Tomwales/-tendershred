@@ -1,7 +1,10 @@
 /** The compliance matrix table, shared by the demo and the project page. */
 
+import { Fragment, useState } from "react";
 import { TriangleAlert } from "lucide-react";
 
+import { RowReviewPanel, STATUS_STYLE, STATUS_TEXT } from "~/components/review-panel";
+import type { ReviewSubmit, ReviewUndo } from "~/components/review-panel";
 import type { RequirementCompliance } from "~/lib/compliance/apply";
 import { highlightSegments } from "~/lib/parser/highlight";
 import { sourceLabel } from "~/lib/parser/provenance";
@@ -17,6 +20,8 @@ import type {
   ReviewStatus,
   TriggerKeyword,
 } from "~/lib/parser/types";
+import type { RequirementOriginals } from "~/lib/review/types";
+import { correctionMarker, parserSaid, statusOf } from "~/lib/review/ui";
 
 export interface MatrixRow {
   key: string;
@@ -60,6 +65,21 @@ export interface MatrixRow {
   };
   /** Verdict against the compliance profile; absent on the demo, which has no profile. */
   compliance?: RequirementCompliance;
+  /** True when a reviewer's correction touched this row. */
+  corrected?: boolean;
+  /** The parser's values for the fields a correction changed. */
+  original?: RequirementOriginals | null;
+  /** How the row came to exist, for rows a reviewer introduced. */
+  introducedBy?: "add" | "split" | null;
+  /** For a split child: the row it was carved out of. */
+  splitFrom?: string | null;
+  /** For a merged row: the row ids absorbed into it. */
+  mergedFrom?: string[];
+  /** For a row absorbed by a merge: the surviving row's id and reference. */
+  mergedInto?: string | null;
+  mergedIntoRef?: string | null;
+  /** The reviewer's note, when one was recorded. */
+  reviewNote?: string | null;
 }
 
 const VERDICT_STYLE: Record<RequirementCompliance["verdict"], string> = {
@@ -133,6 +153,44 @@ function HighlightedQuote({
   );
 }
 
+/**
+ * What the parser originally said about a corrected row, printed under its
+ * quote: the changed field values, or how the row came to exist.
+ */
+function CorrectionDetail({
+  row,
+  refs,
+}: {
+  row: MatrixRow;
+  refs: Map<string, string>;
+}) {
+  const marker = correctionMarker(row);
+  if (!marker) return null;
+  const lines: string[] = [];
+  const said = parserSaid(row);
+  if (said) lines.push(said);
+  if (marker.kind === "added") lines.push("Added by reviewer from the tender text");
+  if (marker.kind === "split") {
+    const parent = row.splitFrom ? refs.get(row.splitFrom) : undefined;
+    lines.push(`Split from ${parent ?? "the parent row"}`);
+  }
+  if (marker.kind === "merged" && row.mergedFrom && row.mergedFrom.length > 0) {
+    lines.push(`Merged from ${row.mergedFrom.map((id) => refs.get(id) ?? id).join(", ")}`);
+  }
+  if (marker.kind === "reclassified" && !said) lines.push("Reclassified by reviewer");
+  if (row.reviewNote) lines.push(`Note: ${row.reviewNote}`);
+  if (lines.length === 0) return null;
+  return (
+    <span className="mt-1.5 block font-mono text-[10px] leading-relaxed text-info">
+      {lines.map((line) => (
+        <span key={line} className="block">
+          {line}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function MatrixTable({
   rows,
   empty,
@@ -140,6 +198,7 @@ export function MatrixTable({
   selectedKey,
   registerRow,
   maxHeightClass,
+  review,
 }: {
   rows: MatrixRow[];
   empty: string;
@@ -154,10 +213,24 @@ export function MatrixTable({
   registerRow?: (key: string, element: HTMLTableRowElement | null) => void;
   /** Height cap on the scroll container, e.g. "max-h-[640px]" for a contained preview. */
   maxHeightClass?: string;
+  /**
+   * Present only on the saved-project view: turns on the per-row review
+   * controls, the corrected marker and the review status pill. The demo and
+   * the share link leave it out and stay read-only.
+   */
+  review?: {
+    projectId: string;
+    pending: string | null;
+    onSubmit: ReviewSubmit;
+    onUndo: ReviewUndo;
+  };
 }) {
   const showCoverage = rows.some((row) => row.coverage !== undefined);
   const showCompliance = rows.some((row) => row.compliance !== undefined);
-  const columnCount = (showCoverage ? 8 : 7) + (showCompliance ? 1 : 0);
+  const columnCount =
+    (showCoverage ? 8 : 7) + (showCompliance ? 1 : 0) + (review ? 1 : 0);
+  const [openKey, setOpenKey] = useState<string | null>(null);
+  const refs = new Map(rows.map((row) => [row.key, row.ref]));
 
   return (
     <div
@@ -199,12 +272,17 @@ export function MatrixTable({
                 Compliance
               </th>
             ) : null}
+            {review ? (
+              <th scope="col" className="border-b border-line px-4 py-3 text-right font-medium">
+                Review
+              </th>
+            ) : null}
           </tr>
         </thead>
         <tbody>
           {rows.map((row) => (
+            <Fragment key={row.key}>
             <tr
-              key={row.key}
               id={`req-${row.key}`}
               ref={
                 onSelect
@@ -257,9 +335,27 @@ export function MatrixTable({
                     Dealbreaker
                   </span>
                 ) : null}
+                {review ? (
+                  <span className="mt-1.5 flex flex-col items-start gap-1">
+                    <span
+                      className={`inline-block rounded-md border px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.08em] ${STATUS_STYLE[statusOf(row)]}`}
+                    >
+                      {STATUS_TEXT[statusOf(row)]}
+                    </span>
+                    {correctionMarker(row) ? (
+                      <span
+                        className="inline-block rounded-md border border-info-border bg-info-bg px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.08em] text-info"
+                        title="A reviewer changed this row; the parser's original values are kept"
+                      >
+                        {correctionMarker(row)?.label}
+                      </span>
+                    ) : null}
+                  </span>
+                ) : null}
               </td>
               <td className="max-w-xl px-4 py-3.5 text-[15px] leading-relaxed text-heading">
                 <HighlightedQuote quote={row.quote} triggers={row.triggers} />
+                {review ? <CorrectionDetail row={row} refs={refs} /> : null}
               </td>
               <td className="max-w-[200px] px-4 py-3.5 font-mono text-[11px] leading-relaxed text-meta">
                 {sourceLabel({
@@ -397,7 +493,41 @@ export function MatrixTable({
                   )}
                 </td>
               ) : null}
+              {review ? (
+                <td className="px-4 py-3.5 text-right align-top">
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setOpenKey((open) => (open === row.key ? null : row.key));
+                    }}
+                    onKeyDown={(event) => event.stopPropagation()}
+                    aria-expanded={openKey === row.key}
+                    className={`btn-ui btn-ui-sm ${
+                      openKey === row.key ? "btn-ui-primary" : "btn-ui-secondary"
+                    }`}
+                  >
+                    {openKey === row.key ? "Close review" : "Review"}
+                  </button>
+                </td>
+              ) : null}
             </tr>
+            {review && openKey === row.key ? (
+              <tr className="border-b border-gray-100 last:border-0">
+                <td colSpan={columnCount} className="bg-well/40 px-4 py-4">
+                  <RowReviewPanel
+                    projectId={review.projectId}
+                    row={row}
+                    otherRows={rows.filter((other) => other.key !== row.key)}
+                    pending={review.pending}
+                    onSubmit={review.onSubmit}
+                    onUndo={review.onUndo}
+                    onClose={() => setOpenKey(null)}
+                  />
+                </td>
+              </tr>
+            ) : null}
+            </Fragment>
           ))}
           {rows.length === 0 ? (
             <tr>
