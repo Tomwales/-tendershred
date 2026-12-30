@@ -8,10 +8,18 @@
 
 import { createServerFn } from "@tanstack/react-start";
 
-import { currentUser } from "~/lib/auth/session";
-import { readCreditPriceId, readPaddleConfig, readSoloPriceId } from "~/lib/billing/config";
+import { currentUser, requireUser } from "~/lib/auth/session";
+import {
+  paddleApiBase,
+  readCreditPriceId,
+  readPaddleApiKey,
+  readPaddleConfig,
+  readSoloPriceId,
+} from "~/lib/billing/config";
 import type { PaddleEnvironment } from "~/lib/billing/config";
-import { activeTenderLimit, resolvePlan } from "~/lib/plans";
+import { buildChangePlanRequest, changeDirection, readChangePlanTarget } from "~/lib/billing/change-plan";
+import type { ChangePlanTarget } from "~/lib/billing/change-plan";
+import { PLANS, activeTenderLimit, resolvePlan } from "~/lib/plans";
 import type { PlanId, StoredPlan } from "~/lib/plans";
 
 /** Log the missing variables once per process, not once per page view. */
@@ -134,6 +142,10 @@ export interface BillingStatus {
   currentPeriodEnd: string | null;
   /** Tender credits on the account, they never expire. */
   credits: number;
+  /** True when PADDLE_API_KEY is set, so the plan card may offer Change plan. */
+  canChangePlan: boolean;
+  /** True when the billing record carries a Paddle subscription id to change. */
+  hasSubscription: boolean;
 }
 
 /** Plan state and credit balance for the signed-in account, for the dashboard. */
@@ -149,25 +161,36 @@ export const getBillingStatus = createServerFn({ method: "GET" }).handler(
       status: "none",
       currentPeriodEnd: null,
       credits: 0,
+      canChangePlan: false,
+      hasSubscription: false,
     };
     if (!user) return idle;
 
     const { getStore } = await import("~/lib/store");
     const store = getStore();
     // The balance is ours to report whether or not Paddle is configured.
-    const [credits, creditsGranted] = await Promise.all([
+    const [credits, creditsGranted, billing] = await Promise.all([
       store.credits.balance(user.id),
       store.credits.totalGranted(user.id),
+      store.billing.find(user.id),
     ]);
+    const canChangePlan = readPaddleApiKey() !== null;
+    const hasSubscription = Boolean(billing?.subscriptionId);
 
     const { config, missing } = readPaddleConfig();
     if (!config) {
       noteMissing(missing, "dashboard");
       const planId = resolvePlan(null, creditsGranted);
-      return { ...idle, planId, activeLimit: activeTenderLimit(planId, creditsGranted), credits };
+      return {
+        ...idle,
+        planId,
+        activeLimit: activeTenderLimit(planId, creditsGranted),
+        credits,
+        canChangePlan,
+        hasSubscription,
+      };
     }
 
-    const billing = await store.billing.find(user.id);
     const planId = resolvePlan(billing, creditsGranted);
     return {
       configured: true,
@@ -178,6 +201,111 @@ export const getBillingStatus = createServerFn({ method: "GET" }).handler(
       status: billing?.status ?? "none",
       currentPeriodEnd: billing?.currentPeriodEnd ?? null,
       credits,
+      canChangePlan,
+      hasSubscription,
     };
   },
 );
+
+export interface ChangePlanResult {
+  ok: boolean;
+  error?: string;
+  /** Plain note when Paddle accepted the request; the plan updates on the webhook. */
+  message?: string;
+}
+
+/**
+ * Ask Paddle to move the account's subscription to Solo or Bid Pro.
+ *
+ * The plan shown to the account is written only by the webhook from Paddle's
+ * own event, so this never touches the billing record. Refuses, with no
+ * network call, when PADDLE_API_KEY is unset or the account has no subscription.
+ */
+export const changePlan = createServerFn({ method: "POST" })
+  .validator((input: unknown): { plan: ChangePlanTarget | null } => {
+    const raw = (typeof input === "object" && input !== null ? input : {}) as { plan?: unknown };
+    return { plan: readChangePlanTarget(raw.plan) };
+  })
+  .handler(async ({ data }): Promise<ChangePlanResult> => {
+    const user = await requireUser();
+    if (!data.plan) return { ok: false, error: "Choose Solo or Bid Pro." };
+
+    const apiKey = readPaddleApiKey();
+    if (!apiKey) {
+      return {
+        ok: false,
+        error:
+          "Changing plan from the dashboard is not switched on yet. Choose the plan you want on the pricing page.",
+      };
+    }
+
+    const { getStore } = await import("~/lib/store");
+    const store = getStore();
+    const [billing, creditsGranted] = await Promise.all([
+      store.billing.find(user.id),
+      store.credits.totalGranted(user.id),
+    ]);
+    if (!billing?.subscriptionId) {
+      return {
+        ok: false,
+        error: "This account has no subscription to change. Start a plan on the pricing page.",
+      };
+    }
+
+    const current = resolvePlan(billing, creditsGranted);
+    const direction = changeDirection(current, data.plan);
+    if (direction === null) {
+      if (current === data.plan) {
+        return { ok: false, error: `This account is already on ${PLANS[data.plan].name}.` };
+      }
+      return {
+        ok: false,
+        error:
+          "Changing plan from the dashboard needs an active Solo or Bid Pro subscription. Choose a plan on the pricing page.",
+      };
+    }
+
+    const { config } = readPaddleConfig();
+    const targetPriceId =
+      data.plan === "solo" ? readSoloPriceId() : (config?.priceId ?? null);
+    if (!targetPriceId) {
+      return {
+        ok: false,
+        error: `The ${PLANS[data.plan].name} price is not set up yet. Nothing was changed.`,
+      };
+    }
+
+    const request = buildChangePlanRequest(
+      paddleApiBase(apiKey),
+      billing.subscriptionId,
+      targetPriceId,
+      direction,
+    );
+    let response: Response;
+    try {
+      response = await fetch(request.url, {
+        method: request.method,
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(request.body),
+      });
+    } catch {
+      return { ok: false, error: "Paddle could not be reached. Nothing was changed on this account." };
+    }
+    if (!response.ok) {
+      return {
+        ok: false,
+        error: "Paddle did not accept the plan change. Nothing was changed on this account.",
+      };
+    }
+
+    return {
+      ok: true,
+      message:
+        direction === "upgrade"
+          ? `Upgrade to ${PLANS[data.plan].name} requested. Your plan updates here once Paddle confirms the payment, usually within a minute.`
+          : `Downgrade to ${PLANS[data.plan].name} requested. Your plan updates here once Paddle confirms it; the prorated difference is applied at the next renewal.`,
+    };
+  });

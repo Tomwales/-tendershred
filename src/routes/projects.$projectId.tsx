@@ -458,6 +458,9 @@ function ProjectPage() {
     [preview, previewCoverage],
   );
 
+  // An archived tender opens read-only: opening it never reopens it.
+  const archived = project !== null && project.archivedAt !== null;
+
   return (
     <PageShell
       actions={
@@ -556,6 +559,21 @@ function ProjectPage() {
             </div>
           </div>
 
+          {archived ? (
+            <p
+              role="status"
+              className="mt-5 rounded-[2px] border border-warn-border bg-warn-bg px-3 py-2 text-[13px] leading-relaxed text-strong"
+            >
+              This tender is archived. It holds no active slot and cannot be edited or saved until
+              it is reopened. <Link
+                to="/dashboard"
+                className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand underline decoration-brand underline-offset-4 hover:text-brand-hover"
+              >
+                Reopen it from the dashboard
+              </Link>
+              .
+            </p>
+          ) : null}
           {error ? (
             <p
               role="alert"
@@ -598,7 +616,7 @@ function ProjectPage() {
             </div>
             <TenderUpload
               onExtracted={onExtracted}
-              disabled={busy}
+              disabled={busy || archived}
               hint="or drop a file · PDF, DOCX, TXT · max 10 MB"
             />
             <textarea
@@ -616,7 +634,7 @@ function ProjectPage() {
               <button
                 type="button"
                 onClick={() => void onSaveText()}
-                disabled={busy || text.trim().length === 0}
+                disabled={busy || archived || text.trim().length === 0}
                 className="btn btn-primary btn-md"
               >
                 {busy ? "Saving…" : "Save & re-parse"}
@@ -642,7 +660,7 @@ function ProjectPage() {
                 <button
                   type="button"
                   onClick={() => void onSaveText()}
-                  disabled={busy || preview.parse.requirements.length === 0}
+                  disabled={busy || archived || preview.parse.requirements.length === 0}
                   className="btn btn-primary btn-md"
                 >
                   {busy ? "Saving…" : "Save to this project"}

@@ -18,6 +18,7 @@ export const HANDLED_EVENTS = [
   "subscription.activated",
   "subscription.updated",
   "subscription.canceled",
+  "subscription.past_due",
   "transaction.completed",
 ] as const;
 
@@ -188,7 +189,10 @@ export function mapPaddleEvent(payload: unknown, options: MapOptions = {}): Mapp
     if (!subscriptionId) return null;
     const rawStatus = asString(data.status) ?? "unknown";
     const canceled = eventType === "subscription.canceled";
-    const status = canceled ? "canceled" : rawStatus;
+    // A failed renewal is a non-active status: plan limits apply until a later
+    // subscription.updated / subscription.activated shows the plan active again.
+    const pastDue = eventType === "subscription.past_due";
+    const status = canceled ? "canceled" : pastDue ? "past_due" : rawStatus;
     return {
       eventId,
       eventType,

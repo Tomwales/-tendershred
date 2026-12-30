@@ -12,9 +12,17 @@ import type { CheckoutSession } from "~/lib/billing/actions";
 import { openPaddleCheckout } from "~/lib/billing/checkout";
 import { PLANS } from "~/lib/plans";
 import type { PlanId } from "~/lib/plans";
+import { readPlanIntent } from "~/lib/plans/intent";
+import type { PlanIntent } from "~/lib/plans/intent";
 import { breadcrumbJsonLd, seoHead } from "~/lib/seo";
 
 export const Route = createFileRoute("/pricing")({
+  // `?plan=solo` highlights a card and rides along to sign-up. It never grants a
+  // plan: the plan an account is on comes only from the billing record.
+  validateSearch: (search: Record<string, unknown>): { plan?: PlanIntent } => {
+    const plan = readPlanIntent(search.plan);
+    return plan ? { plan } : {};
+  },
   head: () =>
     seoHead({
       path: "/pricing",
@@ -62,6 +70,7 @@ function yearlyLine(plan: "solo" | "bid_pro"): string {
 
 function PricingPage() {
   const navigate = useNavigate();
+  const { plan: planIntent } = Route.useSearch();
   const [viewer, setViewer] = useState<Viewer | null>(null);
   const [session, setSession] = useState<CheckoutSession | null>(null);
   const [busyFor, setBusyFor] = useState<"credit" | "solo" | "pro" | null>(null);
@@ -311,7 +320,11 @@ function PricingPage() {
           </section>
 
           {/* Card 2: Single Tender Pack */}
-          <section className="flex flex-col rounded-[2px] border border-ink bg-paper p-5">
+          <section
+            className={`flex flex-col rounded-[2px] border bg-paper p-5 ${
+              planIntent === "single" ? "border-brand ring-1 ring-brand" : "border-ink"
+            }`}
+          >
             <div className="flex items-center justify-between gap-3">
               <h2 className="font-mono text-[12px] uppercase tracking-[0.24em] text-strong">
                 {single.name}
@@ -396,6 +409,7 @@ function PricingPage() {
               ) : creditOpen ? (
                 <Link
                   to="/signup"
+                  search={{ plan: "single" }}
                   className="btn btn-tint btn-md"
                 >
                   Buy 1 Tender Credit · ${single.priceUsd}
@@ -422,7 +436,11 @@ function PricingPage() {
           </section>
 
           {/* Card 3: Solo */}
-          <section className="flex flex-col rounded-[2px] border border-ink bg-paper p-5">
+          <section
+            className={`flex flex-col rounded-[2px] border bg-paper p-5 ${
+              planIntent === "solo" ? "border-brand ring-1 ring-brand" : "border-ink"
+            }`}
+          >
             <div className="flex items-center justify-between gap-3">
               <h2 className="font-mono text-[12px] uppercase tracking-[0.24em] text-strong">
                 {solo.name}
@@ -524,19 +542,31 @@ function PricingPage() {
                   <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
                   Solo active
                 </p>
-              ) : (
+              ) : viewer ? (
                 <Link
-                  to={viewer ? "/dashboard" : "/signup"}
+                  to="/dashboard"
                   className="btn btn-primary btn-md"
                 >
-                  {viewer ? "Open dashboard" : "Create an account"}
+                  Open dashboard
+                </Link>
+              ) : (
+                <Link
+                  to="/signup"
+                  search={{ plan: "solo" }}
+                  className="btn btn-primary btn-md"
+                >
+                  Create an account
                 </Link>
               )}
             </div>
           </section>
 
           {/* Card 4: Bid Pro Workspace */}
-          <section className="flex flex-col rounded-[2px] border border-brand bg-paper p-5">
+          <section
+            className={`flex flex-col rounded-[2px] border bg-paper p-5 ${
+              planIntent === "bid_pro" ? "border-brand ring-2 ring-brand" : "border-brand"
+            }`}
+          >
             <div className="flex items-center justify-between gap-3">
               <h2 className="font-mono text-[12px] uppercase tracking-[0.24em] text-strong">
                 {bidPro.name}
@@ -635,12 +665,20 @@ function PricingPage() {
                   <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
                   Bid Pro active
                 </p>
-              ) : (
+              ) : viewer ? (
                 <Link
-                  to={viewer ? "/dashboard" : "/signup"}
+                  to="/dashboard"
                   className="btn btn-primary btn-md"
                 >
-                  {viewer ? "Open dashboard" : "Create an account"}
+                  Open dashboard
+                </Link>
+              ) : (
+                <Link
+                  to="/signup"
+                  search={{ plan: "bid_pro" }}
+                  className="btn btn-primary btn-md"
+                >
+                  Create an account
                 </Link>
               )}
             </div>

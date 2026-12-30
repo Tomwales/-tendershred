@@ -3,9 +3,21 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 
 import { logIn, signUp } from "~/lib/auth/actions";
+import { PLANS } from "~/lib/plans";
+import type { PlanIntent } from "~/lib/plans/intent";
 
-/** Shared email/password form for /login and /signup. */
-export function AuthForm({ mode }: { mode: "login" | "signup" }) {
+/**
+ * Shared email/password form for /login and /signup. A `plan` carried from
+ * /pricing only sends the account back to pricing with that card highlighted;
+ * it never grants a plan.
+ */
+export function AuthForm({
+  mode,
+  plan = null,
+}: {
+  mode: "login" | "signup";
+  plan?: PlanIntent | null;
+}) {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -26,7 +38,8 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
         setError(result.error);
         return;
       }
-      await navigate({ to: "/dashboard" });
+      if (plan) await navigate({ to: "/pricing", search: { plan } });
+      else await navigate({ to: "/dashboard" });
     } catch {
       setError("The server could not be reached. Try again.");
     } finally {
@@ -48,6 +61,11 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
             ? "One account holds every tender project you save from the demo."
             : "Your tender projects are waiting in the dashboard."}
         </p>
+        {plan ? (
+          <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-soft">
+            {PLANS[plan].name} in view · you will land back on pricing to start it
+          </p>
+        ) : null}
 
         <form onSubmit={submit} className="mt-6 space-y-4">
           <label className="block">
@@ -102,6 +120,7 @@ export function AuthForm({ mode }: { mode: "login" | "signup" }) {
           {signup ? "Already have an account? " : "No account yet? "}
           <Link
             to={signup ? "/login" : "/signup"}
+            search={plan ? { plan } : undefined}
             className="text-brand underline decoration-brand underline-offset-4 hover:text-brand-hover"
           >
             {signup ? "Sign in" : "Create one"}

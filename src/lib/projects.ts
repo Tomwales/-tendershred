@@ -52,6 +52,8 @@ export interface ProjectDetail {
   sourceText: string;
   createdAt: string;
   updatedAt: string;
+  /** Set while the tender is archived: it holds no active slot and is read-only. */
+  archivedAt: string | null;
   /** The effective matrix: stored rows with review corrections applied. */
   requirements: EffectiveRequirement[];
   /** Rejected and merged-away rows, with their quotes intact and out of the matrix. */
@@ -99,6 +101,7 @@ function toDetail(
     sourceText: project.sourceText,
     createdAt: project.createdAt,
     updatedAt: project.updatedAt,
+    archivedAt: project.archivedAt ?? null,
     requirements: matrix.rows,
     excluded: matrix.excluded,
     coverage,

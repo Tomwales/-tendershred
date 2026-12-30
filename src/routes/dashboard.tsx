@@ -5,13 +5,20 @@ import type { FormEvent } from "react";
 import { PageShell } from "~/components/page-shell";
 import { getViewer, logOut } from "~/lib/auth/actions";
 import type { Viewer } from "~/lib/auth/actions";
-import { getBillingStatus } from "~/lib/billing/actions";
+import { changePlan, getBillingStatus } from "~/lib/billing/actions";
 import type { BillingStatus } from "~/lib/billing/actions";
 import { getComplianceAlerts } from "~/lib/compliance/alerts";
 import type { ComplianceAlert } from "~/lib/compliance/alerts";
 import { PLANS } from "~/lib/plans";
 import type { PlanId } from "~/lib/plans";
-import { createProject, deleteProject, listProjects, renameProject } from "~/lib/projects";
+import {
+  archiveProject,
+  createProject,
+  deleteProject,
+  listProjects,
+  renameProject,
+  reopenProject,
+} from "~/lib/projects";
 import type { ProjectSummary } from "~/lib/projects";
 import { seoHead } from "~/lib/seo";
 
@@ -80,12 +87,19 @@ function DashboardPage() {
   // What was just bought, kept in state so the line survives the URL being cleaned.
   const [paidNotice, setPaidNotice] = useState<"credit" | "plan" | null>(null);
   const paidStripped = useRef(false);
+  // The plain result of a Change plan request (never a plan decision itself:
+  // the plan shown always comes from the billing record the webhook writes).
+  const [planNotice, setPlanNotice] = useState<string | null>(null);
+  const [changingPlan, setChangingPlan] = useState(false);
   // Plan, active tender limit and credit balance all come from the plans module
   // via getBillingStatus, so the dashboard cannot drift from the pricing page.
   const planId: PlanId = billing?.planId ?? "free";
   const activeLimit = billing?.activeLimit ?? 0;
-  const activeCount =
-    projects === null ? null : projects.filter((project) => project.archivedAt === null).length;
+  const activeProjects =
+    projects === null ? null : projects.filter((project) => project.archivedAt === null);
+  const archivedProjects =
+    projects === null ? null : projects.filter((project) => project.archivedAt !== null);
+  const activeCount = activeProjects === null ? null : activeProjects.length;
 
   // Show the receipt line, then take the param out of the address bar so a
   // refresh does not bring it back.
@@ -184,10 +198,89 @@ function DashboardPage() {
     }
   }
 
+  async function onArchive(project: ProjectSummary) {
+    setBusy(true);
+    try {
+      const result = await archiveProject({ data: { id: project.id } });
+      if (!result.ok) {
+        setError(result.error ?? "Could not archive the project.");
+        return;
+      }
+      setError(null);
+      await refresh();
+    } catch {
+      setError("Could not archive the project.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function onReopen(project: ProjectSummary) {
+    setBusy(true);
+    try {
+      const result = await reopenProject({ data: { id: project.id } });
+      if (!result.ok) {
+        setError(result.error ?? "Could not reopen the project.");
+        return;
+      }
+      setError(null);
+      await refresh();
+    } catch {
+      setError("Could not reopen the project.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  /** Ask Paddle to switch Solo and Bid Pro, then watch for the webhook's record. */
+  async function onChangePlan(target: "solo" | "bid_pro") {
+    if (changingPlan) return;
+    setChangingPlan(true);
+    setPlanNotice(null);
+    try {
+      const result = await changePlan({ data: { plan: target } });
+      if (!result.ok) {
+        setPlanNotice(result.error ?? "The plan could not be changed.");
+        return;
+      }
+      setPlanNotice(result.message ?? "Plan change requested.");
+      // The plan shown comes from the billing record the webhook writes, so
+      // poll for it rather than assuming the change landed.
+      for (let attempt = 0; attempt < 5; attempt += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 2000));
+        const status = await getBillingStatus();
+        setBilling(status);
+        if (status.planId === target) break;
+      }
+    } catch {
+      setPlanNotice("The plan could not be changed.");
+    } finally {
+      setChangingPlan(false);
+    }
+  }
+
   async function onLogout() {
     await logOut();
     await navigate({ to: "/login" });
   }
+
+  // The other subscription plan, when the account is on one.
+  const otherPlan: "solo" | "bid_pro" | null =
+    billing?.active === true && planId === "solo"
+      ? "bid_pro"
+      : billing?.active === true && planId === "bid_pro"
+        ? "solo"
+        : null;
+  const planChangeBlockedNote =
+    billing === null
+      ? null
+      : !billing.canChangePlan
+        ? "Changing plan from the dashboard is not switched on yet. Choose the plan you want on the pricing page."
+        : otherPlan !== null && !billing.hasSubscription
+          ? "This account has no Paddle subscription to change. Choose a plan on the pricing page."
+          : otherPlan === null
+            ? "Changing plan from the dashboard needs an active Solo or Bid Pro subscription. Choose a plan on the pricing page."
+            : null;
 
   return (
     <PageShell
@@ -271,6 +364,9 @@ function DashboardPage() {
               >
                 plans
               </Link>
+            </p>
+            <p className="basis-full font-mono text-[10px] uppercase tracking-[0.14em] text-soft">
+              Archiving a project frees a slot; reopening an archived project needs a free slot.
             </p>
             {billing === null ? null : billing.active ? (
               <p className="inline-flex items-center gap-2 rounded-full border border-brand bg-tint px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-brand">
@@ -394,7 +490,61 @@ function DashboardPage() {
         </section>
       ) : null}
 
-      <section className="mt-8">
+      <section
+        aria-label="Plan"
+        className="mt-8 rounded-[2px] border border-ink bg-paper p-4"
+      >
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-soft">Plan</p>
+            <p className="mt-1 text-[15px] font-medium text-ink">
+              {billing === null ? "…" : planBadgeLabel(planId, billing.active)}
+            </p>
+            {billing?.status === "past_due" ? (
+              <p className="mt-1 max-w-md text-[13px] leading-relaxed text-brand">
+                The last renewal payment failed. Plan limits apply until Paddle confirms a payment.
+              </p>
+            ) : null}
+          </div>
+          <div className="flex flex-col items-start gap-2 sm:items-end">
+            {billing?.canChangePlan && otherPlan !== null && billing.hasSubscription ? (
+              <button
+                type="button"
+                onClick={() => void onChangePlan(otherPlan)}
+                disabled={changingPlan}
+                className="btn btn-secondary btn-sm"
+              >
+                {changingPlan
+                  ? "Changing plan…"
+                  : `Change plan to ${PLANS[otherPlan].name} · $${PLANS[otherPlan].priceUsd}/mo`}
+              </button>
+            ) : (
+              <button
+                type="button"
+                disabled
+                className="btn btn-secondary btn-sm"
+              >
+                Change plan
+              </button>
+            )}
+            {planChangeBlockedNote ? (
+              <p className="max-w-md text-[12.5px] leading-relaxed text-soft sm:text-right">
+                {planChangeBlockedNote}
+              </p>
+            ) : null}
+          </div>
+        </div>
+        {planNotice ? (
+          <p
+            role="status"
+            className="mt-3 font-mono text-[11px] leading-relaxed text-brand"
+          >
+            {planNotice}
+          </p>
+        ) : null}
+      </section>
+
+      <section className="mt-8" aria-label="Active tenders">
         {projects === null ? (
           <p className="font-mono text-[12px] text-soft">Loading projects…</p>
         ) : projects.length === 0 ? (
@@ -411,9 +561,13 @@ function DashboardPage() {
               Open the demo
             </Link>
           </div>
+        ) : activeProjects === null || activeProjects.length === 0 ? (
+          <p className="rounded-[2px] border border-dashed border-rule bg-paper p-6 text-center text-[13px] text-soft">
+            No active tenders. Reopen an archived project below, or create one above.
+          </p>
         ) : (
           <ul className="grid gap-3 md:grid-cols-2">
-            {projects.map((project) => (
+            {activeProjects.map((project) => (
               <li
                 key={project.id}
                 className="rounded-[2px] border border-ink bg-paper p-4 transition hover:border-ink"
@@ -475,6 +629,14 @@ function DashboardPage() {
                   </button>
                   <button
                     type="button"
+                    onClick={() => void onArchive(project)}
+                    disabled={busy}
+                    className="btn btn-secondary btn-sm"
+                  >
+                    Archive
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => void onDelete(project)}
                     className="btn btn-danger btn-sm"
                   >
@@ -486,6 +648,55 @@ function DashboardPage() {
           </ul>
         )}
       </section>
+
+      {archivedProjects !== null && archivedProjects.length > 0 ? (
+        <section className="mt-10" aria-label="Archived tenders">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-lg font-semibold tracking-tight text-ink">Archived</h2>
+            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-soft">
+              {archivedProjects.length} archived · no active slot · reopening needs a free slot
+            </p>
+          </div>
+          <ul className="mt-3 grid gap-3 md:grid-cols-2">
+            {archivedProjects.map((project) => (
+              <li
+                key={project.id}
+                className="rounded-[2px] border border-rule bg-paper p-4"
+              >
+                <h3 className="truncate text-[15px] font-medium text-strong">{project.name}</h3>
+                <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-soft">
+                  {project.requirementCount} requirements · {project.mandatoryCount} mandatory
+                  {project.archivedAt ? ` · archived ${formatDate(project.archivedAt)}` : ""}
+                </p>
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  <Link
+                    to="/projects/$projectId"
+                    params={{ projectId: project.id }}
+                    className="btn btn-tint btn-sm"
+                  >
+                    Open
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => void onReopen(project)}
+                    disabled={busy}
+                    className="btn btn-secondary btn-sm"
+                  >
+                    Reopen
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void onDelete(project)}
+                    className="btn btn-danger btn-sm"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </PageShell>
   );
 }

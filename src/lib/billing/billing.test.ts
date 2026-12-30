@@ -120,14 +120,27 @@ function subscriptionEvent(type: string, status: string, extra: Record<string, u
 }
 
 describe("mapPaddleEvent", () => {
-  test("handles the five subscribed event types", () => {
+  test("handles the subscribed event types, including a failed renewal", () => {
     expect([...HANDLED_EVENTS]).toEqual([
       "subscription.created",
       "subscription.activated",
       "subscription.updated",
       "subscription.canceled",
+      "subscription.past_due",
       "transaction.completed",
     ]);
+  });
+
+  test("subscription.past_due maps to a non-active past_due plan", () => {
+    const mapped = mapPaddleEvent(subscriptionEvent("subscription.past_due", "past_due"));
+    expect(mapped).not.toBeNull();
+    expect(mapped?.record.status).toBe("past_due");
+    expect(mapped?.record.active).toBe(false);
+    expect(mapped?.record.subscriptionId).toBe("sub_01");
+    // Even when Paddle's payload still says active, the event itself means past_due.
+    const forced = mapPaddleEvent(subscriptionEvent("subscription.past_due", "active"));
+    expect(forced?.record.status).toBe("past_due");
+    expect(forced?.record.active).toBe(false);
   });
 
   test("subscription.created marks the Team plan active and keeps the account", () => {

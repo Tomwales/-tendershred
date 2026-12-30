@@ -28,6 +28,8 @@ const ENV_KEYS = [
   "PADDLE_PRICE_ID",
   "PADDLE_WEBHOOK_SECRET",
   "PADDLE_CREDIT_PRICE_ID",
+  "PADDLE_SOLO_PRICE_ID",
+  "PADDLE_API_KEY",
   "PADDLE_ENV",
 ] as const;
 
@@ -43,6 +45,8 @@ beforeAll(() => {
   process.env.PADDLE_PRICE_ID = "pri_test_monthly";
   process.env.PADDLE_WEBHOOK_SECRET = SECRET;
   process.env.PADDLE_CREDIT_PRICE_ID = CREDIT_PRICE;
+  delete process.env.PADDLE_SOLO_PRICE_ID;
+  delete process.env.PADDLE_API_KEY;
   process.env.PADDLE_ENV = "sandbox";
 });
 
@@ -155,6 +159,56 @@ test("nothing is ever keyed on the notification id", async () => {
 
   expect(await store.credits.balance(user.id)).toBe(0);
   expect(await grantsOnDisk()).toHaveLength(0);
+});
+
+/** A subscription notification, signed like Paddle signs it. */
+function subscriptionPayload(
+  eventType: string,
+  status: string,
+  eventId: string,
+  userId: string,
+): string {
+  return JSON.stringify({
+    event_id: eventId,
+    notification_id: `ntf_${eventId}`,
+    event_type: eventType,
+    data: {
+      id: "sub_01m9v8zgq0",
+      status,
+      customer_id: "ctm_01m9v8zgq0",
+      custom_data: { userId },
+      items: [{ quantity: 1, price: { id: "pri_test_monthly" } }],
+      current_billing_period: { ends_at: "2027-01-14T00:00:00Z" },
+    },
+  });
+}
+
+test("a failed renewal turns the plan off, and a later activation turns it back on", async () => {
+  const store = getStore();
+  const user = await store.users.create({
+    email: "past-due@example.com",
+    passwordHash: "scrypt-test",
+  });
+
+  const activated = (await (
+    await post(subscriptionPayload("subscription.activated", "active", "evt_activated", user.id))
+  ).json()) as { handled?: string };
+  expect(activated.handled).toBe("subscription.activated");
+  expect((await store.billing.find(user.id))?.active).toBe(true);
+
+  const pastDue = (await (
+    await post(subscriptionPayload("subscription.past_due", "past_due", "evt_past_due", user.id))
+  ).json()) as { handled?: string };
+  expect(pastDue.handled).toBe("subscription.past_due");
+  const afterFailure = await store.billing.find(user.id);
+  expect(afterFailure?.status).toBe("past_due");
+  expect(afterFailure?.active).toBe(false);
+  expect(afterFailure?.subscriptionId).toBe("sub_01m9v8zgq0");
+
+  await post(subscriptionPayload("subscription.updated", "active", "evt_updated", user.id));
+  const recovered = await store.billing.find(user.id);
+  expect(recovered?.status).toBe("active");
+  expect(recovered?.active).toBe(true);
 });
 
 test("a replay under a fresh notification id still grants only once", async () => {

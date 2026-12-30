@@ -73,6 +73,21 @@ export function readSoloPriceId(source: EnvSource = process.env): string | null 
   return value.length > 0 ? value : null;
 }
 
+/**
+ * Paddle API key (pdl_live_... or pdl_sdbx_...). Optional: until the owner
+ * saves it, the dashboard plan card shows the current plan with "Change plan"
+ * disabled and makes no network call.
+ */
+export function readPaddleApiKey(source: EnvSource = process.env): string | null {
+  const value = readValue(source, "PADDLE_API_KEY");
+  return value.length > 0 ? value : null;
+}
+
+/** Paddle's REST API base for a key: live keys talk to api.paddle.com. */
+export function paddleApiBase(apiKey: string): string {
+  return apiKey.startsWith("pdl_live_") ? "https://api.paddle.com" : "https://sandbox-api.paddle.com";
+}
+
 export function readPaddleConfig(source: EnvSource = process.env): PaddleConfigResult {
   const clientToken = readValue(source, "PADDLE_CLIENT_TOKEN");
   const priceId = readValue(source, "PADDLE_PRICE_ID");
