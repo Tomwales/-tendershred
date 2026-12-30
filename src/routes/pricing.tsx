@@ -224,7 +224,10 @@ function PricingPage() {
   const credits = session?.credits ?? 0;
   // Solo is only buyable once its Paddle price is set (PADDLE_SOLO_PRICE_ID).
   const soloPriceId = session?.soloPriceId ?? null;
-  const soloOpen = Boolean(session?.configured && soloPriceId);
+  // soloPriceId is only returned when Paddle is configured, so it alone says
+  // whether Solo can be bought; `configured` is false for signed-out visitors
+  // and must not hide the "Create an account" path.
+  const soloOpen = Boolean(soloPriceId);
   const canSubscribe = Boolean(viewer && session?.configured && !planActive);
 
   const single = PLANS.single;
