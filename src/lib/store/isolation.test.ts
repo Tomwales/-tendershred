@@ -244,7 +244,7 @@ function runIsolationContract(name: string, makeStore: () => Promise<Store>): vo
       const store = await makeStore();
       const { alice, bob } = await twoAccounts(store);
       await store.billing.upsert(alice.id, {
-        plan: "team",
+        plan: "bid_pro",
         status: "active",
         active: true,
         subscriptionId: "sub_alice",

@@ -283,7 +283,7 @@ describe("store billing state", () => {
     expect(await store.billing.find("user_1")).toBeNull();
 
     const created = await store.billing.upsert("user_1", {
-      plan: "team",
+      plan: "bid_pro",
       status: "active",
       active: true,
       subscriptionId: "sub_01",
@@ -298,7 +298,7 @@ describe("store billing state", () => {
 
     // An update without the optional fields keeps what was stored.
     const updated = await store.billing.upsert("user_1", {
-      plan: "team",
+      plan: "bid_pro",
       status: "canceled",
       active: false,
     });

@@ -27,6 +27,7 @@ import type {
   ReviewStatus,
   TriggerKeyword,
 } from "~/lib/parser/types";
+import type { StoredPlan } from "~/lib/plans";
 import type { Correction, NewCorrection } from "~/lib/review/types";
 
 export type { Correction, NewCorrection };
@@ -61,6 +62,12 @@ export interface Project {
    * current version is re-derived from `sourceText` when it is next opened.
    */
   parserVersion: number | null;
+  /**
+   * When the project was archived, or null while it is active. An archived
+   * project does not count against the plan's active tender limit; reopening
+   * takes a slot again. Deleted projects are gone from the store entirely.
+   */
+  archivedAt: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -184,11 +191,11 @@ export interface NewShareLink {
 /** Billing state for one account, written only by the Paddle webhook. */
 export interface BillingState {
   userId: string;
-  /** Only one plan exists today. */
-  plan: "team" | "none";
+  /** The paid plan on the billing row; "none" when there is none. */
+  plan: StoredPlan;
   /** Paddle's status word: active, trialing, past_due, paused, canceled, none. */
   status: string;
-  /** True when the account should see "Team plan active". */
+  /** True when the account's subscription is active. */
   active: boolean;
   subscriptionId: string | null;
   customerId: string | null;
@@ -228,7 +235,7 @@ export interface CreditSpendResult {
 
 /** What a webhook delivery writes. Omitted fields keep their stored value. */
 export interface BillingUpdate {
-  plan: "team" | "none";
+  plan: StoredPlan;
   status: string;
   active: boolean;
   subscriptionId?: string | null;
@@ -257,12 +264,25 @@ export interface Store {
   };
 
   projects: {
-    /** Newest first. Always scoped to the owner. */
+    /** Newest first, archived ones included. Always scoped to the owner. */
     listByUser(userId: string): Promise<Project[]>;
     create(userId: string, input: NewProject): Promise<Project>;
     /** Returns null when the project does not exist *or* belongs to someone else. */
     find(id: string, userId: string): Promise<Project | null>;
     rename(id: string, userId: string, name: string): Promise<Project | null>;
+    /**
+     * Archive a project: it stops counting against the active tender limit.
+     * Returns null when it does not exist, is not the caller's, or was archived.
+     */
+    archive(id: string, userId: string): Promise<Project | null>;
+    /**
+     * Reopen an archived project. Returns null when it does not exist, is not
+     * the caller's, or was not archived. The active limit is the caller's to
+     * check before reopening.
+     */
+    reopen(id: string, userId: string): Promise<Project | null>;
+    /** Active projects (not archived, not deleted) belonging to the account. */
+    countActive(userId: string): Promise<number>;
     /** Stamp the parser version the project's matrix was built with. */
     setParserVersion(id: string, userId: string, version: number): Promise<Project | null>;
     /** Replaces the stored tender text and its requirement rows together. */
@@ -332,6 +352,11 @@ export interface Store {
   credits: {
     /** Credits on the account; 0 for an account that has never bought any. */
     balance(userId: string): Promise<number>;
+    /**
+     * Credits ever granted to the account (paid quantities, spent or not). A
+     * Single Tender Pack still counts after its credit has been spent.
+     */
+    totalGranted(userId: string): Promise<number>;
     /** Add credits for a paid transaction. Idempotent per transaction id. */
     grant(userId: string, grant: CreditGrant): Promise<CreditGrantResult>;
     /** Take credits atomically; refuses (`ok: false`) when the account is short. */

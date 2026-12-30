@@ -84,7 +84,7 @@ export function signPaddlePayload(
   return `ts=${tsSeconds};h1=${digest}`;
 }
 
-/** Statuses that mean the account is paying for (or trialling) the Team plan. */
+/** Statuses that mean the account is paying for (or trialling) a subscription plan. */
 export const ACTIVE_STATUSES = new Set(["active", "trialing"]);
 
 export interface BillingEventRecord {

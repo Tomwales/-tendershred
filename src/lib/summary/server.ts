@@ -16,6 +16,8 @@ import { buildBidReadyXlsx, xlsxFileName } from "~/lib/export/xlsx";
 import { scoreRequirements } from "~/lib/match";
 import type { MatchResult } from "~/lib/match";
 import { refreshProjectMatrix } from "~/lib/matrix/rederive";
+import { EXPORT_LOCKED_MESSAGE, canUseFullExports, resolvePlan } from "~/lib/plans";
+import type { PlanId } from "~/lib/plans";
 import { getStore } from "~/lib/store";
 import { buildResponseOutline, outlineFileName } from "./outline";
 import { buildExecutiveSummary } from "./summary";
@@ -52,6 +54,14 @@ async function loadBundle(projectId: string) {
   // Verdicts come from the account's own stored facts, never from the tender.
   const compliance = evaluateProject(requirements, facts, serverToday());
 
+  // Export entitlement is decided on the server from the account's own billing
+  // and purchases, never from anything the caller sends.
+  const [billing, creditsGranted] = await Promise.all([
+    store.billing.find(user.id),
+    store.credits.totalGranted(user.id),
+  ]);
+  const plan = resolvePlan(billing, creditsGranted);
+
   return {
     project,
     requirements,
@@ -60,9 +70,15 @@ async function loadBundle(projectId: string) {
     compliance,
     facts,
     today: serverToday(),
+    plan,
     // The reviewer's corrections travel with the matrix into every export.
     review: matrix,
   };
+}
+
+/** Full exports need a paid plan; the message names the free alternative. */
+function exportRefusal(plan: PlanId): { ok: false; error: string } | null {
+  return canUseFullExports(plan) ? null : { ok: false, error: EXPORT_LOCKED_MESSAGE };
 }
 
 /** Fit score, covered/partial/gap counts and the risk-ranked mandatory gaps. */
@@ -101,6 +117,8 @@ export const getProjectXlsx = createServerFn({ method: "POST" })
     async ({ data }): Promise<{ ok: boolean; error?: string; fileName?: string; base64?: string }> => {
       const bundle = await loadBundle(data);
       if (!bundle) return { ok: false, error: "Project not found." };
+      const refused = exportRefusal(bundle.plan);
+      if (refused) return refused;
 
       const generatedAt = new Date();
       const bytes = buildBidReadyXlsx({
@@ -128,6 +146,8 @@ export const getProjectDocx = createServerFn({ method: "POST" })
     async ({ data }): Promise<{ ok: boolean; error?: string; fileName?: string; base64?: string }> => {
       const bundle = await loadBundle(data);
       if (!bundle) return { ok: false, error: "Project not found." };
+      const refused = exportRefusal(bundle.plan);
+      if (refused) return refused;
 
       const generatedAt = new Date();
       const bytes = buildResponseSkeletonDocx({
@@ -157,6 +177,8 @@ export const getProjectOutline = createServerFn({ method: "POST" })
     }): Promise<{ ok: boolean; error?: string; fileName?: string; markdown?: string }> => {
       const bundle = await loadBundle(data);
       if (!bundle) return { ok: false, error: "Project not found." };
+      const refused = exportRefusal(bundle.plan);
+      if (refused) return refused;
 
       const generatedAt = new Date();
       return {

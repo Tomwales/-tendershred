@@ -255,7 +255,7 @@ function DashboardPage() {
             {billing?.configured && billing.active ? (
               <p className="inline-flex items-center gap-2 rounded-full border border-brand bg-tint px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-brand">
                 <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
-                Team plan active
+                Bid Pro plan active
                 {billing.currentPeriodEnd ? (
                   <span className="normal-case tracking-normal text-brand">
                     renews {formatDate(billing.currentPeriodEnd)}

@@ -46,7 +46,19 @@ const SHARE_METHODS = [
   "remove",
   "removeExpired",
 ] as const;
-const CREDIT_METHODS = ["balance", "grant", "spend"] as const;
+const CREDIT_METHODS = ["balance", "grant", "spend", "totalGranted"] as const;
+const PROJECT_METHODS = [
+  "archive",
+  "countActive",
+  "create",
+  "find",
+  "listByUser",
+  "remove",
+  "rename",
+  "reopen",
+  "setParserVersion",
+  "setSourceText",
+] as const;
 
 describe("driver parity (JSON driver behaviour)", () => {
   test("an upsert replaces the row and clears fields the caller omitted", async () => {
@@ -241,5 +253,7 @@ describe("driver parity (API surface)", () => {
     expect(Object.keys(json.shareLinks).sort()).toEqual([...SHARE_METHODS].sort());
     expect(Object.keys(pg.credits).sort()).toEqual([...CREDIT_METHODS].sort());
     expect(Object.keys(json.credits).sort()).toEqual([...CREDIT_METHODS].sort());
+    expect(Object.keys(pg.projects).sort()).toEqual([...PROJECT_METHODS].sort());
+    expect(Object.keys(json.projects).sort()).toEqual([...PROJECT_METHODS].sort());
   });
 });

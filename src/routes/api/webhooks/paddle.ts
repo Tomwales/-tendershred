@@ -33,10 +33,12 @@ export const Route = createFileRoute("/api/webhooks/paddle")({
           { readCreditPriceId, readPaddleConfig },
           { mapPaddleEvent, verifyPaddleSignature },
           { getStore },
+          { planForSubscription },
         ] = await Promise.all([
           import("~/lib/billing/config"),
           import("~/lib/billing/webhook"),
           import("~/lib/store"),
+          import("~/lib/plans"),
         ]);
 
         const { config, missing } = readPaddleConfig();
@@ -133,7 +135,9 @@ export const Route = createFileRoute("/api/webhooks/paddle")({
         }
 
         const state = await store.billing.upsert(userId, {
-          plan: "team",
+          // The plan module owns the plan names: Bid Pro ($499 a month) today,
+          // Solo when PADDLE_SOLO_PRICE_ID is set.
+          plan: planForSubscription(record.priceId),
           status: record.status,
           active: record.active,
           subscriptionId: record.subscriptionId,

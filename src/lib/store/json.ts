@@ -13,6 +13,7 @@ import path from "node:path";
 
 import { dataDir } from "./paths";
 import { FACT_TYPES } from "~/lib/compliance/types";
+import { normaliseStoredPlan } from "~/lib/plans";
 import type {
   ComplianceFact,
   ComplianceFactInput,
@@ -62,7 +63,19 @@ interface CreditGrantRecord {
  * every caller gets the same shape.
  */
 function toProject(project: Project): Project {
-  return { ...project, parserVersion: project.parserVersion ?? null };
+  return {
+    ...project,
+    parserVersion: project.parserVersion ?? null,
+    archivedAt: project.archivedAt ?? null,
+  };
+}
+
+/**
+ * Rows written before the plans module say "team" for the $499 subscription:
+ * they read back as Bid Pro, so a store file from before keeps working.
+ */
+function toBillingState(row: BillingState): BillingState {
+  return { ...row, plan: normaliseStoredPlan(row.plan) };
 }
 
 interface Database {
@@ -258,6 +271,7 @@ export class JsonStore implements Store {
           name: input.name.trim(),
           sourceText: input.sourceText ?? "",
           parserVersion: null,
+          archivedAt: null,
           createdAt: stamp,
           updatedAt: stamp,
         };
@@ -279,6 +293,31 @@ export class JsonStore implements Store {
         project.updatedAt = nowIso();
         return project;
       }),
+
+    archive: async (id: string, userId: string): Promise<Project | null> =>
+      this.write((db) => {
+        const project = db.projects.find((p) => p.id === id && p.userId === userId);
+        if (!project || project.archivedAt) return null;
+        const stamp = nowIso();
+        project.archivedAt = stamp;
+        project.updatedAt = stamp;
+        return toProject(project);
+      }),
+
+    reopen: async (id: string, userId: string): Promise<Project | null> =>
+      this.write((db) => {
+        const project = db.projects.find((p) => p.id === id && p.userId === userId);
+        if (!project || !project.archivedAt) return null;
+        project.archivedAt = null;
+        project.updatedAt = nowIso();
+        return toProject(project);
+      }),
+
+    countActive: async (userId: string): Promise<number> =>
+      this.read(
+        (db) =>
+          db.projects.filter((p) => p.userId === userId && !p.archivedAt).length,
+      ),
 
     setParserVersion: async (
       id: string,
@@ -472,13 +511,13 @@ export class JsonStore implements Store {
     find: async (userId: string): Promise<BillingState | null> =>
       this.read((db) => {
         const row = db.billing.find((b) => b.userId === userId);
-        return row ? { ...row } : null;
+        return row ? toBillingState(row) : null;
       }),
 
     findBySubscription: async (subscriptionId: string): Promise<BillingState | null> =>
       this.read((db) => {
         const row = db.billing.find((b) => b.subscriptionId === subscriptionId);
-        return row ? { ...row } : null;
+        return row ? toBillingState(row) : null;
       }),
 
     upsert: async (userId: string, update: BillingUpdate): Promise<BillingState> =>
@@ -506,7 +545,7 @@ export class JsonStore implements Store {
         if (update.priceId !== undefined) row.priceId = update.priceId;
         if (update.currentPeriodEnd !== undefined) row.currentPeriodEnd = update.currentPeriodEnd;
         row.updatedAt = nowIso();
-        return { ...row };
+        return toBillingState(row);
       }),
 
     claimEvent: async (eventId: string): Promise<boolean> =>
@@ -571,6 +610,13 @@ export class JsonStore implements Store {
   credits = {
     balance: async (userId: string): Promise<number> =>
       this.read((db) => db.credits.find((c) => c.userId === userId)?.balance ?? 0),
+
+    totalGranted: async (userId: string): Promise<number> =>
+      this.read((db) =>
+        db.creditGrants
+          .filter((g) => g.accountId === userId)
+          .reduce((sum, g) => sum + g.quantity, 0),
+      ),
 
     grant: async (userId: string, grant: CreditGrant): Promise<CreditGrantResult> =>
       this.write((db) => {

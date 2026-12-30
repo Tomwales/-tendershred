@@ -11,6 +11,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { currentUser } from "~/lib/auth/session";
 import { readCreditPriceId, readPaddleConfig } from "~/lib/billing/config";
 import type { PaddleEnvironment } from "~/lib/billing/config";
+import type { StoredPlan } from "~/lib/plans";
 
 /** Log the missing variables once per process, not once per page view. */
 let warnedMissing = false;
@@ -105,7 +106,7 @@ export const getCheckoutSession = createServerFn({ method: "GET" }).handler(
 export interface BillingStatus {
   configured: boolean;
   active: boolean;
-  plan: "team" | "none";
+  plan: StoredPlan;
   status: string;
   currentPeriodEnd: string | null;
   /** Tender credits on the account, they never expire. */

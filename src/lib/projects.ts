@@ -15,18 +15,35 @@ import type { MatchResult } from "~/lib/match";
 import { matrixRowsFromParsed, PARSER_VERSION, refreshProjectMatrix } from "~/lib/matrix/rederive";
 import { parseTender } from "~/lib/parser";
 import type { PageSpan } from "~/lib/parser";
+import { activeLimitMessage, activeTenderLimit, resolvePlan } from "~/lib/plans";
+import type { PlanId } from "~/lib/plans";
 import { applyCorrections } from "~/lib/review/apply";
 import type { Correction, EffectiveRequirement, ReviewCounts } from "~/lib/review/types";
 import { getStore } from "~/lib/store";
-import type { Project } from "~/lib/store/types";
+import type { Project, Store } from "~/lib/store/types";
 
 export interface ProjectSummary {
   id: string;
   name: string;
   createdAt: string;
   updatedAt: string;
+  /** Set while the tender is archived: it holds no active slot. */
+  archivedAt: string | null;
   requirementCount: number;
   mandatoryCount: number;
+}
+
+/**
+ * The account's plan and how many tenders it may keep active at once. Read
+ * from the plans module so the limit is the same on every server path.
+ */
+async function accountPlan(store: Store, userId: string): Promise<{ plan: PlanId; limit: number }> {
+  const [billing, creditsGranted] = await Promise.all([
+    store.billing.find(userId),
+    store.credits.totalGranted(userId),
+  ]);
+  const plan = resolvePlan(billing, creditsGranted);
+  return { plan, limit: activeTenderLimit(plan, creditsGranted) };
 }
 
 export interface ProjectDetail {
@@ -116,6 +133,7 @@ export const listProjects = createServerFn({ method: "GET" }).handler(
           name: project.name,
           createdAt: project.createdAt,
           updatedAt: project.updatedAt,
+          archivedAt: project.archivedAt,
           requirementCount: requirements.length,
           mandatoryCount: requirements.filter((r) => r.obligation === "Mandatory").length,
         };
@@ -138,6 +156,12 @@ export const createProject = createServerFn({ method: "POST" })
     if (data.name.length > 120) return { ok: false, error: "Keep the name under 120 characters." };
 
     const store = getStore();
+    // Active tenders are capped by the plan: archived and deleted projects do
+    // not count, so archiving frees a slot.
+    const { plan, limit } = await accountPlan(store, user.id);
+    if ((await store.projects.countActive(user.id)) >= limit) {
+      return { ok: false, error: activeLimitMessage(plan, limit) };
+    }
     const project = await store.projects.create(user.id, { name: data.name });
     return { ok: true, project: toDetail(project, emptyMatrix()) };
   });
@@ -170,6 +194,54 @@ export const deleteProject = createServerFn({ method: "POST" })
     const user = await requireUser();
     const removed = await getStore().projects.remove(data.id, user.id);
     return removed ? { ok: true } : { ok: false, error: "Project not found." };
+  });
+
+/**
+ * Archive a tender: it keeps its matrix but stops counting against the plan's
+ * active tender limit. Idempotent: archiving an archived project is a no-op.
+ */
+export const archiveProject = createServerFn({ method: "POST" })
+  .validator((input: unknown) => {
+    const raw = (typeof input === "object" && input !== null ? input : {}) as {
+      id?: unknown;
+    };
+    return { id: readString(raw.id) };
+  })
+  .handler(async ({ data }): Promise<{ ok: boolean; error?: string }> => {
+    const user = await requireUser();
+    const store = getStore();
+    const existing = await store.projects.find(data.id, user.id);
+    if (!existing) return { ok: false, error: "Project not found." };
+    if (existing.archivedAt) return { ok: true };
+    const archived = await store.projects.archive(data.id, user.id);
+    return archived ? { ok: true } : { ok: false, error: "Project not found." };
+  });
+
+/**
+ * Reopen an archived tender. It takes an active slot back, so it is refused
+ * when the account is already at its plan's limit.
+ */
+export const reopenProject = createServerFn({ method: "POST" })
+  .validator((input: unknown) => {
+    const raw = (typeof input === "object" && input !== null ? input : {}) as {
+      id?: unknown;
+    };
+    return { id: readString(raw.id) };
+  })
+  .handler(async ({ data }): Promise<{ ok: boolean; error?: string }> => {
+    const user = await requireUser();
+    const store = getStore();
+    const existing = await store.projects.find(data.id, user.id);
+    if (!existing) return { ok: false, error: "Project not found." };
+    // Already active: it holds a slot already, nothing to take.
+    if (!existing.archivedAt) return { ok: true };
+
+    const { plan, limit } = await accountPlan(store, user.id);
+    if ((await store.projects.countActive(user.id)) >= limit) {
+      return { ok: false, error: activeLimitMessage(plan, limit) };
+    }
+    const reopened = await store.projects.reopen(data.id, user.id);
+    return reopened ? { ok: true } : { ok: false, error: "Project not found." };
   });
 
 export const getProject = createServerFn({ method: "POST" })
@@ -236,8 +308,17 @@ export const saveTenderToProject = createServerFn({ method: "POST" })
       if (data.projectId) {
         project = await store.projects.find(data.projectId, user.id);
         if (!project) return { ok: false, error: "Project not found." };
+        // An archived tender is inactive: reopen it (which takes a slot) first.
+        if (project.archivedAt) {
+          return { ok: false, error: "This tender is archived. Reopen it to make changes." };
+        }
       } else {
         project = null;
+        // A new tender needs a free active slot on the plan.
+        const { plan, limit } = await accountPlan(store, user.id);
+        if ((await store.projects.countActive(user.id)) >= limit) {
+          return { ok: false, error: activeLimitMessage(plan, limit) };
+        }
       }
 
       // Parse before anything is spent or written, so a failure here costs the

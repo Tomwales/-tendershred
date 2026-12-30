@@ -10,6 +10,7 @@ import { randomUUID } from "node:crypto";
 import type { Pool, PoolClient, QueryResultRow } from "pg";
 
 import { FACT_TYPES } from "~/lib/compliance/types";
+import { normaliseStoredPlan } from "~/lib/plans";
 import type { TriggerKeyword } from "~/lib/parser/types";
 import type {
   ComplianceFact,
@@ -62,6 +63,7 @@ interface ProjectRow {
   name: string;
   source_text: string;
   parser_version: number | null;
+  archived_at: Date | null;
   created_at: Date;
   updated_at: Date;
 }
@@ -304,6 +306,9 @@ ALTER TABLE bidpilot_compliance_facts ADD COLUMN IF NOT EXISTS evidence_size INT
 -- The parser version a project's matrix was built with: NULL for rows written
 -- before versioning, so every existing project is re-derived once on open.
 ALTER TABLE bidpilot_projects ADD COLUMN IF NOT EXISTS parser_version INTEGER;
+-- Archiving: an archived project does not count against the plan's active
+-- tender limit. Existing rows stay active (NULL).
+ALTER TABLE bidpilot_projects ADD COLUMN IF NOT EXISTS archived_at TIMESTAMPTZ;
 ALTER TABLE bidpilot_users ADD COLUMN IF NOT EXISTS credit_balance INTEGER NOT NULL DEFAULT 0;
 CREATE TABLE IF NOT EXISTS bidpilot_credit_grants (
   transaction_id TEXT PRIMARY KEY,
@@ -364,6 +369,7 @@ function toProject(row: ProjectRow): Project {
     name: row.name,
     sourceText: row.source_text,
     parserVersion: row.parser_version ?? null,
+    archivedAt: row.archived_at ? new Date(row.archived_at).toISOString() : null,
     createdAt: new Date(row.created_at).toISOString(),
     updatedAt: new Date(row.updated_at).toISOString(),
   };
@@ -402,7 +408,9 @@ function toRequirement(row: RequirementRow): StoredRequirement {
 function toBilling(row: BillingRow): BillingState {
   return {
     userId: row.user_id,
-    plan: row.plan === "team" ? "team" : "none",
+    // Rows written before the plans module say "team" for the $499
+    // subscription: they read back as Bid Pro, so live accounts keep working.
+    plan: normaliseStoredPlan(row.plan),
     status: row.status,
     active: row.active,
     subscriptionId: row.subscription_id,
@@ -647,6 +655,34 @@ export class PgStore implements Store {
         [id, userId, name.trim()],
       );
       return rows[0] ? toProject(rows[0]) : null;
+    },
+
+    archive: async (id: string, userId: string): Promise<Project | null> => {
+      const rows = await this.query<ProjectRow>(
+        `UPDATE bidpilot_projects SET archived_at = now(), updated_at = now()
+         WHERE id = $1 AND user_id = $2 AND archived_at IS NULL
+         RETURNING *`,
+        [id, userId],
+      );
+      return rows[0] ? toProject(rows[0]) : null;
+    },
+
+    reopen: async (id: string, userId: string): Promise<Project | null> => {
+      const rows = await this.query<ProjectRow>(
+        `UPDATE bidpilot_projects SET archived_at = NULL, updated_at = now()
+         WHERE id = $1 AND user_id = $2 AND archived_at IS NOT NULL
+         RETURNING *`,
+        [id, userId],
+      );
+      return rows[0] ? toProject(rows[0]) : null;
+    },
+
+    countActive: async (userId: string): Promise<number> => {
+      const rows = await this.query<{ count: number }>(
+        "SELECT COUNT(*)::int AS count FROM bidpilot_projects WHERE user_id = $1 AND archived_at IS NULL",
+        [userId],
+      );
+      return rows[0]?.count ?? 0;
     },
 
     setParserVersion: async (
@@ -925,6 +961,14 @@ export class PgStore implements Store {
         [userId],
       );
       return rows[0]?.credit_balance ?? 0;
+    },
+
+    totalGranted: async (userId: string): Promise<number> => {
+      const rows = await this.query<{ total: number }>(
+        "SELECT COALESCE(SUM(quantity), 0)::int AS total FROM bidpilot_credit_grants WHERE account_id = $1",
+        [userId],
+      );
+      return rows[0]?.total ?? 0;
     },
 
     grant: async (userId: string, grant: CreditGrant): Promise<CreditGrantResult> =>
