@@ -10,7 +10,7 @@ export const Route = createFileRoute("/refunds")({
       path: "/refunds",
       title: "Refund and cancellation policy | TenderShred",
       description:
-        "How refunds and cancellations work for the $49 Single Tender Pack and the $499 Bid Pro Workspace.",
+        "How refunds and cancellations work for the $49 Single Tender Pack, the $199 Solo plan and the $499 Bid Pro Workspace.",
     }),
   component: RefundsPage,
 });

@@ -1083,8 +1083,8 @@ function Home() {
               </p>
               <p className="mt-1.5 text-[14.5px] leading-relaxed text-body">
                 <span className="font-medium text-heading">
-                  $49 for one tender. $499 a month for a workspace with up to 15
-                  active tenders.
+                  Free to try in the demo. $49 once for one tender. $199 a month for
+                  5 active tenders, $499 a month for 15.
                 </span>{" "}
                 No sales call, no custom quote.
               </p>

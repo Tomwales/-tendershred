@@ -10,15 +10,17 @@ import type { Viewer } from "~/lib/auth/actions";
 import { getBillingStatus, getCheckoutSession } from "~/lib/billing/actions";
 import type { CheckoutSession } from "~/lib/billing/actions";
 import { openPaddleCheckout } from "~/lib/billing/checkout";
+import { PLANS } from "~/lib/plans";
+import type { PlanId } from "~/lib/plans";
 import { breadcrumbJsonLd, seoHead } from "~/lib/seo";
 
 export const Route = createFileRoute("/pricing")({
   head: () =>
     seoHead({
       path: "/pricing",
-      title: "Pricing: $49 per tender or $499 per month | TenderShred",
+      title: "Pricing: Free, $49 once, $199 or $499 a month | TenderShred",
       description:
-        "One tender credit for $49, or the Bid Pro Workspace at $499 per month for up to 15 active tenders. Single-user workspace, prices in USD, sold through Paddle.",
+        "Free to try in the demo, $49 once for one tender, $199 a month for Solo with up to 5 active tenders, or $499 a month for the Bid Pro Workspace with up to 15. Single-user workspace, prices in USD.",
       og: true,
       jsonLd: [breadcrumbJsonLd("/pricing", "Pricing")],
     }),
@@ -26,9 +28,9 @@ export const Route = createFileRoute("/pricing")({
 });
 
 /**
- * The $49 confirmation. Kept apart from `notice`, which carries the $499 plan
+ * The $49 confirmation. Kept apart from `notice`, which carries the plan
  * wording and checkout errors, so the one-time pack is never described as
- * starting the Bid Pro plan.
+ * starting a subscription.
  */
 type CreditConfirm =
   | { phase: "waiting"; completed: boolean }
@@ -41,11 +43,28 @@ const CREDIT_POLL_TRIES = 15;
 /** How long the granted credit panel stays up before the buyer is moved on. */
 const GRANTED_HOLD_MS = 1500;
 
+/** Short plan labels for buttons and notices. */
+const PLAN_LABEL: Record<PlanId, string> = {
+  free: "Free",
+  single: "Single Tender Pack",
+  solo: "Solo",
+  bid_pro: "Bid Pro",
+};
+
+/** Yearly and per-active-tender figures, derived from the plans module. */
+function yearlyLine(plan: "solo" | "bid_pro"): string {
+  const price = PLANS[plan].priceUsd;
+  const slots = PLANS[plan].activeTenders;
+  const yearly = (price * 12).toLocaleString("en-US");
+  const perSlot = Math.round(price / slots);
+  return `$${yearly}/year: about $${perSlot} per active tender per month when all ${slots} slots are in use.`;
+}
+
 function PricingPage() {
   const navigate = useNavigate();
   const [viewer, setViewer] = useState<Viewer | null>(null);
   const [session, setSession] = useState<CheckoutSession | null>(null);
-  const [busyFor, setBusyFor] = useState<"credit" | "pro" | null>(null);
+  const [busyFor, setBusyFor] = useState<"credit" | "solo" | "pro" | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [creditConfirm, setCreditConfirm] = useState<CreditConfirm | null>(null);
   const confirmRef = useRef<HTMLElement | null>(null);
@@ -81,14 +100,14 @@ function PricingPage() {
   }, []);
 
   /** The webhook lands a moment after checkout closes; watch for it briefly. */
-  async function waitForPlan(): Promise<void> {
+  async function waitForPlan(label: string): Promise<void> {
     for (let attempt = 0; attempt < 6; attempt += 1) {
       await new Promise((resolve) => setTimeout(resolve, 2500));
       try {
         const status = await getBillingStatus();
         if (status.active) {
           setSession((current) => (current ? { ...current, planActive: true } : current));
-          setNotice("Bid Pro plan active. Billing is now attached to this account.");
+          setNotice(`${label} active. Billing is now attached to this account.`);
           // The plan is live: land the buyer on their dashboard with the receipt line.
           void navigate({ to: "/dashboard", search: { paid: "plan" } });
           return;
@@ -100,21 +119,24 @@ function PricingPage() {
     setNotice("Payment received. The plan badge appears on your dashboard within a minute.");
   }
 
-  async function onSubscribe(): Promise<void> {
+  /** Start a monthly subscription: Solo ($199) or Bid Pro ($499). */
+  async function onSubscribe(which: "solo" | "pro"): Promise<void> {
     if (busyFor || !session?.configured) return;
-    if (!session.clientToken || !session.priceId || !session.userId) return;
-    setBusyFor("pro");
+    const priceId = which === "solo" ? session.soloPriceId : session.priceId;
+    if (!session.clientToken || !priceId || !session.userId) return;
+    const label = PLAN_LABEL[which === "solo" ? "solo" : "bid_pro"];
+    setBusyFor(which);
     setNotice(null);
     try {
       await openPaddleCheckout({
         clientToken: session.clientToken,
-        priceId: session.priceId,
+        priceId,
         environment: session.environment,
         userId: session.userId,
         email: session.email,
         onCompleted: () => {
-          setNotice("Payment received. Activating your Bid Pro plan…");
-          void waitForPlan();
+          setNotice(`Payment received. Activating your ${label} plan…`);
+          void waitForPlan(label);
         },
       });
     } catch (error) {
@@ -193,38 +215,103 @@ function PricingPage() {
     }
   }
 
-  const canSubscribe = Boolean(viewer && session?.configured && !session.planActive);
   const planActive = session?.planActive === true;
+  const activePlan: PlanId = session?.planId ?? "free";
   // The button stays disabled until a paid $49 transaction would really become a
   // credit on the account: Paddle configured and the one-time price known.
   const creditOpen = session?.creditReady === true;
   const canBuyCredit = Boolean(viewer && creditOpen);
   const credits = session?.credits ?? 0;
+  // Solo is only buyable once its Paddle price is set (PADDLE_SOLO_PRICE_ID).
+  const soloPriceId = session?.soloPriceId ?? null;
+  const soloOpen = Boolean(session?.configured && soloPriceId);
+  const canSubscribe = Boolean(viewer && session?.configured && !planActive);
+
+  const single = PLANS.single;
+  const solo = PLANS.solo;
+  const bidPro = PLANS.bid_pro;
 
   return (
     <div className="min-h-dvh bg-paper text-ink selection:bg-brand/20">
       <SiteHeader viewer={viewer} active="pricing" />
 
-      <main className="mx-auto max-w-5xl px-5 pb-24 pt-14 sm:px-8">
+      <main className="mx-auto max-w-7xl px-5 pb-24 pt-14 sm:px-8">
         <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-brand">
-          Pricing // two ways in
+          Pricing // four plans
         </p>
         <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl">
-          One tender, or the
-          <br />
-          whole pipeline.
+          Start free, then pay for the tenders you run.
         </h1>
-        <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-body">
-          Pay once for a single tender, or run a steady pipeline in a workspace. Both use the same
-          deterministic engine: no AI, no per-seat maths.
+        <p className="mt-5 max-w-2xl text-[15px] leading-relaxed text-body">
+          The demo and the sample export are free. Buy one tender for ${single.priceUsd} once, or
+          run a pipeline on Solo (${solo.priceUsd} a month, up to {solo.activeTenders} active
+          tenders) or Bid Pro Workspace (${bidPro.priceUsd} a month, up to {bidPro.activeTenders}).
+          Every plan uses the same deterministic engine: no AI, no per-seat maths.
         </p>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          {/* Card 1: Single Tender Pack */}
-          <section className="flex flex-col rounded-[2px] border border-ink bg-paper p-6">
+        <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {/* Card 1: Free */}
+          <section className="flex flex-col rounded-[2px] border border-ink bg-paper p-5">
             <div className="flex items-center justify-between gap-3">
               <h2 className="font-mono text-[12px] uppercase tracking-[0.24em] text-strong">
-                Single Tender Pack
+                {PLANS.free.name}
+              </h2>
+              <span className="rounded-[2px] border border-rule px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-body">
+                No card needed
+              </span>
+            </div>
+
+            <p className="mt-5 flex items-baseline gap-2">
+              <span className="font-mono text-4xl font-semibold tracking-tight text-ink">$0</span>
+              <span className="font-mono text-[12px] uppercase tracking-[0.16em] text-soft">
+                free
+              </span>
+            </p>
+
+            <p className="mt-3 text-[13px] leading-relaxed text-body">
+              Best for trying TenderShred on a real tender before you buy anything: paste a tender
+              or drop a PDF and read the matrix in the demo.
+            </p>
+
+            <ul className="mt-5 flex-1 space-y-2 text-[13px] leading-relaxed text-body">
+              <li className="flex gap-2">
+                <span aria-hidden className="text-brand">
+                  ·
+                </span>
+                <span>Full compliance matrix in the live demo, no account needed</span>
+              </li>
+              <li className="flex gap-2">
+                <span aria-hidden className="text-brand">
+                  ·
+                </span>
+                <span>Sample export straight from the demo</span>
+              </li>
+              <li className="flex gap-2">
+                <span aria-hidden className="text-brand">
+                  ·
+                </span>
+                <span>No saved projects and no full exports on this plan</span>
+              </li>
+            </ul>
+
+            <div className="mt-6">
+              <Link
+                to="/"
+                className="btn btn-primary btn-md"
+              >
+                Open the free demo
+              </Link>
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-soft">
+                No account, no email address
+              </p>
+            </div>
+          </section>
+
+          {/* Card 2: Single Tender Pack */}
+          <section className="flex flex-col rounded-[2px] border border-ink bg-paper p-5">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="font-mono text-[12px] uppercase tracking-[0.24em] text-strong">
+                {single.name}
               </h2>
               <span className="rounded-[2px] border border-rule px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-body">
                 One-time credit
@@ -233,14 +320,14 @@ function PricingPage() {
 
             <p className="mt-5 flex items-baseline gap-2">
               <span className="font-mono text-4xl font-semibold tracking-tight text-ink">
-                $49
+                ${single.priceUsd}
               </span>
               <span className="font-mono text-[12px] uppercase tracking-[0.16em] text-soft">
                 one-time
               </span>
             </p>
 
-            <p className="mt-3 max-w-md text-[13px] leading-relaxed text-body">
+            <p className="mt-3 text-[13px] leading-relaxed text-body">
               Best for testing TenderShred on a real tender, or bidding on an occasional
               opportunity without a monthly commitment.
             </p>
@@ -259,21 +346,25 @@ function PricingPage() {
                 <span aria-hidden className="text-brand">
                   ·
                 </span>
+                <span>One active tender per credit</span>
+              </li>
+              <li className="flex gap-2">
+                <span aria-hidden className="text-brand">
+                  ·
+                </span>
                 <span>Evidence library matching, coverage scoring and gap list</span>
               </li>
               <li className="flex gap-2">
                 <span aria-hidden className="text-brand">
                   ·
                 </span>
-                <span>Response outline export and executive summary</span>
+                <span>Excel, Word and Markdown exports, and the executive summary</span>
               </li>
               <li className="flex gap-2">
                 <span aria-hidden className="text-brand">
                   ·
                 </span>
-                <span>
-                  Processed via Paddle, USD, one-time payment, no recurring charge
-                </span>
+                <span>Processed via Paddle, USD, one-time payment, no recurring charge</span>
               </li>
             </ul>
 
@@ -295,14 +386,16 @@ function PricingPage() {
                   disabled={busyFor !== null}
                   className="btn btn-primary btn-md"
                 >
-                  {busyFor === "credit" ? "Opening checkout…" : "Buy 1 Tender Credit · $49"}
+                  {busyFor === "credit"
+                    ? "Opening checkout…"
+                    : `Buy 1 Tender Credit · $${single.priceUsd}`}
                 </button>
               ) : creditOpen ? (
                 <Link
                   to="/signup"
                   className="btn btn-tint btn-md"
                 >
-                  Buy 1 Tender Credit · $49
+                  Buy 1 Tender Credit · ${single.priceUsd}
                 </Link>
               ) : (
                 <button
@@ -310,7 +403,7 @@ function PricingPage() {
                   disabled
                   className="btn btn-primary btn-md"
                 >
-                  Buy 1 Tender Credit · $49
+                  Buy 1 Tender Credit · ${single.priceUsd}
                 </button>
               )}
               {creditOpen ? (
@@ -325,33 +418,32 @@ function PricingPage() {
             </div>
           </section>
 
-          {/* Card 2: Bid Pro Workspace */}
-          <section className="flex flex-col rounded-[2px] border border-brand bg-paper p-6">
+          {/* Card 3: Solo */}
+          <section className="flex flex-col rounded-[2px] border border-ink bg-paper p-5">
             <div className="flex items-center justify-between gap-3">
               <h2 className="font-mono text-[12px] uppercase tracking-[0.24em] text-strong">
-                Bid Pro Workspace
+                {solo.name}
               </h2>
-              <span className="rounded-full border border-brand bg-tint px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-brand">
-                Most popular · Full pipeline
+              <span className="rounded-[2px] border border-rule px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-body">
+                Small pipeline
               </span>
             </div>
 
             <p className="mt-5 flex items-baseline gap-2">
               <span className="font-mono text-4xl font-semibold tracking-tight text-ink">
-                $499
+                ${solo.priceUsd}
               </span>
               <span className="font-mono text-[12px] uppercase tracking-[0.16em] text-soft">
                 / month
               </span>
             </p>
 
-            <p className="mt-3 max-w-md text-[13px] leading-relaxed text-body">
-              Best for a dedicated bid lead or solo consultant running a steady pipeline of up to
-              15 active tenders at once.
+            <p className="mt-3 text-[13px] leading-relaxed text-body">
+              Best for a bid manager running a handful of tenders at once without a full pipeline.
             </p>
 
             <p className="mt-3 font-mono text-[11px] leading-relaxed tracking-[0.06em] text-soft">
-              $5,988/year: about $33 per active tender per month when all 15 slots are in use.
+              {yearlyLine("solo")}
             </p>
 
             <ul className="mt-5 flex-1 space-y-2 text-[13px] leading-relaxed text-body">
@@ -391,7 +483,122 @@ function PricingPage() {
                 <span aria-hidden className="text-brand">
                   ·
                 </span>
-                <span>Up to 15 active tenders in the workspace</span>
+                <span>Up to {solo.activeTenders} active tenders in the workspace</span>
+              </li>
+            </ul>
+
+            <div className="mt-6">
+              {!soloOpen ? (
+                <>
+                  <button
+                    type="button"
+                    disabled
+                    className="btn btn-primary btn-md"
+                  >
+                    Start Solo · ${solo.priceUsd}/mo
+                  </button>
+                  <p className="mt-2 text-[12px] leading-relaxed text-soft">
+                    Solo checkout is not open yet. Solo cannot be bought until its Paddle price is
+                    set up.
+                  </p>
+                </>
+              ) : canSubscribe ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => void onSubscribe("solo")}
+                    disabled={busyFor !== null}
+                    className="btn btn-primary btn-md"
+                  >
+                    {busyFor === "solo" ? "Opening checkout…" : `Start Solo · $${solo.priceUsd}/mo`}
+                  </button>
+                  <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-soft">
+                    Secure checkout by Paddle · cancel anytime
+                  </p>
+                </>
+              ) : activePlan === "solo" ? (
+                <p className="mt-1 inline-flex items-center gap-2 rounded-full border border-brand bg-tint px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-brand">
+                  <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
+                  Solo active
+                </p>
+              ) : (
+                <Link
+                  to={viewer ? "/dashboard" : "/signup"}
+                  className="btn btn-primary btn-md"
+                >
+                  {viewer ? "Open dashboard" : "Create an account"}
+                </Link>
+              )}
+            </div>
+          </section>
+
+          {/* Card 4: Bid Pro Workspace */}
+          <section className="flex flex-col rounded-[2px] border border-brand bg-paper p-5">
+            <div className="flex items-center justify-between gap-3">
+              <h2 className="font-mono text-[12px] uppercase tracking-[0.24em] text-strong">
+                {bidPro.name}
+              </h2>
+              <span className="rounded-full border border-brand bg-tint px-2 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-brand">
+                Most popular · Full pipeline
+              </span>
+            </div>
+
+            <p className="mt-5 flex items-baseline gap-2">
+              <span className="font-mono text-4xl font-semibold tracking-tight text-ink">
+                ${bidPro.priceUsd}
+              </span>
+              <span className="font-mono text-[12px] uppercase tracking-[0.16em] text-soft">
+                / month
+              </span>
+            </p>
+
+            <p className="mt-3 text-[13px] leading-relaxed text-body">
+              Best for a dedicated bid lead or solo consultant running a steady pipeline of up to{" "}
+              {bidPro.activeTenders} active tenders at once.
+            </p>
+
+            <p className="mt-3 font-mono text-[11px] leading-relaxed tracking-[0.06em] text-soft">
+              {yearlyLine("bid_pro")}
+            </p>
+
+            <ul className="mt-5 flex-1 space-y-2 text-[13px] leading-relaxed text-body">
+              <li className="flex gap-2">
+                <span aria-hidden className="text-brand">
+                  ·
+                </span>
+                <span>
+                  Deterministic parsing on PDF, DOCX and TXT (same tender = same matrix)
+                </span>
+              </li>
+              <li className="flex gap-2">
+                <span aria-hidden className="text-brand">
+                  ·
+                </span>
+                <span>Full compliance matrix with verbatim quotes</span>
+              </li>
+              <li className="flex gap-2">
+                <span aria-hidden className="text-brand">
+                  ·
+                </span>
+                <span>Evidence library and 0–100% coverage scoring</span>
+              </li>
+              <li className="flex gap-2">
+                <span aria-hidden className="text-brand">
+                  ·
+                </span>
+                <span>Risk-ranked gap list and response outline export</span>
+              </li>
+              <li className="flex gap-2">
+                <span aria-hidden className="text-brand">
+                  ·
+                </span>
+                <span>Executive summary on every project</span>
+              </li>
+              <li className="flex gap-2">
+                <span aria-hidden className="text-brand">
+                  ·
+                </span>
+                <span>Up to {bidPro.activeTenders} active tenders in the workspace</span>
               </li>
             </ul>
 
@@ -400,11 +607,13 @@ function PricingPage() {
                 <>
                   <button
                     type="button"
-                    onClick={() => void onSubscribe()}
+                    onClick={() => void onSubscribe("pro")}
                     disabled={busyFor !== null}
                     className="btn btn-primary btn-md"
                   >
-                    {busyFor === "pro" ? "Opening checkout…" : "Start Bid Pro · $499/mo"}
+                    {busyFor === "pro"
+                      ? "Opening checkout…"
+                      : `Start Bid Pro · $${bidPro.priceUsd}/mo`}
                   </button>
                   <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-soft">
                     Secure checkout by Paddle · cancel anytime
@@ -418,7 +627,7 @@ function PricingPage() {
                     </Link>
                   </p>
                 </>
-              ) : planActive ? (
+              ) : activePlan === "bid_pro" ? (
                 <p className="mt-1 inline-flex items-center gap-2 rounded-full border border-brand bg-tint px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-brand">
                   <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
                   Bid Pro active
@@ -460,14 +669,14 @@ function PricingPage() {
                   </span>
                 </p>
                 <p className="mt-3 text-[13px] leading-relaxed text-strong">
-                  Your $49 Single Tender Pack added{" "}
+                  Your ${single.priceUsd} {single.name} added{" "}
                   {creditConfirm.gained === 1
                     ? "one tender credit"
                     : `${creditConfirm.gained} tender credits`}
                   . One credit shreds one tender saved to a project, and credits never expire.
                 </p>
                 <p className="mt-2 font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-soft">
-                  One-time payment · this does not start or change a Bid Pro subscription
+                  One-time payment · this does not start or change a Solo or Bid Pro subscription
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <Link
@@ -529,14 +738,17 @@ function PricingPage() {
             Not a tender discovery service: you bring the document. Not an authoring tool: it
             gives you the matrix, coverage and gap analysis and an outline; you write the bid. And
             each account is a single-user workspace (one seat, with no shared multi-user seats or
-            SSO yet), which is why Bid Pro suits a lead bid manager or a specialist rather than a
-            multi-seat enterprise suite.
+            SSO yet), which is why Solo and Bid Pro suit a lead bid manager or a specialist rather
+            than a multi-seat enterprise suite.
           </p>
         </section>
 
         <p className="mt-8 max-w-2xl font-mono text-[11px] leading-relaxed tracking-[0.06em] text-soft">
-          Prices are in US dollars: $49 once for a Single Tender Pack, or $499 billed
-          monthly per workspace. The active tender count for a workspace is shown on its dashboard.
+          Prices are in US dollars: Free covers the demo and the sample export, ${single.priceUsd}{" "}
+          once buys a Single Tender Pack, ${solo.priceUsd} a month is Solo (up to{" "}
+          {solo.activeTenders} active tenders), and ${bidPro.priceUsd} a month is the Bid Pro
+          Workspace (up to {bidPro.activeTenders}). The active tender count for a workspace is shown
+          on its dashboard.
         </p>
 
         {notice ? (

@@ -9,6 +9,8 @@ import { getBillingStatus } from "~/lib/billing/actions";
 import type { BillingStatus } from "~/lib/billing/actions";
 import { getComplianceAlerts } from "~/lib/compliance/alerts";
 import type { ComplianceAlert } from "~/lib/compliance/alerts";
+import { PLANS } from "~/lib/plans";
+import type { PlanId } from "~/lib/plans";
 import { createProject, deleteProject, listProjects, renameProject } from "~/lib/projects";
 import type { ProjectSummary } from "~/lib/projects";
 import { seoHead } from "~/lib/seo";
@@ -55,6 +57,14 @@ function whenLabel(alert: ComplianceAlert): string {
   return `in ${days} day${days === 1 ? "" : "s"}`;
 }
 
+/** The plan badge: the plan's name from the plans module, plus "active" on a live subscription. */
+function planBadgeLabel(planId: PlanId, active: boolean): string {
+  if (planId === "bid_pro") return active ? "Bid Pro Workspace active" : "Bid Pro Workspace";
+  if (planId === "solo") return active ? "Solo plan active" : "Solo plan";
+  if (planId === "single") return PLANS.single.name;
+  return "Free plan";
+}
+
 function DashboardPage() {
   const navigate = useNavigate();
   const { paid } = Route.useSearch();
@@ -70,6 +80,12 @@ function DashboardPage() {
   // What was just bought, kept in state so the line survives the URL being cleaned.
   const [paidNotice, setPaidNotice] = useState<"credit" | "plan" | null>(null);
   const paidStripped = useRef(false);
+  // Plan, active tender limit and credit balance all come from the plans module
+  // via getBillingStatus, so the dashboard cannot drift from the pricing page.
+  const planId: PlanId = billing?.planId ?? "free";
+  const activeLimit = billing?.activeLimit ?? 0;
+  const activeCount =
+    projects === null ? null : projects.filter((project) => project.archivedAt === null).length;
 
   // Show the receipt line, then take the param out of the address bar so a
   // refresh does not bring it back.
@@ -211,7 +227,11 @@ function DashboardPage() {
           className="mb-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-full border border-brand bg-tint px-3.5 py-2.5"
         >
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-brand">
-            {paidNotice === "credit" ? "$49 Single Tender Pack received" : "Bid Pro Workspace active"}
+            {paidNotice === "credit"
+              ? `$${PLANS.single.priceUsd} ${PLANS.single.name} received`
+              : billing
+                ? planBadgeLabel(billing.planId, true)
+                : "Plan active"}
             <span className="ml-2 normal-case tracking-normal text-body">
               tender credits:{" "}
               <span className="text-brand">{billing === null ? "…" : billing.credits}</span>
@@ -243,8 +263,8 @@ function DashboardPage() {
             <p className="inline-flex items-center gap-2 rounded-[2px] border border-ink px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-body">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
               active tenders:{" "}
-              <span className="text-brand">{projects === null ? "…" : projects.length}</span> of
-              15
+              <span className="text-brand">{activeCount === null ? "…" : activeCount}</span> of{" "}
+              <span>{billing === null ? "…" : activeLimit}</span>
               <Link
                 to="/pricing"
                 className="ml-1 normal-case tracking-normal text-soft underline decoration-rule underline-offset-4 transition hover:text-ink"
@@ -252,17 +272,22 @@ function DashboardPage() {
                 plans
               </Link>
             </p>
-            {billing?.configured && billing.active ? (
+            {billing === null ? null : billing.active ? (
               <p className="inline-flex items-center gap-2 rounded-full border border-brand bg-tint px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-brand">
                 <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
-                Bid Pro plan active
+                {planBadgeLabel(planId, true)}
                 {billing.currentPeriodEnd ? (
                   <span className="normal-case tracking-normal text-brand">
                     renews {formatDate(billing.currentPeriodEnd)}
                   </span>
                 ) : null}
               </p>
-            ) : null}
+            ) : (
+              <p className="inline-flex items-center gap-2 rounded-[2px] border border-ink px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-body">
+                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
+                plan: <span className="text-brand">{planBadgeLabel(planId, false)}</span>
+              </p>
+            )}
             <p className="inline-flex items-center gap-2 rounded-[2px] border border-ink px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-body">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
               tender credits:{" "}

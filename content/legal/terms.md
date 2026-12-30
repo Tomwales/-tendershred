@@ -25,18 +25,25 @@ We may suspend or close an account that is being used to break these terms, to a
 
 ## Plans and price
 
-The paid plan is **Team, at $499 per month**, which covers up to **15 active tenders** at a time. The dashboard shows how many active tenders you are using.
+TenderShred has four plans:
+
+- **Free**: the live demo and the sample export, at no charge. Saved projects and full exports need a paid plan.
+- **Single Tender Pack**: **$49 once** for one tender credit, which covers one tender saved to a project. Credits never expire.
+- **Solo**: **$199 per month**, which covers up to **5 active tenders** at a time.
+- **Bid Pro Workspace**: **$499 per month**, which covers up to **15 active tenders** at a time.
+
+The dashboard shows which plan the account is on and how many active tenders it is using.
 
 Prices are in US dollars and exclude any tax that applies. We may change the price or the plan limits, but we will tell you before a change affects you, and it will not apply to a period you have already paid for.
 
-We may also offer the service free of charge while features are being tested. Free use is provided as-is and can be changed or withdrawn.
+The Free plan is provided as-is and can be changed or withdrawn.
 
 ## Payment
 
 Payments are handled by **Paddle**, which acts as merchant of record for TenderShred. That means your order is with Paddle, Paddle takes the payment, and Paddle handles the card or other payment details.
 
 - **We never see or store your card or bank details.** Paddle's own terms and privacy notice also apply to your purchase.
-- Paddle bills you monthly in advance and renews automatically until you cancel.
+- Subscriptions (Solo and Bid Pro Workspace) are billed monthly in advance and renew automatically until you cancel. A Single Tender Pack is a one-time payment with no renewal.
 - If a renewal payment fails, we may suspend the account until it is paid.
 
 ## Cancelling

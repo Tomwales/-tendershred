@@ -125,7 +125,7 @@ Paste the tender text or drop a PDF, DOCX or TXT on the [demo on the homepage](/
 
 The engine is deterministic code, with no LLM and no model. The same tender text always produces the same matrix, and the SHA-256 fingerprints of the source text and of the matrix are printed on the project view and in the export header, so you can check that claim rather than take it on trust. From there you can open any row in a split-screen pane and read the original text with the sentence highlighted, match rows against an evidence library for a coverage score, and export an Excel matrix, a Word skeleton or a Markdown outline.
 
-When you want the matrix as a permanent record, a **$49** Single Tender Pack buys one tender shred with the exports, and **$499 a month** is the Bid Pro Workspace: up to 15 active tenders, the evidence library and coverage scoring, one person per account. Both prices are in USD and published on the [pricing page](/pricing).
+When you want the matrix as a permanent record, a **$49** Single Tender Pack buys one tender shred with the exports, **$199 a month** is Solo with up to 5 active tenders, and **$499 a month** is the Bid Pro Workspace with up to 15 active tenders: the evidence library and coverage scoring, one person per account. The **Free** plan covers the live demo and the sample export. Prices are in USD and published on the [pricing page](/pricing).
 
 ## FAQ
 
@@ -220,7 +220,7 @@ The same tender text always produces the same matrix, and SHA-256 fingerprints o
 
 If you read tenders for clients rather than for one employer, see [TenderShred for bid consultancies](/solutions/bid-consultancies).
 
-When you want the matrix as a permanent record, a **$49** Single Tender Pack buys one tender shred with the exports, and **$499 a month** is the Bid Pro Workspace: up to 15 active tenders, the evidence library and coverage scoring, one person per account. Both prices are in USD and published on the [pricing page](/pricing).
+When you want the matrix as a permanent record, a **$49** Single Tender Pack buys one tender shred with the exports, **$199 a month** is Solo with up to 5 active tenders, and **$499 a month** is the Bid Pro Workspace with up to 15 active tenders: the evidence library and coverage scoring, one person per account. The **Free** plan covers the live demo and the sample export. Prices are in USD and published on the [pricing page](/pricing).
 
 ## FAQ
 
@@ -308,7 +308,7 @@ The flags are grouped by kind on the Bid / No-Bid Gatekeeper card, so the three 
 
 The engine is deterministic code, with no LLM and no model. The same tender text always produces the same matrix, and the SHA-256 fingerprints of the source text and of the matrix are printed on the project view and in the export header, so the record of why you said no can be checked later. Paste the tender text or drop a PDF, DOCX or TXT on the [demo on the homepage](/) and press "Shred Tender". No account and no email address are needed.
 
-When you want the matrix as a permanent record, a **$49** Single Tender Pack buys one tender shred with the exports, and **$499 a month** is the Bid Pro Workspace: up to 15 active tenders, the evidence library and coverage scoring, one person per account. Both prices are in USD and published on the [pricing page](/pricing).
+When you want the matrix as a permanent record, a **$49** Single Tender Pack buys one tender shred with the exports, **$199 a month** is Solo with up to 5 active tenders, and **$499 a month** is the Bid Pro Workspace with up to 15 active tenders: the evidence library and coverage scoring, one person per account. The **Free** plan covers the live demo and the sample export. Prices are in USD and published on the [pricing page](/pricing).
 
 If you run bid or no-bid checks for clients rather than for one employer, see [TenderShred for bid consultancies](/solutions/bid-consultancies).
 
@@ -406,7 +406,7 @@ Paste the tender text or drop a PDF, DOCX or TXT on the [demo on the homepage](/
 
 Once you have a compliance profile, every row gains its verdict. From there you can open any row in a split-screen pane and read the original text with the sentence highlighted, match rows against an evidence library for a coverage score, and export an Excel matrix, a Word skeleton or a Markdown outline.
 
-When you want the matrix as a permanent record, a **$49** Single Tender Pack buys one tender shred with the exports, and **$499 a month** is the Bid Pro Workspace: up to 15 active tenders, the evidence library and coverage scoring, the executive summary and all exports. Both prices are in USD, published on the [pricing page](/pricing), and each account is a single-user workspace: one seat, with no shared multi-user seats.
+When you want the matrix as a permanent record, a **$49** Single Tender Pack buys one tender shred with the exports, **$199 a month** is Solo with up to 5 active tenders, and **$499 a month** is the Bid Pro Workspace with up to 15 active tenders: the evidence library and coverage scoring, the executive summary and all exports. The **Free** plan covers the live demo and the sample export. Prices are in USD, published on the [pricing page](/pricing), and each account is a single-user workspace: one seat, with no shared multi-user seats.
 
 None of this is legal advice, and it is not a substitute for reading the tender. Requirements and their consequences vary by buyer; where the wording is unclear, ask the buyer before the questions deadline.
 
@@ -472,12 +472,14 @@ If that is your situation, a shared library with reviews and roles is the thing 
 
 If you are one bid manager who rebuilds a compliance matrix in a spreadsheet every time an RFP lands, you do not have to wait for a quote. TenderShred publishes its prices on the [pricing page](/pricing), in USD:
 
+- **Free.** The live demo and the sample export, with no account needed. Saved projects and full exports need a paid plan.
 - **Single Tender Pack, $49 one-time.** One tender credit: one shred, the matrix, coverage scoring and gap list, and the outline export. No recurring charge.
+- **Solo, $199 a month.** Up to 5 active tenders, the evidence library and coverage scoring, the executive summary and all exports.
 - **Bid Pro Workspace, $499 a month.** Up to 15 active tenders, the evidence library and coverage scoring, the executive summary and all exports.
 
 TenderShred is a different job from Loopio's. Paste a tender or drop a PDF, DOCX or TXT on the [demo on the homepage](/) and press "Shred Tender": you get every requirement quoted word for word with its section, line and PDF page, a mandatory or desirable flag, any word limit and deadline, and a dealbreaker flag with a named reason. Add a company compliance profile of 28 fixed facts and every row gains a verdict: Met, Expiring soon, Expired, Not met or Needs answer. A "Met" means the account holder recorded that fact, with that reference and that expiry; TenderShred does not verify certificates with the issuer.
 
-Everything is deterministic code, with no LLM and no model: the same tender text always produces the same matrix, and the SHA-256 fingerprints of the source text and of the matrix are printed on the project view and in the export header. Exports are an Excel matrix, a Word skeleton and a Markdown outline. Each account is a single-user workspace, one seat, and both prices are sold in USD through Paddle as merchant of record.
+Everything is deterministic code, with no LLM and no model: the same tender text always produces the same matrix, and the SHA-256 fingerprints of the source text and of the matrix are printed on the project view and in the export header. Exports are an Excel matrix, a Word skeleton and a Markdown outline. Each account is a single-user workspace, one seat, and all four plans are sold in USD through Paddle as merchant of record.
 
 So the choice is not "which is cheaper" but "what are you buying". A team buying a shared answer library and a review workflow is looking at Loopio, and should get its quote. A single bid manager buying a fast, repeatable read of a tender, with a compliance matrix and a gap list, can start today at a published price.
 
@@ -492,7 +494,7 @@ No. As of 28 December 2026, loopio.com/pricing shows three tiers, Foundations, E
 The page names Foundations as the starting point: "starting with our Foundations tier, which includes 10 seats and is suitable for smaller, sales-led RFP teams". It does not publish a price for Foundations. The card lists Unlimited Projects, Unlimited Library Entries, Generative AI, 10 customizable themes and Standard customer support.
 
 **Is there an RFP tool with a published price?**
-Yes. TenderShred publishes both of its prices on its pricing page, in USD: $49 one-time for a Single Tender Pack (one tender credit, with the matrix, coverage and gap list and outline export) and $499 a month for the Bid Pro Workspace (up to 15 active tenders, evidence library, coverage scoring, executive summary and all exports). Each account is a single-user workspace. The demo on the homepage needs no account.
+Yes. TenderShred publishes all four plans on its pricing page, in USD: Free covers the live demo and the sample export; $49 one-time for a Single Tender Pack (one tender credit, with the matrix, coverage and gap list and outline export); $199 a month for Solo (up to 5 active tenders); and $499 a month for the Bid Pro Workspace (up to 15 active tenders, evidence library, coverage scoring, executive summary and all exports). Each account is a single-user workspace. The demo on the homepage needs no account.
 `;
 
 export const POSTS: Post[] = [

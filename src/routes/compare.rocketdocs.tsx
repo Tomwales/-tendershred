@@ -42,7 +42,7 @@ const CONTENT: ComparePageContent = {
       aspect: "Price on its pricing page",
       vendor:
         '"Plans starting at $18,500/year"; Starter, Pro and Enterprise all "Request a Quote"; priced on active team size, add-on modules and custom configurations',
-      tendershred: "$49 one-time (one tender) · $499/month (up to 15 active tenders), USD, published",
+      tendershred: "$49 one-time (one tender) · $199/month (up to 5 active tenders) · $499/month (up to 15 active tenders), USD, published",
     },
     {
       aspect: "Who it is for",
@@ -113,7 +113,7 @@ const CONTENT: ComparePageContent = {
     },
     {
       lead: "Your budget is an enterprise platform.",
-      body: '"Plans starting at $18,500/year" is the entry point RocketDocs publishes. TenderShred is $49 for one tender and $499 a month.',
+      body: '"Plans starting at $18,500/year" is the entry point RocketDocs publishes. TenderShred is $49 for one tender, $199 a month for 5 active tenders and $499 a month for 15.',
     },
   ],
   fitsHeading: "Where TenderShred fits",
@@ -137,7 +137,7 @@ const CONTENT: ComparePageContent = {
     },
     {
       lead: "You are one person and the price has to be published.",
-      body: "$49 for one tender; $499 a month for up to 15 active tenders, USD.",
+      body: "$49 for one tender; $199 a month for up to 5 active tenders; $499 a month for up to 15 active tenders, USD.",
     },
   ],
   crossLinks: ["/compare/loopio", "/compare/responsive"],
