@@ -41,7 +41,7 @@ const CONTENT: ComparePageContent = {
     {
       aspect: "Price on its site",
       vendor: 'None published: autogenai.com/pricing returns 404; every route is "Book a Demo"',
-      tendershred: "$49 one-time (one tender) · $499/month (up to 15 active tenders), USD, published",
+      tendershred: "$49 one-time (one tender) · $199/month (up to 5 active tenders) · $499/month (up to 15 active tenders), USD, published",
     },
     {
       aspect: "What it produces",
@@ -125,7 +125,7 @@ const CONTENT: ComparePageContent = {
     },
     {
       lead: "You need a knowable price today.",
-      body: "$49 for one tender; $499 a month for up to 15 active tenders, USD.",
+      body: "$49 for one tender; $199 a month for up to 5 active tenders; $499 a month for up to 15 active tenders, USD.",
     },
   ],
   crossLinks: ["/compare/chatgpt", "/compare/excel"],

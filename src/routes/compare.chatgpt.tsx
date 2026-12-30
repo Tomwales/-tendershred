@@ -476,7 +476,9 @@ function CompareChatGptPage() {
         <p className="mt-4 max-w-3xl text-[14.5px] leading-relaxed text-body">
           Then, if you want the matrix as a permanent record:{" "}
           <strong className="font-mono text-ink">$49</strong> buys one tender credit with no
-          recurring charge, and{" "}
+          recurring charge,{" "}
+          <strong className="font-mono text-ink">$199 a month</strong> is Solo with up to{" "}
+          <strong className="font-mono text-ink">5 active tenders</strong>, and{" "}
           <strong className="font-mono text-ink">$499 a month</strong> runs the full pipeline
           for up to{" "}
           <strong className="font-mono text-ink">15 active tenders</strong>, one person per
@@ -493,7 +495,7 @@ function CompareChatGptPage() {
             to="/pricing"
             className="btn btn-secondary btn-md"
           >
-            See the plans, from $49
+            See the plans
           </Link>
           <Link
             to="/compare/excel"

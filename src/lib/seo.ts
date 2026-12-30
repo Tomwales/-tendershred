@@ -6,6 +6,8 @@
  * this file runs in the browser or calls a service.
  */
 
+import { PLANS } from "~/lib/plans";
+
 export const SITE_URL = "https://www.tendershred.com";
 export const SITE_NAME = "TenderShred";
 
@@ -81,6 +83,37 @@ export function seoHead(seo: PageSeo) {
   };
 }
 
+const PLAN_OFFER_DESCRIPTIONS = {
+  free: "The live demo and the sample export: paste a tender, get the matrix, no account needed.",
+  single: "One tender credit: one shred, matrix, coverage and gap list, outline export.",
+  solo: `Up to ${PLANS.solo.activeTenders} active tenders, evidence library and coverage scoring, executive summary, all exports, billed monthly.`,
+  bid_pro: `The full pipeline for up to ${PLANS.bid_pro.activeTenders} active tenders, billed monthly.`,
+} as const;
+
+/** One Offer per plan, read from the plans module so prices cannot drift. */
+const PLAN_OFFERS = Object.values(PLANS).map((plan) => {
+  const price = plan.priceUsd.toFixed(2);
+  const offer = {
+    "@type": "Offer",
+    name: plan.name,
+    description: PLAN_OFFER_DESCRIPTIONS[plan.id],
+    price,
+    priceCurrency: "USD",
+  };
+  if (plan.billing === "month") {
+    return {
+      ...offer,
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price,
+        priceCurrency: "USD",
+        billingDuration: "P1M",
+      },
+    };
+  }
+  return offer;
+});
+
 export const HOME_JSON_LD = {
   "@context": "https://schema.org",
   "@graph": [
@@ -100,28 +133,7 @@ export const HOME_JSON_LD = {
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web",
       url: SITE_URL,
-      offers: [
-        {
-          "@type": "Offer",
-          name: "Single Tender Pack",
-          description: "One tender credit: one shred, matrix, coverage and gap list, outline export.",
-          price: "49.00",
-          priceCurrency: "USD",
-        },
-        {
-          "@type": "Offer",
-          name: "Bid Pro Workspace",
-          description: "The full pipeline for up to 15 active tenders, billed monthly.",
-          price: "499.00",
-          priceCurrency: "USD",
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: "499.00",
-            priceCurrency: "USD",
-            billingDuration: "P1M",
-          },
-        },
-      ],
+      offers: PLAN_OFFERS,
     },
   ],
 };

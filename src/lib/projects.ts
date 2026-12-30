@@ -337,7 +337,7 @@ export const saveTenderToProject = createServerFn({ method: "POST" })
             return {
               ok: false,
               error:
-                "This account has no tender credits left. One credit costs $49 once on the pricing page and never expires, or start Bid Pro for $499 a month for up to 15 active tenders.",
+                "This account has no tender credits left. One credit costs $49 once on the pricing page and never expires, or start Solo for $199 a month (up to 5 active tenders) or Bid Pro for $499 a month (up to 15 active tenders).",
             };
           }
         }

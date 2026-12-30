@@ -44,7 +44,7 @@ export const STANDARD_LIMIT_SENTENCE =
   "TenderShred reads text only; a scanned PDF without a text layer is rejected with a plain explanation. It does not write your answers, does not submit anything, and does not verify certificates with the issuer: a \u201cMet\u201d means the account holder recorded that fact, with that reference and that expiry.";
 
 export const PRICING_SENTENCE =
-  "A **$49** Single Tender Pack buys one tender shred with the exports; **$499 a month** is the Bid Pro Workspace: up to 15 active tenders, the evidence library and coverage scoring, one person per account. Prices in USD.";
+  "The **Free** plan covers the live demo and the sample export. A **$49** Single Tender Pack buys one tender shred with the exports, **$199 a month** is Solo with up to 5 active tenders, and **$499 a month** is the Bid Pro Workspace with up to 15 active tenders: the evidence library and coverage scoring, one person per account. Prices in USD.";
 
 const STANDARD_LIMITS: string[] = [
   "It does not write your answers or the bid prose.",

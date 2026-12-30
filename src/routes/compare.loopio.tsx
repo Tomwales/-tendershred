@@ -27,7 +27,7 @@ const CONTENT: ComparePageContent = {
   lede: "Loopio and TenderShred both sit between a tender and your response, from opposite ends. Loopio is a response platform: a shared content library, generative AI and multi-step reviews for a team answering RFPs, RFIs and security questionnaires. TenderShred is a single instrument that reads the tender and returns the requirements, quoted word for word, with the page and line each came from. Different jobs, and worth knowing which one you are buying.",
   paragraphs: [
     'Loopio is the established name in RFP response software, and the page it publishes is built for teams: a library of approved answers, generative AI in every tier, a multi-language library and multi-step reviews on Enhanced, separate business units and a custom number of seats on Enterprise. Its pricing page (loopio.com/pricing, read 21 December 2026) publishes no price: Foundations is "Let\'s Talk", Enhanced and Enterprise are "Request Pricing". Its FAQ says the Foundations tier "includes 10 seats".',
-    "TenderShred does one part of that job and stops: it turns the tender document into a compliance matrix (one row per requirement, the tender's own sentence, a location you can navigate to, the flags that decide whether you are disqualified) and checks each row against a 28-fact compliance profile. It runs no language model, writes no answers, and is one person per account at $49 for one tender or $499 a month.",
+    "TenderShred does one part of that job and stops: it turns the tender document into a compliance matrix (one row per requirement, the tender's own sentence, a location you can navigate to, the flags that decide whether you are disqualified) and checks each row against a 28-fact compliance profile. It runs no language model, writes no answers, and is one person per account: free to try in the demo, $49 once for one tender, $199 a month for 5 active tenders or $499 a month for 15.",
   ],
   tableHeading: "A response platform for a team, next to a matrix for one tender.",
   vendorColumnHeading: "Loopio (as stated on loopio.com/pricing, 21 Dec 2026)",
@@ -41,7 +41,7 @@ const CONTENT: ComparePageContent = {
       aspect: "Price on its pricing page",
       vendor:
         'None published: "Let\'s Talk" (Foundations), "Request Pricing" (Enhanced, Enterprise), custom quote',
-      tendershred: "$49 one-time (one tender) · $499/month (up to 15 active tenders), USD",
+      tendershred: "$49 one-time (one tender) · $199/month (up to 5 active tenders) · $499/month (up to 15 active tenders), USD",
     },
     {
       aspect: "Who it is for",
@@ -134,7 +134,7 @@ const CONTENT: ComparePageContent = {
     },
     {
       lead: "You are one person and the price has to be knowable before a sales call.",
-      body: "$49 for one tender, $499 a month for up to 15, published in USD.",
+      body: "$49 for one tender, $199 a month for up to 5 active tenders, $499 a month for up to 15, published in USD.",
     },
   ],
   crossLinks: ["/compare/excel", "/compare/chatgpt"],

@@ -59,7 +59,7 @@ export const COMPARISONS: ComparisonLink[] = [
       "RFP response platform with a shared content library, generative AI and multi-step reviews.",
     seoTitle: "TenderShred vs Loopio",
     metaDescription:
-      "Loopio is an RFP response platform with a content library and generative AI; its pricing page publishes no price. TenderShred turns one tender into a compliance matrix with verbatim quotes, source locations and SHA-256 fingerprints: $49 for one tender, $499/month for 15 active tenders.",
+      "Loopio is an RFP response platform with a content library and generative AI; its pricing page publishes no price. TenderShred turns one tender into a compliance matrix with verbatim quotes, source locations and SHA-256 fingerprints: $49 for one tender, $199/month for 5 active tenders, $499/month for 15 active tenders.",
     crossLabel: "Compared with Loopio",
   },
   {
@@ -70,7 +70,7 @@ export const COMPARISONS: ComparisonLink[] = [
       "RFP response platform (formerly RFPIO) built around response projects, collaboration and AI-assisted answers.",
     seoTitle: "TenderShred vs Responsive",
     metaDescription:
-      'Responsive is an RFP response platform with an Emerging Edition "starting from $10,000", priced on contact sales. TenderShred turns one tender into a compliance matrix with verbatim quotes, source locations and SHA-256 fingerprints: $49 for one tender, $499/month for 15 active tenders.',
+      'Responsive is an RFP response platform with an Emerging Edition "starting from $10,000", priced on contact sales. TenderShred turns one tender into a compliance matrix with verbatim quotes, source locations and SHA-256 fingerprints: $49 for one tender, $199/month for 5 active tenders, $499/month for 15 active tenders.',
     crossLabel: "Compared with Responsive",
   },
   {
@@ -81,7 +81,7 @@ export const COMPARISONS: ComparisonLink[] = [
       "RFP response platform for regulated industries, with a knowledge base, private AI, SSO and SOC 2 Type II.",
     seoTitle: "TenderShred vs RocketDocs",
     metaDescription:
-      'RocketDocs publishes "Plans starting at $18,500/year" for RFP response teams in regulated industries, with private AI, SSO and SOC 2 Type II. TenderShred turns one tender into a compliance matrix with verbatim quotes and SHA-256 fingerprints: $49 for one tender, $499/month for 15 active tenders.',
+      'RocketDocs publishes "Plans starting at $18,500/year" for RFP response teams in regulated industries, with private AI, SSO and SOC 2 Type II. TenderShred turns one tender into a compliance matrix with verbatim quotes and SHA-256 fingerprints: $49 for one tender, $199/month for 5 active tenders, $499/month for 15 active tenders.',
     crossLabel: "Compared with RocketDocs",
   },
   {
@@ -92,7 +92,7 @@ export const COMPARISONS: ComparisonLink[] = [
       "Generative-AI proposal and grant writing platform: Qualify and Extract, Manage, Write, Research, Review.",
     seoTitle: "TenderShred vs AutogenAI",
     metaDescription:
-      'AutogenAI is an AI proposal and grant writing platform; its pricing page returns 404 and every route is "Book a Demo". TenderShred turns the tender into a compliance matrix with verbatim quotes, source locations and SHA-256 fingerprints: deterministic, no LLM, $49 for one tender.',
+      'AutogenAI is an AI proposal and grant writing platform; its pricing page returns 404 and every route is "Book a Demo". TenderShred turns the tender into a compliance matrix with verbatim quotes, source locations and SHA-256 fingerprints: deterministic, no LLM, $49 for one tender, $199/month for 5 active tenders.',
     crossLabel: "Compared with AutogenAI",
   },
   {
@@ -103,7 +103,7 @@ export const COMPARISONS: ComparisonLink[] = [
       "Tender discovery and alerts for UK and EU public procurement: daily alerts, AI searches, award data.",
     seoTitle: "TenderShred vs Tenderlake",
     metaDescription:
-      "Tenderlake Monitor finds UK and EU tenders and alerts you; from £325/month paid annually. TenderShred is what happens after the notice lands: a compliance matrix with verbatim quotes, source locations and SHA-256 fingerprints: $49 for one tender, $499/month for 15 active tenders.",
+      "Tenderlake Monitor finds UK and EU tenders and alerts you; from £325/month paid annually. TenderShred is what happens after the notice lands: a compliance matrix with verbatim quotes, source locations and SHA-256 fingerprints: $49 for one tender, $199/month for 5 active tenders, $499/month for 15 active tenders.",
     crossLabel: "Compared with Tenderlake",
   },
 ];

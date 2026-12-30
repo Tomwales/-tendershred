@@ -10,7 +10,7 @@ export const Route = createFileRoute("/terms")({
       path: "/terms",
       title: "Terms of service | TenderShred",
       description:
-        "The terms that govern a TenderShred account, the Single Tender Pack and the Bid Pro Workspace.",
+        "The terms that govern a TenderShred account and the Free, Single Tender Pack, Solo and Bid Pro Workspace plans.",
     }),
   component: TermsPage,
 });

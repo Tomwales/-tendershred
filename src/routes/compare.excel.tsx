@@ -283,9 +283,12 @@ function CompareExcelPage() {
         <p className="mt-4 max-w-3xl text-[14.5px] leading-relaxed text-body">
           When you want the matrix as a permanent record: a{" "}
           <strong className="font-mono text-ink">$49</strong> Single Tender Pack buys one tender
-          shred with the exports, and{" "}
-          <strong className="font-mono text-ink">$499 a month</strong> is the Bid Pro Workspace:
-          up to 15 active tenders, the evidence library and coverage scoring, one person per account.
+          shred with the exports,{" "}
+          <strong className="font-mono text-ink">$199 a month</strong> is Solo with up to 5 active
+          tenders, and{" "}
+          <strong className="font-mono text-ink">$499 a month</strong> is the Bid Pro Workspace with
+          up to 15 active tenders, the evidence library and coverage scoring. One person per
+          account.
         </p>
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <Link

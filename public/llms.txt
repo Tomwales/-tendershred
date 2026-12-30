@@ -24,16 +24,18 @@ TenderShred is a B2B SaaS tool for bid and tender managers at small and mid-size
 
 ## Pricing
 
-Both prices are in US dollars.
+All prices are in US dollars.
 
+- Free: 0 USD. The live demo and the sample export, with no account needed. Saved projects and full exports need a paid plan.
 - Single Tender Pack: 49 USD one-time. One tender credit: one shred, matrix, coverage and gap list, outline export. Credits never expire.
+- Solo: 199 USD per month. Up to 5 active tenders, evidence library and coverage scoring, executive summary, all exports.
 - Bid Pro Workspace: 499 USD per month. Up to 15 active tenders, evidence library and coverage scoring, executive summary, all exports.
 - Each account is a single-user workspace: one seat, no invitations, no shared workspace, no SSO.
 
 ## Pages
 
 - [TenderShred home and live demo](https://www.tendershred.com/): paste a tender or drop a PDF, DOCX or TXT file and get a filterable matrix with no signup, then download it as an Excel matrix, a Word response skeleton or a Markdown outline straight from the browser. Nothing is stored unless you save it to an account.
-- [Pricing](https://www.tendershred.com/pricing): the two tiers, the single-user workspace statement and the live checkout.
+- [Pricing](https://www.tendershred.com/pricing): the four plans (Free, Single Tender Pack, Solo and Bid Pro Workspace), the single-user workspace statement and the live checkout.
 - [A real tender, shredded](https://www.tendershred.com/examples/karu-lift-tender): the actual output for a real public tender, the 93-page advertisement document for a lift contract at Karatina University in Kenya, with the requirement count, dealbreaker count, estimated writing effort, the first 25 rows with verbatim quotes and source labels, and both SHA-256 fingerprints.
 - [Free tender compliance matrix template](https://www.tendershred.com/resources/compliance-matrix-template): a blank nine-column compliance matrix template (Ref, Requirement (verbatim), Category, Mandatory, Limit, Deadline, Owner, Evidence, Status) as a CSV and Excel download, free to copy into any bid.
 - [TenderShred compared with a general AI assistant](https://www.tendershred.com/compare/chatgpt): why a deterministic, fingerprinted matrix differs from a chat reply.

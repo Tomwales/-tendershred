@@ -6,7 +6,7 @@ TenderShred is sold by **TenderShred** and paid for through **Paddle**, our merc
 
 ## Cancelling your subscription
 
-You can cancel at any time — there is no minimum term and no cancellation fee.
+The Solo and Bid Pro Workspace plans are monthly subscriptions. You can cancel at any time — there is no minimum term and no cancellation fee. A Single Tender Pack is a one-time payment, not a subscription, so there is nothing to cancel.
 
 - Cancel from the billing option in your account, or through the link in your Paddle receipt.
 - Cancelling stops the next payment. Your account stays fully usable until the end of the month you have already paid for.
@@ -15,9 +15,11 @@ You can cancel at any time — there is no minimum term and no cancellation fee.
 
 ## Refunds
 
-**Your first month: 14 days, no questions asked.** If TenderShred is not right for you, email us within 14 days of your first payment and we will refund it in full. You do not need to give a reason, and you do not need to cancel first.
+**Your first month on a subscription (Solo or Bid Pro Workspace): 14 days, no questions asked.** If TenderShred is not right for you, email us within 14 days of your first payment and we will refund it in full. You do not need to give a reason, and you do not need to cancel first.
 
 After those 14 days, and for every later renewal, the month is not refundable. Cancel before the renewal date and you will not be charged again.
+
+**Single Tender Pack ($49 once).** If you have not used the credit, email us within 14 days of purchase and we will refund it in full. Once the credit has been spent on a project, the pack is not refundable.
 
 This sits alongside the rights below.
 
@@ -32,6 +34,7 @@ Whatever the policy above says, we will refund:
 ## What we do not refund
 
 - Months you have already used. If you did not use the service in a month, tell us before the renewal date rather than after.
+- A Single Tender Pack whose credit has already been spent on a project.
 - The current month, because you forgot to cancel before the renewal. Cancel first, then ask — we would rather fix it than argue about it.
 - Free or trial use, which costs nothing.
 

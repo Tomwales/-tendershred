@@ -64,6 +64,15 @@ export function readCreditPriceId(source: EnvSource = process.env): string | nul
   return value.length > 0 ? value : null;
 }
 
+/**
+ * The Solo monthly price. Optional: until the owner creates the $199 price in
+ * Paddle and sets the secret, the Solo checkout stays closed.
+ */
+export function readSoloPriceId(source: EnvSource = process.env): string | null {
+  const value = readValue(source, "PADDLE_SOLO_PRICE_ID");
+  return value.length > 0 ? value : null;
+}
+
 export function readPaddleConfig(source: EnvSource = process.env): PaddleConfigResult {
   const clientToken = readValue(source, "PADDLE_CLIENT_TOKEN");
   const priceId = readValue(source, "PADDLE_PRICE_ID");

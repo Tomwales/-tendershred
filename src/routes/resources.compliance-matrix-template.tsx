@@ -273,10 +273,12 @@ function ComplianceMatrixTemplatePage() {
             </Link>{" "}
             and press &quot;Shred Tender&quot;. When you want the matrix as a permanent
             record: a <strong className="font-mono text-ink">$49</strong> Single Tender
-            Pack buys one tender shred with the exports, and{" "}
+            Pack buys one tender shred with the exports,{" "}
+            <strong className="font-mono text-ink">$199 a month</strong> is Solo with up
+            to 5 active tenders, and{" "}
             <strong className="font-mono text-ink">$499 a month</strong> is the Bid Pro
-            Workspace: up to 15 active tenders, the evidence library and coverage
-            scoring, one person per account. Prices in USD, on the{" "}
+            Workspace with up to 15 active tenders, the evidence library and coverage
+            scoring. One person per account, prices in USD, on the{" "}
             <Link
               to="/pricing"
               className="font-medium text-brand underline underline-offset-4 transition hover:text-brand-hover"
