@@ -98,6 +98,33 @@ export function ExecSummary({
         <p className="px-4 py-8 text-center font-mono text-[12px] text-soft">
           No requirements yet: save a tender above to see its fit score and risk-ranked gaps.
         </p>
+      ) : !summary.hasEvidence ? (
+        <div className="p-4">
+          <div className="rounded-[2px] border border-hairline bg-paper p-4">
+            {audience === "owner" ? (
+              <>
+                <p className="text-[15px] font-medium text-ink">
+                  Add your company evidence to calculate coverage
+                </p>
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-soft">
+                  Coverage and the risk-ranked gap list appear once the evidence library has at
+                  least one item.
+                </p>
+                <Link
+                  to="/evidence"
+                  className="mt-3 inline-block font-mono text-[11px] uppercase tracking-[0.14em] text-brand underline decoration-brand underline-offset-4 transition hover:text-brand-hover"
+                >
+                  Open the evidence library
+                </Link>
+              </>
+            ) : (
+              <p className="text-[14px] leading-relaxed text-body">
+                Coverage is not calculated for this tender yet: the account holder has not added
+                any evidence items.
+              </p>
+            )}
+          </div>
+        </div>
       ) : (
         <div className="grid gap-3 p-4 sm:grid-cols-[minmax(0,190px)_minmax(0,1fr)]">
           <div className="rounded-[2px] border border-hairline bg-paper p-4">
@@ -170,7 +197,7 @@ export function ExecSummary({
         </div>
       )}
 
-      {summary.empty ? null : (
+      {summary.empty || !summary.hasEvidence ? null : (
         <div className="border-t border-hairline">
           <div className="flex items-center justify-between px-4 py-3 font-mono text-[10px] uppercase tracking-[0.18em] text-soft">
             <span>Risk-ranked mandatory gaps</span>

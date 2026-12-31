@@ -23,19 +23,25 @@ import { SourceViewer } from "~/components/source-viewer";
 import { estimateWritingEffort, formatWords } from "~/lib/parser/effort";
 import { sourceLabel } from "~/lib/parser/provenance";
 import type { PageSpan } from "~/lib/parser/provenance";
-import { CATEGORIES, OBLIGATIONS } from "~/lib/parser/types";
-import type { Category, Obligation } from "~/lib/parser/types";
+import {
+  activeFilterCount,
+  DEFAULT_MATRIX_FILTERS,
+  filterMatrixRows,
+} from "~/lib/matrix/filters";
+import type {
+  CategoryFilter,
+  MatrixFilterState,
+  ObligationFilter,
+  RequirementTypeFilter,
+} from "~/lib/matrix/filters";
+import { CATEGORIES, OBLIGATIONS, REQUIREMENT_TYPES } from "~/lib/parser/types";
+import type { Category } from "~/lib/parser/types";
 import type { ReviewCounts } from "~/lib/review/types";
 import {
   excludedMatchesFilter,
-  matchesReviewFilter,
   REVIEW_FILTERS,
   reviewProgress,
 } from "~/lib/review/ui";
-import type { ReviewFilter } from "~/lib/review/ui";
-
-type CategoryFilter = "All" | Category;
-type ObligationFilter = "All" | Obligation;
 
 /**
  * The review wiring the saved-project view passes in. Without it the panel is
@@ -108,10 +114,7 @@ export function MatrixPanel({
    */
   review?: ReviewControl;
 }) {
-  const [category, setCategory] = useState<CategoryFilter>("All");
-  const [obligation, setObligation] = useState<ObligationFilter>("All");
-  const [dealbreakersOnly, setDealbreakersOnly] = useState(false);
-  const [status, setStatus] = useState<ReviewFilter>("All");
+  const [filters, setFilters] = useState<MatrixFilterState>(DEFAULT_MATRIX_FILTERS);
   const [adding, setAdding] = useState(false);
   const [gatekeeperOpen, setGatekeeperOpen] = useState(true);
   const [expanded, setExpanded] = useState(false);
@@ -127,9 +130,11 @@ export function MatrixPanel({
   const excludedVisible = useMemo(
     () =>
       review
-        ? review.excluded.filter((row) => excludedMatchesFilter(row, status))
+        ? review.excluded.filter((row) =>
+            excludedMatchesFilter(row, filters.reviewStatus),
+          )
         : [],
-    [review, status],
+    [review, filters.reviewStatus],
   );
 
   const dealbreakers = useMemo(
@@ -155,26 +160,22 @@ export function MatrixPanel({
     return Array.from(byKind, ([kind, entries]) => ({ kind, entries }));
   }, [dealbreakers]);
 
-  const visible = useMemo(
-    () =>
-      rows.filter(
-        (row) =>
-          (category === "All" || row.category === category) &&
-          (obligation === "All" || row.obligation === obligation) &&
-          (!dealbreakersOnly || row.potentialDealbreaker === true) &&
-          matchesReviewFilter(row, status),
-      ),
-    [rows, category, obligation, dealbreakersOnly, status],
+  const visible = useMemo(() => filterMatrixRows(rows, filters), [rows, filters]);
+
+  const filterCount = activeFilterCount(filters);
+  const filtersActive = filterCount > 0;
+
+  const flaggedCount = useMemo(
+    () => rows.filter((row) => row.riskFlagged === true).length,
+    [rows],
+  );
+  const correctedCount = useMemo(
+    () => rows.filter((row) => row.corrected === true).length,
+    [rows],
   );
 
-  const filtersActive =
-    category !== "All" || obligation !== "All" || dealbreakersOnly || status !== "All";
-
   const resetFilters = useCallback(() => {
-    setCategory("All");
-    setObligation("All");
-    setDealbreakersOnly(false);
-    setStatus("All");
+    setFilters(DEFAULT_MATRIX_FILTERS);
   }, []);
 
   // A gatekeeper entry jumps to its row: clear any filter hiding it, then scroll.
@@ -186,10 +187,7 @@ export function MatrixPanel({
   }, [reveal]);
 
   function jumpToRow(key: string) {
-    setCategory("All");
-    setObligation("All");
-    setDealbreakersOnly(false);
-    setStatus("All");
+    setFilters(DEFAULT_MATRIX_FILTERS);
     setReveal(key);
   }
 
@@ -422,36 +420,98 @@ export function MatrixPanel({
           <FilterGroup
             label="Category"
             options={["All", ...CATEGORIES] as CategoryFilter[]}
-            value={category}
-            onChange={setCategory}
+            value={filters.category}
+            onChange={(category) =>
+              setFilters((current) => ({ ...current, category }))
+            }
           />
           <FilterGroup
             label="Obligation"
             options={["All", ...OBLIGATIONS] as ObligationFilter[]}
-            value={obligation}
-            onChange={setObligation}
+            value={filters.obligation}
+            onChange={(obligation) =>
+              setFilters((current) => ({ ...current, obligation }))
+            }
           />
+          <label className="flex flex-wrap items-center gap-2">
+            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-meta">
+              Requirement type
+            </span>
+            <select
+              value={filters.requirementType}
+              onChange={(event) =>
+                setFilters((current) => ({
+                  ...current,
+                  requirementType: event.target.value as RequirementTypeFilter,
+                }))
+              }
+              aria-label="Requirement type"
+              className="cursor-pointer rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[12.5px] font-medium leading-none text-body outline-none transition focus-visible:ring-2 focus-visible:ring-brand/40"
+            >
+              <option value="All">All types</option>
+              {REQUIREMENT_TYPES.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </label>
           {review ? (
             <FilterGroup
               label="Review status"
               options={[...REVIEW_FILTERS]}
-              value={status}
-              onChange={setStatus}
+              value={filters.reviewStatus}
+              onChange={(reviewStatus) =>
+                setFilters((current) => ({ ...current, reviewStatus }))
+              }
             />
           ) : null}
           <button
             type="button"
-            onClick={() => setDealbreakersOnly((on) => !on)}
-            aria-pressed={dealbreakersOnly}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12.5px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 ${
-              dealbreakersOnly
-                ? "border-tint-border bg-tint text-brand"
-                : "border-line bg-surface text-body hover:border-rule hover:text-heading"
-            }`}
+            onClick={() =>
+              setFilters((current) => ({
+                ...current,
+                risk: current.risk === "dealbreakers" ? "All" : "dealbreakers",
+              }))
+            }
+            aria-pressed={filters.risk === "dealbreakers"}
+            className={filterPillClass(filters.risk === "dealbreakers")}
           >
             <TriangleAlert aria-hidden className="h-3.5 w-3.5" />
             Potential dealbreakers only ({dealbreakers.length})
           </button>
+          {review ? (
+            <>
+              <button
+                type="button"
+                onClick={() =>
+                  setFilters((current) => ({
+                    ...current,
+                    risk: current.risk === "flagged" ? "All" : "flagged",
+                  }))
+                }
+                aria-pressed={filters.risk === "flagged"}
+                title="Rows a reviewer confirmed as a risk"
+                className={filterPillClass(filters.risk === "flagged")}
+              >
+                Risk-flagged ({flaggedCount})
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  setFilters((current) => ({
+                    ...current,
+                    correctedOnly: !current.correctedOnly,
+                  }))
+                }
+                aria-pressed={filters.correctedOnly}
+                title="Rows carrying a reviewer correction"
+                className={filterPillClass(filters.correctedOnly)}
+              >
+                Corrected rows ({correctedCount})
+              </button>
+            </>
+          ) : null}
           {review ? (
             <button
               type="button"
@@ -463,7 +523,9 @@ export function MatrixPanel({
             </button>
           ) : null}
           <span className="ml-auto font-mono text-[11px] tabular-nums text-meta">
-            {visible.length} shown
+            {filtersActive
+              ? `showing ${visible.length} of ${rows.length} · ${filterCount} active filter${filterCount === 1 ? "" : "s"}`
+              : `${rows.length} shown`}
           </span>
         </div>
 
@@ -543,6 +605,15 @@ export function MatrixPanel({
       ) : null}
     </div>
   );
+}
+
+/** A toggle pill in the filter row: red-tinted when active, quiet when not. */
+function filterPillClass(active: boolean): string {
+  return `inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12.5px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 ${
+    active
+      ? "border-tint-border bg-tint text-brand"
+      : "border-line bg-surface text-body hover:border-rule hover:text-heading"
+  }`;
 }
 
 function StatCell({ label, value }: { label: string; value: string }) {

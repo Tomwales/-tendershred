@@ -68,6 +68,8 @@ export interface ProjectDetail {
   corrections: Correction[];
   /** Accepted / rejected / unreviewed counts across the matrix. */
   review: ReviewCounts;
+  /** How many evidence items the account holds; 0 means coverage is not calculated. */
+  evidenceCount: number;
 }
 
 function readString(value: unknown): string {
@@ -94,6 +96,7 @@ function toDetail(
   project: Project,
   matrix: MatrixRefresh["matrix"],
   coverage: Record<string, MatchResult> = {},
+  evidenceCount = 0,
 ): ProjectDetail {
   return {
     id: project.id,
@@ -109,6 +112,7 @@ function toDetail(
     matrixFingerprint: fingerprintMatrix(matrix.rows),
     corrections: matrix.corrections,
     review: matrix.counts,
+    evidenceCount,
   };
 }
 
@@ -269,7 +273,7 @@ export const getProject = createServerFn({ method: "POST" })
     requirements.forEach((requirement, index) => {
       coverage[requirement.id] = results[index] as MatchResult;
     });
-    return { project: toDetail(project, matrix, coverage) };
+    return { project: toDetail(project, matrix, coverage, evidence.length) };
   });
 
 /**

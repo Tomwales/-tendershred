@@ -67,6 +67,8 @@ export interface MatrixRow {
   compliance?: RequirementCompliance;
   /** True when a reviewer's correction touched this row. */
   corrected?: boolean;
+  /** True when a reviewer confirmed this row as a risk. */
+  riskFlagged?: boolean;
   /** The parser's values for the fields a correction changed. */
   original?: RequirementOriginals | null;
   /** How the row came to exist, for rows a reviewer introduced. */

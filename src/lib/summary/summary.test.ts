@@ -5,6 +5,7 @@ import {
   COVERED_THRESHOLD,
   MANDATORY_WEIGHT,
   buildExecutiveSummary,
+  countsTowardGaps,
   coverageBand,
   deadlinePressure,
   wordLimitPressure,
@@ -178,5 +179,87 @@ describe("buildExecutiveSummary", () => {
 
   test("is deterministic", () => {
     expect(buildExecutiveSummary(requirements, coverage, NOW)).toEqual(summary);
+  });
+
+  test("assumes evidence exists unless the caller says otherwise", () => {
+    expect(summary.hasEvidence).toBe(true);
+  });
+});
+
+describe("countsTowardGaps", () => {
+  test("keeps the rows a supplier answers with company evidence", () => {
+    expect(countsTowardGaps({ requirementType: "narrative response" })).toBe(true);
+    expect(countsTowardGaps({ requirementType: "evidence response" })).toBe(true);
+    expect(countsTowardGaps({ requirementType: "supplier obligation" })).toBe(true);
+    expect(countsTowardGaps({ requirementType: "optional action" })).toBe(true);
+    expect(countsTowardGaps({ responseType: "narrative" })).toBe(true);
+    expect(countsTowardGaps({ responseType: "evidence" })).toBe(true);
+  });
+
+  test("drops rows that cannot be answered with company evidence", () => {
+    expect(countsTowardGaps({ requirementType: "submission instruction" })).toBe(false);
+    expect(countsTowardGaps({ requirementType: "buyer obligation" })).toBe(false);
+    expect(countsTowardGaps({ requirementType: "evaluation criterion" })).toBe(false);
+    expect(countsTowardGaps({ requirementType: "exemption" })).toBe(false);
+    expect(countsTowardGaps({ requirementType: "informational clause" })).toBe(false);
+    expect(countsTowardGaps({ responseType: "none" })).toBe(false);
+  });
+
+  test("decides on the type fields, never on the quote wording", () => {
+    // A narrative response about payment terms is still answerable.
+    expect(
+      countsTowardGaps({ requirementType: "narrative response", responseType: "narrative" }),
+    ).toBe(true);
+    // An untyped row counts, so older matrices keep their gap list.
+    expect(countsTowardGaps({})).toBe(true);
+  });
+});
+
+describe("buildExecutiveSummary gap exclusion", () => {
+  const requirements = [
+    requirement("1", { requirementType: "narrative response" }),
+    requirement("2", { requirementType: "submission instruction" }),
+    requirement("3", { requirementType: "buyer obligation" }),
+    requirement("4", { requirementType: "evaluation criterion" }),
+    requirement("5", { requirementType: "exemption" }),
+    requirement("6", { requirementType: "informational clause" }),
+    requirement("7", { requirementType: "supplier obligation", responseType: "none" }),
+    requirement("8", { requirementType: "evidence response", responseType: "evidence" }),
+  ];
+  const coverage: Record<string, MatchResult> = Object.fromEntries(
+    requirements.map((req) => [req.id, match(0)]),
+  );
+
+  test("the gap list keeps only rows company evidence can answer", () => {
+    const summary = buildExecutiveSummary(requirements, coverage, NOW);
+    expect(summary.gaps.map((gap) => gap.ref)).toEqual(["REQ-1", "REQ-8"]);
+  });
+
+  test("excluded rows still count in the matrix totals and bands", () => {
+    const summary = buildExecutiveSummary(requirements, coverage, NOW);
+    expect(summary.total).toBe(8);
+    expect(summary.counts.gap).toBe(8);
+    expect(summary.mandatoryCounts.gap).toBe(8);
+  });
+});
+
+describe("buildExecutiveSummary with no evidence", () => {
+  const requirements = [
+    requirement("1", { requirementType: "narrative response" }),
+    requirement("2", { requirementType: "supplier obligation" }),
+  ];
+  const summary = buildExecutiveSummary(
+    requirements,
+    { "1": match(0), "2": match(0) },
+    NOW,
+    {},
+    { hasEvidence: false },
+  );
+
+  test("flags that coverage is not calculated and lists no gaps", () => {
+    expect(summary.hasEvidence).toBe(false);
+    expect(summary.gaps).toEqual([]);
+    expect(summary.total).toBe(2);
+    expect(summary.empty).toBe(false);
   });
 });

@@ -80,6 +80,9 @@ function applyTo(row: StoredRequirement, correction: Correction | undefined): Ef
     reviewStatus,
     corrected: changed || reviewStatus !== "unreviewed" || correction.action !== "accept",
     original: changed ? before : null,
+    // A reviewer who confirmed the risk flag: the row stays "risk-flagged" for
+    // the matrix filter even when the parser had not flagged it itself.
+    riskFlagged: correction.action === "risk" && correction.potentialDealbreaker === true,
   };
   if (correction.note !== null && correction.note.trim().length > 0) {
     effective.reviewNote = correction.note;

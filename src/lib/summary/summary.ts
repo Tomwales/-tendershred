@@ -70,6 +70,39 @@ export interface SummaryRequirement {
   corrected?: boolean;
 }
 
+/**
+ * Requirement types that cannot be answered with company evidence: deadlines
+ * and submission instructions, buyer obligations, evaluation criteria,
+ * exemptions and informational clauses. They stay in the matrix, but they are
+ * never listed as coverage gaps.
+ */
+export const GAP_EXCLUDED_REQUIREMENT_TYPES: readonly RequirementType[] = [
+  "submission instruction",
+  "buyer obligation",
+  "evaluation criterion",
+  "exemption",
+  "informational clause",
+];
+
+/**
+ * Can this row be answered with company evidence? Decided on the row's
+ * requirementType / responseType, never on its quote text. A row the parser
+ * left untyped counts towards gaps, so older matrices keep their gap list.
+ */
+export function countsTowardGaps(row: {
+  requirementType?: RequirementType;
+  responseType?: ResponseType;
+}): boolean {
+  if (row.responseType === "none") return false;
+  if (
+    row.requirementType !== undefined &&
+    GAP_EXCLUDED_REQUIREMENT_TYPES.includes(row.requirementType)
+  ) {
+    return false;
+  }
+  return true;
+}
+
 export type CoverageBand = "covered" | "partial" | "gap";
 
 export function coverageBand(score: number): CoverageBand {
@@ -194,8 +227,19 @@ export interface ExecutiveSummary {
   hasCompliance: boolean;
   /** Risk-ranked mandatory gaps: uncovered first, then pressure. */
   gaps: GapItem[];
+  /**
+   * False when the account has no evidence items at all: coverage is not
+   * calculated, so the fit score and the gap list must not be shown.
+   */
+  hasEvidence: boolean;
   /** True when the project has no requirements yet. */
   empty: boolean;
+}
+
+/** Caller-supplied facts the summary cannot read from the rows. */
+export interface SummaryOptions {
+  /** Defaults to true: coverage is calculated unless the caller says otherwise. */
+  hasEvidence?: boolean;
 }
 
 const EMPTY_MATCH: MatchResult = {
@@ -221,7 +265,9 @@ export function buildExecutiveSummary(
   coverage: Record<string, MatchResult>,
   now: Date = new Date(),
   compliance: Record<string, RequirementCompliance> = {},
+  options: SummaryOptions = {},
 ): ExecutiveSummary {
+  const hasEvidence = options.hasEvidence ?? true;
   const counts = emptyCounts();
   const mandatoryCounts = emptyCounts();
   let weightTotal = 0;
@@ -245,6 +291,9 @@ export function buildExecutiveSummary(
     if (requirement.obligation !== "Mandatory") return;
     mandatoryCounts[band] += 1;
     if (band === "covered") return;
+    // With no evidence library there is nothing to rank: no gap list at all.
+    // Rows that cannot be answered with company evidence are never gaps.
+    if (!hasEvidence || !countsTowardGaps(requirement)) return;
 
     const deadline = deadlinePressure(
       requirement.deadlineIso,
@@ -303,6 +352,7 @@ export function buildExecutiveSummary(
     compliance: countVerdicts(compliance),
     hasCompliance: Object.keys(compliance).length > 0,
     gaps: candidates.map((candidate) => candidate.item),
+    hasEvidence,
     empty: requirements.length === 0,
   };
 }

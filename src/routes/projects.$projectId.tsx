@@ -72,6 +72,8 @@ function toSavedRow(
     triggers: req.triggers ?? [],
     deadline: req.deadlineIso ?? req.deadlineRaw ?? null,
     deadlineTitle: req.deadlineRaw ?? null,
+    // No evidence item to score against means no coverage column at all,
+    // rather than a row of 0% figures.
     coverage: match
       ? {
           score: match.score,
@@ -79,9 +81,10 @@ function toSavedRow(
           evidenceType: match.evidenceType,
           matchedTerms: match.matchedTerms,
         }
-      : { score: 0, evidenceTitle: null },
+      : undefined,
     compliance: verdict,
     corrected: req.corrected === true,
+    riskFlagged: req.riskFlagged === true,
     original: req.original ?? null,
     introducedBy: req.introducedBy ?? null,
     splitFrom: req.splitFrom ?? null,
@@ -371,12 +374,20 @@ function ProjectPage() {
     (r) => r.obligation === "Mandatory",
   ).length;
 
+  // With no evidence items there is nothing to score against: the coverage
+  // column and the fit score stay off the page.
+  const hasEvidence = (project?.evidenceCount ?? 0) > 0;
+
   const savedRows = useMemo<MatrixRow[]>(
     () =>
       (project?.requirements ?? []).map((req) =>
-        toSavedRow(req, project?.coverage?.[req.id], compliance[req.id]),
+        toSavedRow(
+          req,
+          hasEvidence ? project?.coverage?.[req.id] : undefined,
+          compliance[req.id],
+        ),
       ),
-    [project, compliance],
+    [project, compliance, hasEvidence],
   );
 
   // Rejected and merged-away rows keep their quotes; the table shows them in
@@ -445,17 +456,18 @@ function ProjectPage() {
             ? (req.deadline.iso ?? req.deadline.raw)
             : null,
           deadlineTitle: req.deadline?.raw ?? null,
-          coverage: match
-            ? {
-                score: match.score,
-                evidenceTitle: match.evidenceTitle,
-                evidenceType: match.evidenceType,
-                matchedTerms: match.matchedTerms,
-              }
-            : { score: 0, evidenceTitle: null },
+          coverage:
+            hasEvidence && match
+              ? {
+                  score: match.score,
+                  evidenceTitle: match.evidenceTitle,
+                  evidenceType: match.evidenceType,
+                  matchedTerms: match.matchedTerms,
+                }
+              : undefined,
         };
       }),
-    [preview, previewCoverage],
+    [preview, previewCoverage, hasEvidence],
   );
 
   // An archived tender opens read-only: opening it never reopens it.
