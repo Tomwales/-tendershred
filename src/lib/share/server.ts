@@ -77,6 +77,7 @@ async function loadSharedBundle(token: string) {
     coverage,
     new Date(),
     compliance,
+    { hasEvidence: evidence.length > 0 },
   );
 
   return {

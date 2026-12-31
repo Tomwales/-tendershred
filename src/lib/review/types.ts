@@ -123,6 +123,8 @@ export interface EffectiveRequirement extends StoredRequirement {
   reviewStatus: ReviewStatus;
   /** True when a reviewer's correction touched this row (fields, review state or existence). */
   corrected?: boolean;
+  /** True when a reviewer confirmed this row as a risk (a `risk` correction). */
+  riskFlagged?: boolean;
   /** The parser's values for the fields a correction changed; null when nothing changed. */
   original?: RequirementOriginals | null;
   /** How the row came to exist, for rows a reviewer introduced. */

@@ -359,6 +359,47 @@ export function reviewProgress(counts: ReviewCounts): ReviewProgress {
   };
 }
 
+export interface ReviewCompletion {
+  /** Rows still in the matrix that a reviewer accepted or reclassified. */
+  accepted: number;
+  /** Rows in the matrix a reviewer has not ruled on yet. */
+  unreviewed: number;
+  /** Rows a reviewer rejected (they sit in the excluded list). */
+  rejected: number;
+  /** Rows still in the matrix: not rejected, not merged away. */
+  active: number;
+  /** Accepted plus reclassified, as a share of active rows (0-100, rounded). */
+  reviewedPct: number;
+}
+
+/**
+ * Accepted / rejected / unreviewed counts read straight off the rows' own
+ * `reviewStatus`, ignoring merged-away rows. Reclassified rows count as
+ * reviewed, since a reviewer made a call on them.
+ */
+export function reviewCompletion(
+  rows: ReadonlyArray<Pick<ReviewableRow, "reviewStatus" | "mergedInto">>,
+): ReviewCompletion {
+  let accepted = 0;
+  let unreviewed = 0;
+  let rejected = 0;
+  let active = 0;
+  for (const row of rows) {
+    const merged = typeof row.mergedInto === "string" && row.mergedInto.length > 0;
+    if (merged) continue;
+    const status = statusOf(row);
+    if (status === "rejected") {
+      rejected += 1;
+      continue;
+    }
+    active += 1;
+    if (status === "accepted" || status === "reclassified") accepted += 1;
+    else unreviewed += 1;
+  }
+  const reviewedPct = active > 0 ? Math.round((accepted / active) * 100) : 0;
+  return { accepted, unreviewed, rejected, active, reviewedPct };
+}
+
 /* ------------------------------------------------------------------ */
 /* What the parser originally said, and the corrected marker           */
 /* ------------------------------------------------------------------ */

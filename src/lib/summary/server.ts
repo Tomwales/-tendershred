@@ -103,6 +103,7 @@ export const getProjectSummary = createServerFn({ method: "POST" })
           bundle.coverage,
           new Date(),
           bundle.compliance,
+          { hasEvidence: bundle.evidence.length > 0 },
         ),
         compliance: bundle.compliance,
         today: bundle.today,
