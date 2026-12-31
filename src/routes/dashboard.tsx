@@ -355,9 +355,21 @@ function DashboardPage() {
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <p className="inline-flex items-center gap-2 rounded-[2px] border border-ink px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-body">
               <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
-              active tenders:{" "}
-              <span className="text-brand">{activeCount === null ? "…" : activeCount}</span> of{" "}
-              <span>{billing === null ? "…" : activeLimit}</span>
+              {billing === null ? (
+                <>
+                  active tenders: <span className="text-brand">…</span>
+                </>
+              ) : activeLimit === 0 ? (
+                <>
+                  active tenders: <span className="text-brand">none</span> on the Free plan
+                </>
+              ) : (
+                <>
+                  active tenders:{" "}
+                  <span className="text-brand">{activeCount === null ? "…" : activeCount}</span> of{" "}
+                  <span>{activeLimit}</span>
+                </>
+              )}
               <Link
                 to="/pricing"
                 className="ml-1 normal-case tracking-normal text-soft underline decoration-rule underline-offset-4 transition hover:text-ink"
@@ -365,9 +377,11 @@ function DashboardPage() {
                 plans
               </Link>
             </p>
-            <p className="basis-full font-mono text-[10px] uppercase tracking-[0.14em] text-soft">
-              Archiving a project frees a slot; reopening an archived project needs a free slot.
-            </p>
+            {billing !== null && activeLimit === 0 ? null : (
+              <p className="basis-full font-mono text-[10px] uppercase tracking-[0.14em] text-soft">
+                Archiving a project frees a slot; reopening an archived project needs a free slot.
+              </p>
+            )}
             {billing === null ? null : billing.active ? (
               <p className="inline-flex items-center gap-2 rounded-full border border-brand bg-tint px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-brand">
                 <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand" />
