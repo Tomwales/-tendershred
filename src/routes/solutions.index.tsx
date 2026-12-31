@@ -3,10 +3,14 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "~/components/site-footer";
 import { SiteHeader } from "~/components/site-header";
 import { renderInline } from "~/components/solution-page";
+import { karuFigureStrings } from "~/lib/examples/karu-figures";
+import { getKaruLiftProof } from "~/lib/examples/karu-lift";
 import { breadcrumbJsonLd, seoHead } from "~/lib/seo";
-import { SOLUTIONS, SOLUTIONS_HUB } from "~/lib/solutions";
+import { SOLUTIONS_HUB, solutionPages } from "~/lib/solutions";
 
 export const Route = createFileRoute("/solutions/")({
+  // The worked-example figures on the cards come from the parse.
+  loader: async () => karuFigureStrings(await getKaruLiftProof()),
   head: () =>
     seoHead({
       path: SOLUTIONS_HUB.path,
@@ -19,6 +23,7 @@ export const Route = createFileRoute("/solutions/")({
 });
 
 function SolutionsHubPage() {
+  const pages = solutionPages(Route.useLoaderData());
   const heading = SOLUTIONS_HUB.h1.trim().endsWith(".")
     ? SOLUTIONS_HUB.h1.trim().slice(0, -1)
     : SOLUTIONS_HUB.h1.trim();
@@ -42,7 +47,7 @@ function SolutionsHubPage() {
         </section>
 
         <section className="mt-12 grid gap-4 md:grid-cols-2">
-          {SOLUTIONS.map((page) => (
+          {pages.map((page) => (
             <Link
               key={page.slug}
               to={page.path}

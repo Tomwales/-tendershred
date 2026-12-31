@@ -4,6 +4,8 @@
  * the same labels and paths.
  */
 
+import { fillKaruTokens } from "~/lib/examples/karu-figures";
+
 export interface SolutionSection {
   /** Mono uppercase eyebrow label, e.g. "The week you actually have". */
   label: string;
@@ -74,7 +76,7 @@ export const SOLUTIONS: SolutionPage[] = [
         label: "What you get per tender",
         heading: "The first pass, done before you open a blank page.",
         bullets: [
-          "Every requirement extracted with its verbatim quote, category, mandatory or desirable, word limit and deadline.",
+          "Each extracted requirement with its verbatim quote, category, mandatory or desirable, word limit and deadline.",
           "A source location on every row (`Page 12 · Sec 2.3 (Line 45)`) plus a split-screen viewer that scrolls the original text to the sentence.",
           "A dealbreaker count with a named reason, the trigger phrases found in the quote, a Potential-dealbreakers-only filter and a Bid / No-Bid Gatekeeper card grouped by kind.",
           "An estimated writing effort: stated word limits summed, plus roughly 250 words per open-ended mandatory row, labelled as an estimate.",
@@ -108,9 +110,9 @@ export const SOLUTIONS: SolutionPage[] = [
     eyebrow: "Solutions // public-sector health",
     seoTitle: "TenderShred for public-sector health tenders",
     metaDescription:
-      "Turn a health-sector ITT into a compliance matrix with verbatim quotes, page-level sources, a dealbreaker count and verdicts against your insurance, certification and policy facts, deterministically, no LLM.",
+      "Turn a health-sector ITT into a compliance matrix with verbatim quotes, page-level sources, a dealbreaker count and verdicts against your insurance, certification and policy facts, deterministically.",
     h1: "Health tenders hide the disqualifiers in the insurance schedule. Find them on page one, not at submission.",
-    lede: "A public-sector health ITT asks a lot of a small supplier: insurance levels, certifications, policies, references, and a hard submission deadline buried in prose. TenderShred pulls every requirement out with its own words and tells you which ones are dealbreakers, then checks them against the facts you recorded.",
+    lede: "A public-sector health ITT asks a lot of a small supplier: insurance levels, certifications, policies, references, and a hard submission deadline buried in prose. TenderShred pulls the requirements out with their own words and tells you which ones are dealbreakers, then checks them against the facts you recorded.",
     sections: [
       {
         label: "What lands on your desk",
@@ -120,18 +122,18 @@ export const SOLUTIONS: SolutionPage[] = [
       {
         label: "Potential dealbreakers",
         heading: "A named reason for every disqualifier.",
-        body: "Every requirement is checked against the dealbreaker rules: a certification or standard, an insurance or turnover minimum, a years-of-experience or pass/fail phrase, a hard submission deadline. When one fires, the row carries the flag, the named reason and the trigger phrase with its exact offsets. The matrix shows the dealbreaker count, a Potential-dealbreakers-only filter, and a Bid / No-Bid Gatekeeper card that groups the disqualifiers by kind, so a no-bid decision is made on the evidence, not a hunch.",
+        body: "Each extracted requirement is checked against the dealbreaker rules: a certification or standard, an insurance or turnover minimum, a years-of-experience or pass/fail phrase, a hard submission deadline. When one fires, the row carries the flag, the named reason and the trigger phrase with its exact offsets. The matrix shows the dealbreaker count, a Potential-dealbreakers-only filter, and a Bid / No-Bid Gatekeeper card that groups the disqualifiers by kind, so a no-bid decision is made on the evidence, not a hunch.",
       },
       {
         label: "Your compliance profile",
         heading: "The facts a health tender checks, recorded once.",
-        body: "Your profile holds 28 fixed facts (value, reference, issue date, expiry, and the certificate document itself), and the ones health tenders lean on are in there: public liability, employers' liability and professional indemnity insurance; ISO 9001, ISO 14001 and ISO 27001; health and safety, data protection and safeguarding policies; annual turnover and years trading. Every requirement then carries a verdict on the matrix (Met, Expiring soon, Expired, Not met or Needs answer), and an expiring fact raises an alert on your dashboard before it becomes a lost bid.",
+        body: "Your profile holds 28 fixed facts (value, reference, issue date, expiry, and the certificate document itself), and the ones health tenders lean on are in there: public liability, employers' liability and professional indemnity insurance; ISO 9001, ISO 14001 and ISO 27001; health and safety, data protection and safeguarding policies; annual turnover and years trading. Each requirement row then carries a verdict on the matrix (Met, Expiring soon, Expired, Not met or Needs answer), and an expiring fact raises an alert on your dashboard before it becomes a lost bid.",
         note: "No fact is ever inferred: a \u201cMet\u201d means the account holder recorded that fact, with that reference and that expiry. TenderShred does not verify certificates with the issuer.",
       },
       {
         label: "Proof",
         heading: "Check it against a real document.",
-        body: "The worked example is a 93-page public advertisement tender shredded live: 563 requirements, 13 potential dealbreakers, both SHA-256 fingerprints printed so you can re-upload the same PDF in the demo and compare. Every number on that page is computed when the page loads. [See the worked example](/examples/karu-lift-tender).",
+        body: "The worked example is a {{pages}}-page public advertisement tender shredded live: {{requirements}} requirements, {{dealbreakers}} potential dealbreakers, both SHA-256 fingerprints printed so you can re-upload the same PDF in the demo and compare. Every number on that page is computed when the page loads. [See the worked example](/examples/karu-lift-tender).",
       },
     ],
     limitsHeading: "What it is not",
@@ -145,7 +147,7 @@ export const SOLUTIONS: SolutionPage[] = [
     seoTitle: "TenderShred for local government tenders",
     metaDescription:
       "Shred a council ITT into a sourced compliance matrix: verbatim quotes, section and page references, dealbreaker flags, writing effort and verdicts against your policy and insurance facts.",
-    h1: "Council tenders ask for a lot in prose. Get every requirement out of the paragraph and onto one row.",
+    h1: "Council tenders ask for a lot in prose. Get each requirement out of the paragraph and onto one row.",
     lede: "Local government tenders are long, wordy and heavy on policy (modern slavery, equality, anti-bribery, health and safety), and the scoring often hides in the detail. TenderShred reads the document as text, deterministically, and returns the matrix with a source for every row.",
     sections: [
       {
@@ -181,7 +183,7 @@ export const SOLUTIONS: SolutionPage[] = [
     metaDescription:
       "Turn a construction or facilities tender into a sourced compliance matrix: insurance and certification requirements flagged as dealbreakers, expiry verdicts against your compliance profile, and Excel, Word and Markdown exports.",
     h1: "The certificate that expires mid-bid is the requirement you needed on one row.",
-    lede: "Construction and facilities tenders turn on insurances, certifications and policies with dates on them, and on a hard deadline. TenderShred extracts every requirement with its verbatim quote and source, flags the dealbreakers, and checks each row against the facts and expiry dates you recorded.",
+    lede: "Construction and facilities tenders turn on insurances, certifications and policies with dates on them, and on a hard deadline. TenderShred extracts each requirement with its verbatim quote and source, flags the dealbreakers, and checks each row against the facts and expiry dates you recorded.",
     sections: [
       {
         label: "The requirements that decide it",
@@ -191,7 +193,7 @@ export const SOLUTIONS: SolutionPage[] = [
       {
         label: "Expiry, watched",
         heading: "Expired is not a note in a separate tab.",
-        body: "Your compliance profile holds the insurance and policy facts with issue and expiry dates and the certificate document attached. Every requirement gets a verdict (Met, Expiring soon, Expired, Not met, Needs answer) on the matrix, in the export appendix, and as an expiry alert on the dashboard. If public liability lapses before the submission date, the row that needs it says so. No fact is ever inferred, and TenderShred does not verify certificates with the issuer; a \u201cMet\u201d means the account holder recorded that fact, with that reference and that expiry.",
+        body: "Your compliance profile holds the insurance and policy facts with issue and expiry dates and the certificate document attached. Each requirement row gets a verdict (Met, Expiring soon, Expired, Not met, Needs answer) on the matrix, in the export appendix, and as an expiry alert on the dashboard. If public liability lapses before the submission date, the row that needs it says so. No fact is ever inferred, and TenderShred does not verify certificates with the issuer; a \u201cMet\u201d means the account holder recorded that fact, with that reference and that expiry.",
       },
       {
         label: "Effort and gatekeeping",
@@ -221,12 +223,12 @@ export const SOLUTIONS: SolutionPage[] = [
       {
         label: "The requirement behind the schedule",
         heading: "Every \u201cshall\u201d gets a row and a page number.",
-        body: "Paste the ITT or upload the PDF, DOCX or TXT. Every requirement comes out with its verbatim quote, category, mandatory or desirable flag, word limit where one is stated and the deadline phrase as written, with the section heading, section number, line and PDF page. Click any row and the source pane opens beside it, scrolled to the sentence, highlighted. The same text always produces the same matrix, and both SHA-256 fingerprints are printed on the project view and in the export header.",
+        body: "Paste the ITT or upload the PDF, DOCX or TXT. Each extracted requirement comes out with its verbatim quote, category, mandatory or desirable flag, word limit where one is stated and the deadline phrase as written, with the section heading, section number, line and PDF page. Click any row and the source pane opens beside it, scrolled to the sentence, highlighted. The same text always produces the same matrix, and both SHA-256 fingerprints are printed on the project view and in the export header.",
       },
       {
         label: "The facts that decide IT bids",
         heading: "ISO 27001, Cyber Essentials, SOC 2, with dates.",
-        body: "Your compliance profile records the facts IT tenders keep testing: ISO 27001, ISO 9001 and ISO 14001, Cyber Essentials, SOC 2, cyber liability insurance, data protection / GDPR policy, information security policy, business continuity plan, ICO registration, annual turnover and client references, each with a value, reference, issue date, expiry and the certificate document. Every requirement then carries a verdict: Met, Expiring soon, Expired, Not met or Needs answer. An expiring certification raises a dashboard alert before the deadline does the damage.",
+        body: "Your compliance profile records the facts IT tenders keep testing: ISO 27001, ISO 9001 and ISO 14001, Cyber Essentials, SOC 2, cyber liability insurance, data protection / GDPR policy, information security policy, business continuity plan, ICO registration, annual turnover and client references, each with a value, reference, issue date, expiry and the certificate document. Each requirement row then carries a verdict: Met, Expiring soon, Expired, Not met or Needs answer. An expiring certification raises a dashboard alert before the deadline does the damage.",
       },
       {
         label: "Evidence and gaps",
@@ -249,19 +251,19 @@ export const SOLUTIONS: SolutionPage[] = [
     eyebrow: "Solutions // education",
     seoTitle: "TenderShred for education tenders",
     metaDescription:
-      "Shred a university, college or school tender into a sourced compliance matrix: 563 requirements on a real 93-page university tender, every one quoted, located and scored against your compliance facts.",
-    h1: "A 93-page university tender, shredded into 563 rows you can check.",
+      "Shred a university, college or school tender into a sourced compliance matrix: {{requirements}} requirements on a real {{pages}}-page university tender, each quoted, located and scored against your compliance facts.",
+    h1: "A {{pages}}-page university tender, shredded into {{requirements}} rows you can check.",
     lede: "Education tenders are long, formal and procedural: safeguarding, data protection, policies, insurances, references and a deadline that is a date in a calendar you did not set. TenderShred turns the document into a sourced compliance matrix, and the worked example on this site is a real university tender, parsed when the page loads.",
     sections: [
       {
         label: "The worked example",
-        heading: "A real 93-page university tender, not a mock-up.",
-        body: "TenderShred parsed a 93-page public advertisement tender and found 563 requirements and 13 potential dealbreakers. Every row carries its verbatim quote, section, line and PDF page; both SHA-256 fingerprints are printed so you can re-upload the same PDF in the demo and compare. The example page shows the first 25 rows, derived at request time from the stored source text. [See the worked example](/examples/karu-lift-tender).",
+        heading: "A real {{pages}}-page university tender, not a mock-up.",
+        body: "TenderShred parsed a {{pages}}-page public advertisement tender and found {{requirements}} requirements and {{dealbreakers}} potential dealbreakers. Every row carries its verbatim quote, section, line and PDF page; both SHA-256 fingerprints are printed so you can re-upload the same PDF in the demo and compare. The example page shows the first 25 rows, derived at request time from the stored source text. [See the worked example](/examples/karu-lift-tender).",
       },
       {
         label: "What education tenders ask for",
         heading: "Safeguarding, policies, insurance, references.",
-        body: "The 28-fact compliance profile covers the facts education tenders keep testing: safeguarding policy, data protection / GDPR policy, health and safety policy, equality and diversity policy, anti-bribery policy, public and employers' liability insurance, ISO 9001, ICO registration, company registration, annual turnover, audited accounts, client references and case studies. Record each once with a value, reference, issue date, expiry and the certificate document; every requirement then gets a verdict (Met, Expiring soon, Expired, Not met or Needs answer) on the matrix and in the export appendix, with expiry alerts on the dashboard.",
+        body: "The 28-fact compliance profile covers the facts education tenders keep testing: safeguarding policy, data protection / GDPR policy, health and safety policy, equality and diversity policy, anti-bribery policy, public and employers' liability insurance, ISO 9001, ICO registration, company registration, annual turnover, audited accounts, client references and case studies. Record each once with a value, reference, issue date, expiry and the certificate document; each requirement row then gets a verdict (Met, Expiring soon, Expired, Not met or Needs answer) on the matrix and in the export appendix, with expiry alerts on the dashboard.",
       },
       {
         label: "Sourcing and checking",
@@ -279,8 +281,18 @@ export const SOLUTIONS: SolutionPage[] = [
   },
 ];
 
-export function solutionBySlug(slug: string): SolutionPage {
+/** The worked-example figures filled into any `{{token}}` a page carries. */
+export function solutionPages(
+  strings?: Record<string, string>,
+): SolutionPage[] {
+  return strings ? fillKaruTokens(SOLUTIONS, strings) : SOLUTIONS;
+}
+
+export function solutionBySlug(
+  slug: string,
+  strings?: Record<string, string>,
+): SolutionPage {
   const found = SOLUTIONS.find((page) => page.slug === slug);
   if (!found) throw new Error(`Unknown solution page: ${slug}`);
-  return found;
+  return strings ? fillKaruTokens(found, strings) : found;
 }

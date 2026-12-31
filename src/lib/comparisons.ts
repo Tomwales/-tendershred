@@ -37,7 +37,7 @@ export const COMPARISONS: ComparisonLink[] = [
       "A general AI assistant: good at drafting and explaining, with no record of where a requirement came from.",
     seoTitle: "TenderShred vs a general AI assistant",
     metaDescription:
-      "A chat reply cannot be checked line by line. TenderShred extracts every requirement with its verbatim quote, section and page, and prints SHA-256 fingerprints so a buyer can verify the matrix.",
+      "A chat reply cannot be checked line by line. TenderShred pulls out each requirement with its verbatim quote, section and page, and prints SHA-256 fingerprints so a buyer can verify the matrix.",
     crossLabel: "Compared with a chatbot",
   },
   {
@@ -92,7 +92,7 @@ export const COMPARISONS: ComparisonLink[] = [
       "Generative-AI proposal and grant writing platform: Qualify and Extract, Manage, Write, Research, Review.",
     seoTitle: "TenderShred vs AutogenAI",
     metaDescription:
-      'AutogenAI is an AI proposal and grant writing platform; its pricing page returns 404 and every route is "Book a Demo". TenderShred turns the tender into a compliance matrix with verbatim quotes, source locations and SHA-256 fingerprints: deterministic, no LLM, $49 for one tender, $199/month for 5 active tenders.',
+      'AutogenAI is an AI proposal and grant writing platform; its pricing page returns 404 and every route is "Book a Demo". TenderShred turns the tender into a compliance matrix with verbatim quotes, source locations and SHA-256 fingerprints: deterministic code, $49 for one tender, $199/month for 5 active tenders.',
     crossLabel: "Compared with AutogenAI",
   },
   {

@@ -3,13 +3,17 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { SiteFooter } from "~/components/site-footer";
 import { SiteHeader } from "~/components/site-header";
 import { allPosts, formatPostDate, postPath } from "~/lib/blog";
+import { karuFigureStrings } from "~/lib/examples/karu-figures";
+import { getKaruLiftProof } from "~/lib/examples/karu-lift";
 import { blogJsonLd, breadcrumbTrailJsonLd, seoHead } from "~/lib/seo";
 
 const PAGE_TITLE = "The TenderShred blog";
 const PAGE_DESCRIPTION =
-  "Practical guides to tender compliance matrices and bid management: what goes in a matrix, how to build one by hand, the five compliance verdicts, and a worked row from a real 93-page tender. Free template included.";
+  "Practical guides to tender compliance matrices and bid management: what goes in a matrix, how to build one by hand, the five compliance verdicts, and a worked row from a real tender. Free template included.";
 
 export const Route = createFileRoute("/blog/")({
+  // The worked-example page count comes from the parse of the stored tender.
+  loader: async () => karuFigureStrings(await getKaruLiftProof()),
   head: () => {
     const featured = allPosts()[0];
     return seoHead({
@@ -38,6 +42,7 @@ export const Route = createFileRoute("/blog/")({
 
 function BlogIndexPage() {
   const posts = allPosts();
+  const figures = Route.useLoaderData();
 
   return (
     <div className="min-h-dvh bg-paper text-ink selection:bg-brand/20">
@@ -118,8 +123,8 @@ function BlogIndexPage() {
           </h2>
           <p className="mt-4 max-w-3xl text-[14.5px] leading-relaxed text-body">
             Every post links to a page that shows the work: the live demo, the
-            worked example on a real 93-page tender, the comparisons, and the
-            pricing.
+            worked example on a real {figures.pages}-page tender, the comparisons,
+            and the pricing.
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <Link to="/" className="btn btn-primary btn-md">

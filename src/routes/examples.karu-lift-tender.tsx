@@ -32,7 +32,7 @@ export const Route = createFileRoute("/examples/karu-lift-tender")({
     const lead =
       typeof loaderData?.requirements === "number"
         ? `A real tender, shredded: ${loaderData.requirements} requirements with verbatim quotes and SHA-256 fingerprints`
-        : "A real tender, shredded: every requirement with verbatim quotes and SHA-256 fingerprints";
+        : "A real tender, shredded: requirements with verbatim quotes and SHA-256 fingerprints";
     return seoHead({
       path: KARU_LIFT_PATH,
       title: `${lead} | TenderShred`,
@@ -70,7 +70,10 @@ function KaruLiftExamplePage() {
           <h1 className="mt-4 text-balance text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl">
             A real tender, shredded.
           </h1>
-          <p className="mt-5 text-[16px] leading-relaxed text-strong">
+          <p className="mt-5 inline-block rounded-[2px] border border-ink px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-soft">
+            Historical example · a real 2021 tender shown as a worked example
+          </p>
+          <p className="mt-4 text-[16px] leading-relaxed text-strong">
             This is TenderShred&apos;s output on a real public tender: the{" "}
             {example.pages}-page advertisement document for Tender No.
             KarU/OT/003/2021-2022, Karatina University (Kenya): the supply,

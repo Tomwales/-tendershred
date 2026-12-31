@@ -42,9 +42,9 @@ export const Route = createFileRoute("/")({
   head: () =>
     seoHead({
       path: "/",
-      title: "TenderShred: turn tender text into a compliance matrix",
+      title: "TenderShred: turn long tenders into a sourced compliance review",
       description:
-        "Paste a tender or drop a PDF and get a compliance matrix in seconds: every requirement with its verbatim quote, section, line and PDF page, dealbreaker flags, writing effort and a coverage score. No signup for the demo.",
+        "Paste a tender or drop a PDF and get a sourced compliance matrix in seconds: each extracted requirement with its verbatim quote, section, line and PDF page, dealbreaker flags, writing effort and a coverage score. No signup for the demo.",
       og: true,
       jsonLd: [HOME_JSON_LD],
     }),
@@ -74,7 +74,7 @@ const TRUST_CLAIMS = [
   {
     icon: Quote,
     title: "Verbatim quotes",
-    body: "Every requirement keeps its quote word for word, with the section and line it came from.",
+    body: "Each extracted requirement keeps its quote word for word, with the section and line it came from.",
   },
   {
     icon: BadgeCheck,
@@ -456,15 +456,23 @@ function Home() {
           <div className="max-w-4xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[12.5px] font-medium text-body shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
               <span aria-hidden="true" className="h-2 w-2 rounded-full bg-emerald-500" />
-              Deterministic Engine · Zero LLM Calls · Same Input, Same Matrix
+              Deterministic engine · Same input, same matrix
             </p>
             <h1 className="mt-6 text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-heading sm:text-5xl lg:text-[3.75rem]">
-              Paste the tender. Get the compliance matrix.
+              Turn long tenders into a sourced compliance review.
             </h1>
+            {/*
+              The owner's line ends "with optional AI advice". The AI advisor is
+              deferred and does not exist yet, so that clause returns when it ships.
+            */}
             <p className="mt-5 max-w-2xl text-[16px] leading-[1.6] text-body">
-              Paste raw tender text or upload a PDF, DOCX or TXT. Every requirement
-              comes out with its verbatim quote, category, mandatory or desirable
-              flag, word limit and deadline.
+              Extract supplier requirements, evaluation criteria, submission risks,
+              and deadlines with verbatim source references. Review each row,
+              compare amendments, and export a client-ready compliance matrix.
+              Deterministic processing.
+            </p>
+            <p className="mt-3 text-[14px] font-medium text-heading">
+              Built for independent bid consultants and solo bid leads.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <button
@@ -572,6 +580,13 @@ function Home() {
                   </div>
                 </div>
               </div>
+
+              {sourceName === null ? (
+                <p className="px-2 pb-2 font-mono text-[10.5px] uppercase tracking-[0.12em] text-meta">
+                  Sample tender: a fictional 2025 tender used for this demo, so its
+                  deadlines have passed.
+                </p>
+              ) : null}
 
               {/* Workbench body */}
               <div className="rounded-xl border border-line bg-surface">
