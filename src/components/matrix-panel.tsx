@@ -20,6 +20,7 @@ import {
 } from "~/components/review-panel";
 import type { ReviewSubmit, ReviewUndo } from "~/components/review-panel";
 import { SourceViewer } from "~/components/source-viewer";
+import { track } from "~/lib/analytics/client";
 import { estimateWritingEffort, formatWords } from "~/lib/parser/effort";
 import { sourceLabel } from "~/lib/parser/provenance";
 import type { PageSpan } from "~/lib/parser/provenance";
@@ -543,7 +544,10 @@ export function MatrixPanel({
           empty={
             rows.length === 0 ? empty : "No requirements match these filters."
           }
-          onSelect={(row) => setSelectedKey(row.key)}
+          onSelect={(row) => {
+            setSelectedKey(row.key);
+            track("source_open");
+          }}
           selectedKey={selectedKey}
           registerRow={registerRow}
           maxHeightClass={expanded ? undefined : "max-h-[640px]"}

@@ -34,11 +34,13 @@ export const Route = createFileRoute("/api/webhooks/paddle")({
           { mapPaddleEvent, verifyPaddleSignature },
           { getStore },
           { planForSubscription },
+          { recordEvent },
         ] = await Promise.all([
           import("~/lib/billing/config"),
           import("~/lib/billing/webhook"),
           import("~/lib/store"),
           import("~/lib/plans"),
+          import("~/lib/analytics/server"),
         ]);
 
         const { config, missing } = readPaddleConfig();
@@ -131,8 +133,19 @@ export const Route = createFileRoute("/api/webhooks/paddle")({
               grant.granted ? `granted ${grant.quantity} credit(s)` : "already granted"
             } to account ${userId} → balance ${grant.balance}`,
           );
+          // One payment completed: recorded once, on the first grant only.
+          if (grant.granted) {
+            await recordEvent(store, {
+              name: "payment_completed",
+              props: { kind: "credit" },
+              userId,
+            });
+          }
           return reply({ ok: true, handled: mapped.eventType, credits: grant.balance });
         }
+
+        const before = await store.billing.find(userId);
+        const previousPlan = before?.active === true ? before.plan : "none";
 
         const state = await store.billing.upsert(userId, {
           // The plan module owns the plan names: Bid Pro ($499 a month) today,
@@ -149,6 +162,30 @@ export const Route = createFileRoute("/api/webhooks/paddle")({
         console.info(
           `[paddle] ${mapped.eventType}: account ${userId} → plan ${state.plan}, status ${state.status}, active ${state.active}`,
         );
+
+        // Subscription payment: a completed checkout for a monthly plan.
+        if (mapped.eventType === "transaction.completed") {
+          await recordEvent(store, {
+            name: "payment_completed",
+            props: { kind: "subscription" },
+            userId,
+          });
+        }
+        // Plan change: an active subscription that moved to Solo or Bid Pro.
+        if (
+          state.active &&
+          state.plan !== previousPlan &&
+          (state.plan === "solo" || state.plan === "bid_pro")
+        ) {
+          await recordEvent(store, {
+            name: "plan_changed",
+            props: { to: state.plan },
+            userId,
+          });
+        }
+        if (mapped.eventType === "subscription.canceled") {
+          await recordEvent(store, { name: "subscription_canceled", userId });
+        }
         return reply({ ok: true, handled: mapped.eventType });
       },
     },

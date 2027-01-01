@@ -47,6 +47,7 @@ const SHARE_METHODS = [
   "removeExpired",
 ] as const;
 const CREDIT_METHODS = ["balance", "grant", "spend", "totalGranted"] as const;
+const ANALYTICS_METHODS = ["listSince", "purgeOlderThan", "record"] as const;
 const PROJECT_METHODS = [
   "archive",
   "countActive",
@@ -255,5 +256,7 @@ describe("driver parity (API surface)", () => {
     expect(Object.keys(json.credits).sort()).toEqual([...CREDIT_METHODS].sort());
     expect(Object.keys(pg.projects).sort()).toEqual([...PROJECT_METHODS].sort());
     expect(Object.keys(json.projects).sort()).toEqual([...PROJECT_METHODS].sort());
+    expect(Object.keys(pg.analytics).sort()).toEqual([...ANALYTICS_METHODS].sort());
+    expect(Object.keys(json.analytics).sort()).toEqual([...ANALYTICS_METHODS].sort());
   });
 });

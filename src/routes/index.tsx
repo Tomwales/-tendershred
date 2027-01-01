@@ -22,6 +22,7 @@ import { TenderUpload } from "~/components/tender-upload";
 import type { ExtractedDocument } from "~/components/tender-upload";
 import { diffMatrices, scopeDiff } from "~/lib/amendments/diff";
 import type { AmendmentDiff, DiffScope } from "~/lib/amendments/diff";
+import { track } from "~/lib/analytics/client";
 import { getViewer } from "~/lib/auth/actions";
 import type { Viewer } from "~/lib/auth/actions";
 import { getKaruLiftProof } from "~/lib/examples/karu-lift";
@@ -271,7 +272,10 @@ function Home() {
   const shredAndShow = useCallback(
     async (input: string) => {
       const ok = await shred(input);
-      if (ok) setTab("matrix");
+      if (ok) {
+        setTab("matrix");
+        track("demo_shred", { input: "text" });
+      }
     },
     [shred],
   );
@@ -289,6 +293,7 @@ function Home() {
     setMatrixSource(document.text);
     setPageSpans(document.pageSpans);
     setTab("matrix");
+    track("demo_shred", { input: document.kind });
   }, []);
 
   // Amendment / addenda diff checker. The baseline is always the matrix on
@@ -427,6 +432,7 @@ function Home() {
             DOCX_MIME,
           );
         }
+        track("export", { format: kind });
       } catch {
         setExportError("The export could not be built. Try again.");
       } finally {
@@ -440,7 +446,9 @@ function Home() {
     workbenchRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     if (text.trim().length > 0) {
       setTab("matrix");
-      void shred(text);
+      void shred(text).then((ok) => {
+        if (ok) track("demo_shred", { input: "text" });
+      });
     } else {
       setTab("input");
       requestAnimationFrame(() => textareaRef.current?.focus());
