@@ -35,7 +35,7 @@ import {
   buildRejectRequest,
   buildRiskRequest,
   buildSplitRequest,
-  correctionMarker,
+  correctionBadge,
   defaultSplitQuote,
   isUndoable,
   originalChanges,
@@ -205,7 +205,7 @@ export function RowReviewPanel({
   const status = statusOf(row);
   const flagged = row.potentialDealbreaker === true;
   const changes = originalChanges(row);
-  const marker = correctionMarker(row);
+  const badge = correctionBadge(row);
 
   async function run(request: ReviewRequest): Promise<void> {
     const problem = reviewRequestError(request);
@@ -237,9 +237,9 @@ export function RowReviewPanel({
             Review {row.ref}
           </span>
           <StatusPill status={status} />
-          {marker ? (
+          {badge ? (
             <span className="rounded-md border border-info-border bg-info-bg px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.08em] text-info">
-              {marker.label}
+              {badge}
             </span>
           ) : null}
         </span>

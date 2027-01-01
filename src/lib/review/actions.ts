@@ -181,8 +181,12 @@ function provenanceAt(
   };
 }
 
-/** The review state a correction of this kind leaves the row in. */
-function statusFor(action: CorrectionAction): ReviewStatus {
+/**
+ * The review state a correction of this kind leaves the row in. A risk flag or
+ * a merge is a correction to the row, not a verdict on it, so those two keep
+ * whatever review status the row already had.
+ */
+function statusFor(action: CorrectionAction, prior: ReviewStatus): ReviewStatus {
   switch (action) {
     case "reject":
       return "rejected";
@@ -190,6 +194,9 @@ function statusFor(action: CorrectionAction): ReviewStatus {
     case "edit":
     case "split":
       return "reclassified";
+    case "risk":
+    case "merge":
+      return prior;
     default:
       return "accepted";
   }
@@ -198,12 +205,13 @@ function statusFor(action: CorrectionAction): ReviewStatus {
 function emptyCorrection(
   input: ReviewInput,
   action: CorrectionAction,
+  prior: ReviewStatus,
 ): Omit<Correction, "id" | "createdAt" | "updatedAt"> {
   return {
     projectId: input.projectId,
     requirementId: input.requirementId,
     action,
-    reviewStatus: statusFor(action),
+    reviewStatus: statusFor(action, prior),
     category: null,
     obligation: null,
     requirementType: null,
@@ -294,7 +302,6 @@ export async function applyReview(
 
   const rows = await store.requirements.listByProject(project.id);
   const byId = new Map(rows.map((row) => [row.id, row]));
-  const correction = emptyCorrection(input, action);
 
   if (action === "add") {
     if (input.requirementId.length > 0) {
@@ -305,6 +312,7 @@ export async function applyReview(
     // Imported here, not at the top, so the browser bundle this module is
     // also part of never pulls in a Node builtin.
     const { randomUUID } = await import("node:crypto");
+    const correction = emptyCorrection(input, action, "unreviewed");
     correction.requirementId = `add-${randomUUID()}`;
     correction.addedRow = built.row;
     const saved = await store.corrections.upsert(project.id, correction);
@@ -313,6 +321,15 @@ export async function applyReview(
 
   const row = byId.get(input.requirementId);
   if (!row) return { ok: false, error: "Requirement not found in this project." };
+
+  // The correction this row already carries, so an action can keep the row's
+  // review status and the reviewer's earlier field overrides.
+  const existing =
+    (await store.corrections.listByProject(project.id)).find(
+      (saved) => saved.requirementId === row.id,
+    ) ?? null;
+  const priorStatus: ReviewStatus = existing?.reviewStatus ?? row.reviewStatus ?? "unreviewed";
+  const correction = emptyCorrection(input, action, priorStatus);
 
   switch (action) {
     case "accept":
@@ -341,6 +358,16 @@ export async function applyReview(
     case "risk": {
       if (typeof input.potentialDealbreaker !== "boolean") {
         return { ok: false, error: "Confirm or remove the risk flag." };
+      }
+      // A risk flag changes only the flag: the reviewer's other field
+      // overrides and their note stay as they were.
+      if (existing) {
+        correction.category = existing.category;
+        correction.obligation = existing.obligation;
+        correction.requirementType = existing.requirementType;
+        correction.actor = existing.actor;
+        correction.responseType = existing.responseType;
+        correction.note = input.note ?? existing.note;
       }
       correction.potentialDealbreaker = input.potentialDealbreaker;
       break;

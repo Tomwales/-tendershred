@@ -21,7 +21,13 @@ import type {
   TriggerKeyword,
 } from "~/lib/parser/types";
 import type { RequirementOriginals } from "~/lib/review/types";
-import { correctionMarker, parserSaid, statusOf } from "~/lib/review/ui";
+import {
+  correctionBadge,
+  correctionMarker,
+  correctedSummary,
+  parserSaid,
+  statusOf,
+} from "~/lib/review/ui";
 
 export interface MatrixRow {
   key: string;
@@ -171,6 +177,8 @@ function CorrectionDetail({
   const lines: string[] = [];
   const said = parserSaid(row);
   if (said) lines.push(said);
+  const corrected = correctedSummary(row);
+  if (corrected) lines.push(corrected);
   if (marker.kind === "added") lines.push("Added by reviewer from the tender text");
   if (marker.kind === "split") {
     const parent = row.splitFrom ? refs.get(row.splitFrom) : undefined;
@@ -347,12 +355,12 @@ export function MatrixTable({
                     >
                       {STATUS_TEXT[statusOf(row)]}
                     </span>
-                    {correctionMarker(row) ? (
+                    {correctionBadge(row) ? (
                       <span
                         className="inline-block rounded-md border border-info-border bg-info-bg px-1.5 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-[0.08em] text-info"
                         title="A reviewer changed this row; the parser's original values are kept"
                       >
-                        {correctionMarker(row)?.label}
+                        {correctionBadge(row)}
                       </span>
                     ) : null}
                   </span>

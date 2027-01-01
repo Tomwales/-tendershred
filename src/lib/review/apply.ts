@@ -78,7 +78,12 @@ function applyTo(row: StoredRequirement, correction: Correction | undefined): Ef
       ? row.potentialDealbreakerReason ?? null
       : null,
     reviewStatus,
-    corrected: changed || reviewStatus !== "unreviewed" || correction.action !== "accept",
+    // A risk flag that restores the parser's own value changes nothing, so it
+    // earns no "corrected" marker; an accept earns one only through its status.
+    corrected:
+      changed ||
+      reviewStatus !== "unreviewed" ||
+      (correction.action !== "accept" && correction.action !== "risk"),
     original: changed ? before : null,
     // A reviewer who confirmed the risk flag: the row stays "risk-flagged" for
     // the matrix filter even when the parser had not flagged it itself.

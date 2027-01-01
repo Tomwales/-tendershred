@@ -16,7 +16,10 @@ import {
   buildRejectRequest,
   buildRiskRequest,
   buildSplitRequest,
+  correctionBadge,
   correctionMarker,
+  correctedSummary,
+  dealbreakerSubLabel,
   defaultSplitQuote,
   excludedMatchesFilter,
   isUndoable,
@@ -282,6 +285,51 @@ describe("corrected marker and what the parser originally said", () => {
     expect(correctionMarker(row)).toEqual({ kind: "reclassified", label: "Reclassified" });
   });
 
+  it("does not repeat the status as a badge when the marker is the reclassification itself", () => {
+    const row = { ...baseRow, reviewStatus: "reclassified" as const, corrected: true, original: null };
+    expect(correctionBadge(row)).toBeNull();
+    const changed = {
+      ...row,
+      category: "Commercial" as const,
+      original: {
+        category: "Technical" as const,
+        obligation: "Mandatory" as const,
+        requirementType: "supplier obligation" as const,
+        actor: "supplier" as const,
+        responseType: "narrative" as const,
+        potentialDealbreaker: false,
+      },
+    };
+    expect(correctionBadge(changed)).toBe("Corrected");
+    expect(correctionBadge({ ...baseRow, introducedBy: "split", splitFrom: "r0" })).toBe(
+      "Split from parent row",
+    );
+    expect(correctionBadge(baseRow)).toBeNull();
+  });
+
+  it("shows the values the reviewer set, next to what the parser said", () => {
+    const row = {
+      ...baseRow,
+      actor: "buyer" as const,
+      responseType: "evidence" as const,
+      corrected: true,
+      original: {
+        category: "Technical" as const,
+        obligation: "Mandatory" as const,
+        requirementType: "supplier obligation" as const,
+        actor: "supplier" as const,
+        responseType: "narrative" as const,
+        potentialDealbreaker: false,
+      },
+    };
+    expect(parserSaid(row)).toBe("Parser originally said: supplier, narrative");
+    expect(correctedSummary(row)).toBe("Corrected: actor buyer, response type evidence");
+    expect(correctedSummary({ ...row, potentialDealbreaker: true, original: { ...row.original, potentialDealbreaker: false } })).toBe(
+      "Corrected: actor buyer, response type evidence, risk flagged",
+    );
+    expect(correctedSummary(baseRow)).toBeNull();
+  });
+
   it("undo targets the parent for a split child and the row itself otherwise", () => {
     expect(undoTarget({ key: "split-r1", splitFrom: "r1" })).toBe("r1");
     expect(undoTarget({ key: "r1" })).toBe("r1");
@@ -291,6 +339,17 @@ describe("corrected marker and what the parser originally said", () => {
   it("status defaults to unreviewed", () => {
     expect(statusOf({})).toBe("unreviewed");
     expect(statusOf({ reviewStatus: "accepted" })).toBe("accepted");
+  });
+});
+
+describe("dealbreaker stat sub-label", () => {
+  it("never repeats the count and says when every flagged row is mandatory", () => {
+    expect(dealbreakerSubLabel(4, 4)).toBe("mandatory");
+    expect(dealbreakerSubLabel(1, 1)).toBe("mandatory");
+    expect(dealbreakerSubLabel(4, 2)).toBe("2 mandatory");
+    expect(dealbreakerSubLabel(4, 1)).toBe("1 mandatory");
+    expect(dealbreakerSubLabel(4, 0)).toBeNull();
+    expect(dealbreakerSubLabel(0, 0)).toBeNull();
   });
 });
 
