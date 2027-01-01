@@ -21,6 +21,7 @@ import {
   renameProject,
   saveTenderToProject,
 } from "~/lib/projects";
+import { EXPORT_LOCKED_MESSAGE } from "~/lib/plans";
 import type { PageSpan } from "~/lib/parser";
 import type { ProjectDetail } from "~/lib/projects";
 import type { RequirementCompliance } from "~/lib/compliance/apply";
@@ -605,12 +606,17 @@ function ProjectPage() {
             </p>
           ) : null}
           {summaryError ? (
-            <p
-              role="alert"
-              className="mt-5 font-mono text-[11px] text-brand"
-            >
-              {summaryError}
-            </p>
+            <div role="alert" className="mt-5 font-mono text-[11px] text-brand">
+              <p>{summaryError}</p>
+              {summaryError === EXPORT_LOCKED_MESSAGE ? (
+                <Link
+                  to="/pricing"
+                  className="link-quiet mt-2 inline-flex min-h-10 items-center font-semibold underline underline-offset-2 sm:min-h-0"
+                >
+                  See plans and pricing
+                </Link>
+              ) : null}
+            </div>
           ) : null}
 
           <SharePanel projectId={projectId} disabled={busy} />
