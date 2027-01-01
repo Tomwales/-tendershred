@@ -273,7 +273,7 @@ function EvidencePage() {
           <div className="rounded-[2px] border border-dashed border-rule bg-paper p-10 text-center">
             <p className="text-[15px] text-strong">Nothing saved yet.</p>
             <p className="mt-2 text-[13px] text-soft">
-              Add a case study, certificate or policy above. Every requirement row on a project is
+              Add a case study, certificate or policy above. Each requirement row on a project is
               then scored against it.
             </p>
           </div>

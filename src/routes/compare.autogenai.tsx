@@ -109,7 +109,7 @@ const CONTENT: ComparePageContent = {
   fitsCards: [
     {
       lead: "You need to know exactly what the tender asks before anyone drafts.",
-      body: "Every requirement, quoted word for word, with section, line and PDF page. Then hand the matrix to whatever writes the response.",
+      body: "Each extracted requirement, quoted word for word, with section, line and PDF page. Then hand the matrix to whatever writes the response.",
     },
     {
       lead: "You need a record you can defend.",

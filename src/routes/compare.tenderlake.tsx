@@ -24,10 +24,10 @@ export const Route = createFileRoute("/compare/tenderlake")({
 const CONTENT: ComparePageContent = {
   eyebrow: "Comparison // Tenderlake",
   h1: "Tenderlake finds the tender. TenderShred turns it into a matrix.",
-  lede: "Tenderlake is tender discovery: daily alerts, AI searches, demand signals, award data and competitor tracking across UK and EU notices, priced from £325 a month paid annually. TenderShred is the step after the alert: it reads the tender you found and returns every requirement with its verbatim quote, section, line and page, the dealbreakers flagged, and your own compliance facts checked against it. They are neighbours in the same workflow, not rivals, and this page says which one to buy when you can only buy one.",
+  lede: "Tenderlake is tender discovery: daily alerts, AI searches, demand signals, award data and competitor tracking across UK and EU notices, priced from £325 a month paid annually. TenderShred is the step after the alert: it reads the tender you found and returns each requirement with its verbatim quote, section, line and page, the dealbreakers flagged, and your own compliance facts checked against it. They are neighbours in the same workflow, not rivals, and this page says which one to buy when you can only buy one.",
   paragraphs: [
     "Tenderlake's pricing page (tenderlake.com/pricing, read 21 December 2026) lists two Tenderlake Monitor plans. UK+IE is £396/mo on the monthly plan or £325/mo paid annually, with 2 Primary/Admin and 5 Pro user licences. Europe/UK/Int+ is £596/mo monthly or £546/mo paid annually, with 2 Primary/Admin and 7 Pro licences. Both include daily email alerts, AI Searches without keywords or CPV codes, Advanced Demand Signals, Slack and Teams distribution, competitor tracking and API access; the larger plan adds UK/EU/Norway/Switzerland and World Bank coverage and reads non-English European notices in English. A 7-day free trial needs no card. Tenderlake Analyst is priced separately on credits.",
-    "TenderShred does not discover anything: it has no tender database, no alerts and no coverage map. What it does is read the document Tenderlake (or any portal) delivered (pasted text, PDF, DOCX or TXT) and return the compliance matrix: every requirement quoted word for word, located by section, line and page, the dealbreakers named, the writing effort estimated, and your 28-fact compliance profile checked against each row. No language model, no model calls: free to try in the demo, $49 once for one tender, $199 a month for 5 active tenders or $499 a month for 15.",
+    "TenderShred does not discover anything: it has no tender database, no alerts and no coverage map. What it does is read the document Tenderlake (or any portal) delivered (pasted text, PDF, DOCX or TXT) and return the compliance matrix: each extracted requirement quoted word for word, located by section, line and page, the dealbreakers named, the writing effort estimated, and your 28-fact compliance profile checked against each row. No language model, no model calls: free to try in the demo, $49 once for one tender, $199 a month for 5 active tenders or $499 a month for 15.",
   ],
   tableHeading: "Discovery, next to the matrix that follows it.",
   vendorColumnHeading: "Tenderlake (as stated on tenderlake.com/pricing, 21 Dec 2026)",
@@ -47,7 +47,7 @@ const CONTENT: ComparePageContent = {
       aspect: "What it does with a tender",
       vendor:
         "Finds it, alerts you, tracks its stage and awards, pushes it to Slack/Teams/email",
-      tendershred: "Reads it: extracts every requirement with a verbatim quote and a source location",
+      tendershred: "Reads it: extracts each requirement with a verbatim quote and a source location",
     },
     {
       aspect: "AI",

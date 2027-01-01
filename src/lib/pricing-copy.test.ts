@@ -8,6 +8,10 @@ import { readFileSync } from "node:fs";
 
 import { POSTS } from "./blog";
 import { COMPARISONS } from "./comparisons";
+import { karuFiguresFromParse } from "./examples/karu-figures";
+import { buildLlmsTxt } from "./llms";
+import { parseTender } from "./parser";
+import type { PageSpan } from "./parser";
 import { PLANS } from "./plans";
 import { HOME_JSON_LD } from "./seo";
 import { PRICING_SENTENCE } from "./solutions";
@@ -15,7 +19,14 @@ import { PRICING_SENTENCE } from "./solutions";
 const read = (relative: string): string =>
   readFileSync(new URL(relative, import.meta.url), "utf8");
 
-const llms = read("../../public/llms.txt");
+// /llms.txt is served at request time from the parse of the Karu tender.
+const karuPages = JSON.parse(
+  read("../../fixtures/karu-lift-tender.pages.json"),
+) as { pages: number; pageSpans: PageSpan[] };
+const karuParsed = parseTender(read("../../fixtures/karu-lift-tender.txt"), {
+  pageSpans: karuPages.pageSpans,
+});
+const llms = buildLlmsTxt(karuFiguresFromParse(karuParsed, karuPages.pages));
 const terms = read("../../content/legal/terms.md");
 const refunds = read("../../content/legal/refunds.md");
 

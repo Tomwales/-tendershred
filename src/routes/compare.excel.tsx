@@ -29,7 +29,7 @@ const ROWS: { aspect: string; spreadsheet: string; tendershred: string }[] = [
   {
     aspect: "Getting the quotes in",
     spreadsheet: "You retype or copy each requirement.",
-    tendershred: "Every requirement extracted with its verbatim quote.",
+    tendershred: "Each extracted requirement with its verbatim quote.",
   },
   {
     aspect: "Source trail",

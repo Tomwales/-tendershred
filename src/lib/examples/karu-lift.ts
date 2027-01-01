@@ -15,6 +15,9 @@ import { matrixRowsFromParsed } from "~/lib/matrix/rederive";
 import { parseTender } from "~/lib/parser";
 import type { Category, Obligation, WritingEffort } from "~/lib/parser";
 
+import { karuFiguresFromParse } from "./karu-figures";
+import type { KaruLiftFigures } from "./karu-figures";
+
 import karuPages from "../../../fixtures/karu-lift-tender.pages.json";
 import karuText from "../../../fixtures/karu-lift-tender.txt?raw";
 
@@ -64,23 +67,21 @@ function parseKaruLift() {
   return parseTender(karuText, { pageSpans: karuPages.pageSpans });
 }
 
-/** The headline figures only, for the homepage proof band. */
-export interface WorkedExampleProof {
-  pages: number;
-  requirements: number;
-  dealbreakers: number;
+let figuresCache: KaruLiftFigures | null = null;
+
+/**
+ * The worked-example figures from the parse of the stored tender text, cached
+ * after the first call so every page that quotes a count reads the same parse.
+ */
+export function karuLiftFigures(): KaruLiftFigures {
+  if (!figuresCache) {
+    figuresCache = karuFiguresFromParse(parseKaruLift(), karuPages.pages);
+  }
+  return figuresCache;
 }
 
 export const getKaruLiftProof = createServerFn({ method: "GET" }).handler(
-  async (): Promise<WorkedExampleProof> => {
-    const parsed = parseKaruLift();
-    return {
-      pages: karuPages.pages,
-      requirements: parsed.stats.requirements,
-      dealbreakers: parsed.requirements.filter((row) => row.potentialDealbreaker)
-        .length,
-    };
-  },
+  async (): Promise<KaruLiftFigures> => karuLiftFigures(),
 );
 
 /** Server function: the example computed at request time, no account needed. */

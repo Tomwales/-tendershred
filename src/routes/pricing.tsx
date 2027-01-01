@@ -258,7 +258,7 @@ function PricingPage() {
           The demo and the sample export are free. Buy one tender for ${single.priceUsd} once, or
           run a pipeline on Solo (${solo.priceUsd} a month, up to {solo.activeTenders} active
           tenders) or Bid Pro Workspace (${bidPro.priceUsd} a month, up to {bidPro.activeTenders}).
-          Every plan uses the same deterministic engine: no AI, no per-seat maths.
+          Every plan uses the same deterministic engine: no per-seat maths.
         </p>
 
         <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">

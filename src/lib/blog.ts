@@ -38,7 +38,7 @@ export interface Post {
 const POST1_BODY = `
 A tender compliance matrix is a table with one row per requirement in the tender: the requirement quoted word for word, where it came from (section, line and page), its category, whether it is mandatory or desirable, any word limit or deadline, and whether your company can meet it. It is the checklist your bid is scored against.
 
-Last updated 23 December 2026.
+Last updated 23 December 2026. Karu tender figures updated 31 December 2026 to match the current parser.
 
 ## What goes in a tender compliance matrix?
 
@@ -57,7 +57,7 @@ Every column earns its place. A matrix that leaves one out sends the reader back
 
 ## What does a real compliance matrix row look like?
 
-The clearest way to see the shape is a real row from a real tender. TenderShred parsed a 93-page public advertisement tender for a lift sub-contract at Karatina University in Kenya (Tender No. KarU/OT/003/2021-2022), tendered under the open competitive method. The parser found **563 requirements**, of which **13 carry a dealbreaker flag**, **547 are mandatory and 16 desirable**, with an estimated writing effort of **136,750 words**.
+The clearest way to see the shape is a real row from a real tender. TenderShred parsed a 93-page public advertisement tender for a lift sub-contract at Karatina University in Kenya (Tender No. KarU/OT/003/2021-2022), tendered under the open competitive method. The parser found **570 requirements**, of which **13 carry a dealbreaker flag**, **547 are mandatory and 23 desirable**, with an estimated writing effort of **1,500 words**.
 
 One of those rows reads like this:
 
@@ -93,7 +93,7 @@ Start from the [free blank compliance matrix template](/resources/compliance-mat
 5. **Record a status against your own records.** Covered, partial or gap is enough to start. A gap on a mandatory row is a risk you want to see early.
 6. **Name the evidence.** The proof point, case study or certificate that answers the row, and who owns the answer.
 
-For a short tender of twenty pages, an hour or two is realistic. For a 93-page prose document with 563 requirements, it is a day's work before anyone writes a single answer, and that estimate is before the re-checking.
+For a short tender of twenty pages, an hour or two is realistic. For a 93-page prose document with 570 requirements, it is a day's work before anyone writes a single answer, and that estimate is before the re-checking.
 
 ## Where does a spreadsheet stop?
 
@@ -133,20 +133,20 @@ When you want the matrix as a permanent record, a **$49** Single Tender Pack buy
 They are usually the same document. "Requirements matrix" describes what it holds, the list of requirements. "Compliance matrix" describes its job, checking each requirement against what your company can actually do. Some teams keep a third column set for evaluation weightings; that is a scoring matrix, which is a different tool.
 
 **How long does it take to build a tender compliance matrix?**
-By hand, an hour or two for a short tender, and most of a day for a long prose document. The 93-page Karu tender produced 563 requirements, which is a day of transcription before any answers are written. With a parser, the first pass is returned in under a minute and the time goes on checking the rows that matter.
+By hand, an hour or two for a short tender, and most of a day for a long prose document. The 93-page Karu tender produced 570 requirements, which is a day of transcription before any answers are written. With a parser, the first pass is returned in under a minute and the time goes on checking the rows that matter.
 
 **Is a compliance matrix the same as a bid response?**
 No. The matrix is the checklist of what the buyer asked for and where you stand on it. The bid response is the written answer to each row, within the tender's word limits. The matrix comes first, and it tells you which rows the response has to cover.
 
 **What is a dealbreaker in a tender?**
-A requirement whose wording can disqualify a bid on its own: a certification or standard you must hold, an insurance or turnover minimum, or a hard submission deadline. The Karu tender carried 13 dealbreaker flags among its 563 requirements, each with a named reason and the exact phrase that triggered it.
+A requirement whose wording can disqualify a bid on its own: a certification or standard you must hold, an insurance or turnover minimum, or a hard submission deadline. The Karu tender carried 13 dealbreaker flags among its 570 requirements, each with a named reason and the exact phrase that triggered it.
 `;
 /* BODY_END */
 
 const POST2_BODY = `
 To read a tender document, pull out seven things before you draft: every requirement quoted word for word with its source, whether it is mandatory or desirable, any dealbreaker condition, word limits, deadlines, evaluation weightings and the questions deadline. Read once end to end, then build the list your bid will be scored against.
 
-Last updated 23 December 2026.
+Last updated 23 December 2026. Karu tender figures updated 31 December 2026 to match the current parser.
 
 ## How do you read a tender document in the first hour?
 
@@ -180,7 +180,7 @@ There are three kinds:
 
 The trigger phrases to scan for are plain: "must hold", "minimum of", "not less than", "evidence of", "shall be disqualified", "non-compliant bids will be rejected". A sentence that contains one of those is not just a task to answer. It is a condition that can remove the bid on its own.
 
-The 93-page Karatina University lift tender made the point. TenderShred's parse found 563 requirements, of which 13 carried a dealbreaker flag, with 547 mandatory and 16 desirable. One of those rows, REQ-010, quotes "Any tenderer found to have engaged in collusive conduct shall be disqualified and criminal and/or civil sanctions may be imposed." Its source is Page 6, Sec 2.0, Line 72. Nothing in the word "requirement" flagged it. The pass/fail wording did.
+The 93-page Karatina University lift tender made the point. TenderShred's parse found 570 requirements, of which 13 carried a dealbreaker flag, with 547 mandatory and 23 desirable. One of those rows, REQ-010, quotes "Any tenderer found to have engaged in collusive conduct shall be disqualified and criminal and/or civil sanctions may be imposed." Its source is Page 6, Sec 2.0, Line 72. Nothing in the word "requirement" flagged it. The pass/fail wording did.
 
 Record the reason and the exact phrase for each one. A no-bid decision that names its reason can be explained to a colleague and checked by someone else.
 
@@ -188,7 +188,7 @@ Record the reason and the exact phrase for each one. A no-bid decision that name
 
 A word limit changes what an answer can say. At 500 words you have room for a position, one proof point and a close. At 1,500 you can tell a story. Finding out about the limit after you have written the answer means cutting it, or losing marks for ignoring it.
 
-Word limits are also how you size the whole job. Tenders rarely state a total, so add the per-question limits up. For the open-ended mandatory rows with no stated limit, TenderShred estimates about 250 words each and labels the total as an estimate. For the Karu tender that came to an estimated 136,750 words of writing effort, which is a number worth knowing before you promise a colleague the bid will be finished by Friday.
+Word limits are also how you size the whole job. Tenders rarely state a total, so add the per-question limits up. For the open-ended mandatory rows with no stated limit, TenderShred estimates about 250 words each and labels the total as an estimate. For the Karu tender that came to an estimated 1,500 words of writing effort, which is a number worth knowing before you promise a colleague the bid will be finished by Friday.
 
 Deadlines need the same care. Write the closing date and time, with its time zone, at the top of the page. Write the questions deadline next to it, because it arrives first. A question asked after the cut-off gets no answer, and the ambiguity stays in your bid.
 
@@ -225,7 +225,7 @@ When you want the matrix as a permanent record, a **$49** Single Tender Pack buy
 ## FAQ
 
 **How long does it take to read a tender?**
-A short tender of twenty pages can be read and checked in an hour or two. A 93-page prose document is most of a day before anyone writes an answer, because the 563 requirements in the Karu tender each need a row. With a parser the first pass comes back in under a minute, and the time goes on checking the rows that matter.
+A short tender of twenty pages can be read and checked in an hour or two. A 93-page prose document is most of a day before anyone writes an answer, because the 570 requirements in the Karu tender each need a row. With a parser the first pass comes back in under a minute, and the time goes on checking the rows that matter.
 
 **What is a desirable requirement?**
 A requirement the buyer would like you to meet but does not use to pass or fail the bid. It is usually scored rather than checked, so a strong answer to a desirable requirement can win marks without being the difference between a compliant and a non-compliant bid. Treat it as worth answering well, not as optional to notice.
@@ -237,7 +237,7 @@ A question you send the buyer before the questions deadline to settle something 
 const POST3_BODY = `
 A bid or no-bid decision turns on three dealbreakers: a certification or standard you must hold, an insurance or turnover minimum, and a hard submission deadline. If the tender requires one and your company cannot meet it, no amount of good writing will save the bid. Find them first, record the reason, then decide.
 
-Last updated 24 December 2026.
+Last updated 24 December 2026. Karu tender figures updated 31 December 2026 to match the current parser.
 
 ## What is a bid or no-bid decision?
 
@@ -271,7 +271,7 @@ The whole check takes ten minutes on a short tender and perhaps twenty on a long
 
 ## What do dealbreakers look like in a real tender?
 
-The clearest way to see the shape is the same worked example used for [what a tender compliance matrix looks like](/blog/tender-compliance-matrix). TenderShred parsed a 93-page public advertisement tender for a lift sub-contract at Karatina University in Kenya (Tender No. KarU/OT/003/2021-2022). The parser found **563 requirements**, of which **13 carry a dealbreaker flag**, with **547 mandatory and 16 desirable**, and an estimated writing effort of **136,750 words**.
+The clearest way to see the shape is the same worked example used for [what a tender compliance matrix looks like](/blog/tender-compliance-matrix). TenderShred parsed a 93-page public advertisement tender for a lift sub-contract at Karatina University in Kenya (Tender No. KarU/OT/003/2021-2022). The parser found **570 requirements**, of which **13 carry a dealbreaker flag**, with **547 mandatory and 23 desirable**, and an estimated writing effort of **1,500 words**.
 
 Four of the thirteen, each quoted exactly as the tender wrote it:
 
@@ -315,7 +315,7 @@ If you run bid or no-bid checks for clients rather than for one employer, see [T
 ## FAQ
 
 **What is a dealbreaker in a tender?**
-A requirement whose wording can disqualify a bid on its own: a certification or standard you must hold, an insurance or turnover minimum, or a hard submission deadline. TenderShred also flags pass/fail wording such as "shall be disqualified". Each flag carries a named reason and the exact phrase that triggered it. The Karu tender carried 13 dealbreaker flags among its 563 requirements.
+A requirement whose wording can disqualify a bid on its own: a certification or standard you must hold, an insurance or turnover minimum, or a hard submission deadline. TenderShred also flags pass/fail wording such as "shall be disqualified". Each flag carries a named reason and the exact phrase that triggered it. The Karu tender carried 13 dealbreaker flags among its 570 requirements.
 
 **Can a desirable requirement be a dealbreaker?**
 Usually not. A desirable requirement is scored rather than used to pass or fail a bid, so missing one costs marks rather than the bid itself. The exception is a desirable-looking sentence that carries disqualifying wording; the phrase decides, not the label. Check the wording, and if the tender is unclear, ask before the questions deadline.
@@ -330,7 +330,7 @@ No. In practice a dealbreaker is almost always a mandatory requirement, but most
 const POST4_BODY = `
 A mandatory requirement is a condition a bid must meet to be evaluated, usually pass or fail and often evidenced. A desirable requirement is scored rather than used to fail a bid. List the two separately, quote each word for word, and check each mandatory one against a record of what your company actually holds.
 
-Last updated 24 December 2026.
+Last updated 24 December 2026. Karu tender figures updated 31 December 2026 to match the current parser.
 
 ## What is the difference between a mandatory and a desirable requirement?
 
@@ -361,7 +361,7 @@ Two things the table cannot show. A requirement can be both mandatory and scored
 3. **Put the mandatory rows on a list of their own, first.** They decide whether the rest of the bid is read, so they are the list to check against your records before anyone writes.
 4. **Against each mandatory row, write where you stand and the proof.** The certificate number, the insurance limit, the turnover figure for the right financial year.
 
-The scale is why this needs to be a list and not a read-through. The 93-page university lift tender used in [what a tender compliance matrix is](/blog/tender-compliance-matrix) produced **563 requirements**: **547 mandatory and 16 desirable**, with **13 dealbreaker flags** among them and an estimated writing effort of **136,750 words**. The same habit is set out in [how to read a tender document](/blog/how-to-read-a-tender-document).
+The scale is why this needs to be a list and not a read-through. The 93-page university lift tender used in [what a tender compliance matrix is](/blog/tender-compliance-matrix) produced **570 requirements**: **547 mandatory and 23 desirable**, with **13 dealbreaker flags** among them and an estimated writing effort of **1,500 words**. The same habit is set out in [how to read a tender document](/blog/how-to-read-a-tender-document).
 
 ## The evidence problem: "Met" only means you recorded the fact
 

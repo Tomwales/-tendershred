@@ -2,6 +2,8 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { SiteFooter } from "~/components/site-footer";
 import { SiteHeader } from "~/components/site-header";
+import { karuFigureStrings } from "~/lib/examples/karu-figures";
+import { getKaruLiftProof } from "~/lib/examples/karu-lift";
 import { breadcrumbTrailJsonLd, seoHead } from "~/lib/seo";
 
 const PAGE_PATH = "/resources/compliance-matrix-template";
@@ -66,10 +68,13 @@ export const Route = createFileRoute("/resources/compliance-matrix-template")({
         ]),
       ],
     }),
+  // The worked-row figures come from the parse of the stored Karu tender text.
+  loader: async () => karuFigureStrings(await getKaruLiftProof()),
   component: ComplianceMatrixTemplatePage,
 });
 
 function ComplianceMatrixTemplatePage() {
+  const figures = Route.useLoaderData();
   return (
     <div className="min-h-dvh bg-paper text-ink selection:bg-brand/20">
       <SiteHeader maxWidth="max-w-5xl" />
@@ -207,11 +212,16 @@ function ComplianceMatrixTemplatePage() {
             A worked row, from a real tender
           </h2>
           <p className="mt-4 max-w-3xl text-[14.5px] leading-relaxed text-body">
-            TenderShred parsed a real 93-page public advertisement tender (Tender No.
-            KarU/OT/003/2021-2022, Karatina University, Kenya) and found{" "}
-            <strong className="font-mono text-ink">563 requirements</strong>, of which{" "}
-            <strong className="font-mono text-ink">13 carry a dealbreaker flag</strong>.
-            One row reads like this:
+            TenderShred parsed a real {figures.pages}-page public advertisement tender
+            (Tender No. KarU/OT/003/2021-2022, Karatina University, Kenya) and found{" "}
+            <strong className="font-mono text-ink">
+              {figures.requirements} requirements
+            </strong>
+            , of which{" "}
+            <strong className="font-mono text-ink">
+              {figures.dealbreakers} carry a dealbreaker flag
+            </strong>
+            . One row reads like this:
           </p>
           <ul className="mt-5 grid gap-3 md:grid-cols-2">
             <li className="card-elevated p-4 text-[13.5px] leading-relaxed text-body">
@@ -257,8 +267,8 @@ function ComplianceMatrixTemplatePage() {
           </h2>
           <p className="mt-4 max-w-3xl text-[14.5px] leading-relaxed text-body">
             A spreadsheet is a good place to keep a matrix once it exists. TenderShred
-            builds the rows from the tender text itself, deterministically, with no
-            LLM: every requirement quoted verbatim, the section, line and PDF page, a
+            builds the rows from the tender text itself, deterministically: each
+            extracted requirement quoted verbatim, the section, line and PDF page, a
             mandatory or desirable flag, word limits, deadlines and a dealbreaker flag
             with a named reason. Then a compliance verdict against the 28 facts on your
             profile.

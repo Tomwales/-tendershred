@@ -16,7 +16,7 @@ export const Route = createFileRoute("/compare/chatgpt")({
       path: "/compare/chatgpt",
       title: "TenderShred vs a general AI assistant",
       description:
-        "A chat reply cannot be checked line by line. TenderShred extracts every requirement with its verbatim quote, section and page, and prints SHA-256 fingerprints so a buyer can verify the matrix.",
+        "A chat reply cannot be checked line by line. TenderShred pulls out each requirement with its verbatim quote, section and page, and prints SHA-256 fingerprints so a buyer can verify the matrix.",
       og: true,
       jsonLd: [
         breadcrumbJsonLd("/compare/chatgpt", "TenderShred vs a general AI assistant"),
@@ -210,8 +210,8 @@ function CompareChatGptPage() {
         </h1>
         <p className="mt-5 text-[16px] leading-relaxed text-strong">
           TenderShred is not a smarter assistant. It is a different instrument: deterministic code that
-          pulls every requirement out of a tender, quotes it word for word, and tells you exactly where
-          in the document it came from. Same document in, same matrix out. Every time.
+          pulls the requirements out of a tender, quotes each one word for word, and tells you exactly
+          where in the document it came from. Same document in, same matrix out. Every time.
         </p>
         <div className="mt-8 space-y-4 border-l border-ink pl-5 text-[14.5px] leading-relaxed text-body">
           <p>Both tools are useful, and they are useful for different halves of the job.</p>
@@ -242,6 +242,9 @@ function CompareChatGptPage() {
           platform, five sections, twenty numbered requirements. Load the sample, hit{" "}
           <strong className="font-semibold text-ink">Shred Tender</strong>, and here is what comes
           back.
+        </p>
+        <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.14em] text-soft">
+          Sample tender: a fictional 2025 tender used for this demo, so its deadlines have passed.
         </p>
 
         <div className="mt-6 space-y-4 text-[14.5px] leading-relaxed text-body">

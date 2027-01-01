@@ -41,8 +41,8 @@ export function SiteFooter({ maxWidth = "max-w-6xl" }: { maxWidth?: string }) {
               <span className="text-base font-bold tracking-[0.12em] text-white">TENDERSHRED</span>
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-zinc-400">
-              Tender text in, a compliance matrix out. Every requirement quoted word for word,
-              deterministic, no LLM.
+              Tender text in, a compliance matrix out. Requirements quoted word for word,
+              deterministic.
             </p>
             <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
               Contact
@@ -110,7 +110,7 @@ export function SiteFooter({ maxWidth = "max-w-6xl" }: { maxWidth?: string }) {
         </div>
 
         <div className="mt-12 flex flex-col gap-2 border-t border-white/10 pt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-400">
-          <span>Deterministic engine · No LLM · SHA-256 fingerprints</span>
+          <span>Deterministic engine · SHA-256 fingerprints</span>
           <span>© 2026 TenderShred</span>
         </div>
       </div>
