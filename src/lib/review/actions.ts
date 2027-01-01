@@ -138,31 +138,58 @@ export function readReviewInput(input: unknown): ReviewInput {
   };
 }
 
-/**
- * Which line of the raw source a verbatim quote starts on, or null when the
- * quote is not in the text. Normalisation is the same fold the fingerprints
- * use, so a quote that survives whitespace is found.
- */
-export function lineOfQuote(sourceText: string, quote: string): number | null {
-  const needle = normaliseQuote(quote);
-  if (needle.length === 0) return null;
-  const flat = normaliseSourceText(sourceText);
-  const at = flat.indexOf(needle);
-  if (at < 0) return null;
+const DASH_VARIANTS = "\u2010\u2011\u2012\u2013\u2014\u2015";
+const SINGLE_QUOTE_VARIANTS = "\u2018\u2019\u201a\u201b";
+const DOUBLE_QUOTE_VARIANTS = "\u201c\u201d\u201e\u201f";
 
-  const lines = sourceText.split(/\r\n?|\n/);
-  let cursor = 0;
-  for (let index = 0; index < lines.length; index += 1) {
-    const normalised = normaliseSourceText(lines[index]);
-    if (normalised.length === 0) continue;
-    const position = flat.indexOf(normalised, cursor);
-    if (position < 0) continue;
-    const end = position + normalised.length;
-    if (at >= position && at < end) return index + 1;
-    if (at < position) return index + 1;
-    cursor = end;
+function escapeLiteral(ch: string): string {
+  return ch.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/**
+ * A pattern that matches a quote in the source the way the parser folds it:
+ * any dash variant for a dash, any curly quote for a straight one, and any
+ * whitespace run (including a line break) for whitespace. Every other
+ * character must match exactly, so the wording is still verbatim.
+ */
+function quotePattern(quote: string): RegExp | null {
+  const folded = normaliseSourceText(quote);
+  if (folded.length === 0) return null;
+  let pattern = "";
+  for (const ch of folded) {
+    if (ch === "-") pattern += `[${DASH_VARIANTS}-]`;
+    else if (ch === "'") pattern += `[${SINGLE_QUOTE_VARIANTS}']`;
+    else if (ch === '"') pattern += `[${DOUBLE_QUOTE_VARIANTS}"]`;
+    else if (ch === " ") pattern += "\\s+";
+    else pattern += escapeLiteral(ch);
   }
-  return null;
+  return new RegExp(pattern);
+}
+
+/**
+ * Where a verbatim quote sits in the raw source: the 1-based line it starts on
+ * and the exact source text it matched, or null when the wording is not there.
+ * The match folds the same differences the parser and fingerprints do (line
+ * breaks, repeated spaces, curly quotes, en/em dashes), so a heading or a
+ * sentence copied out of a tender with a different dash or quote character is
+ * still found; the returned quote is the source's own spelling.
+ */
+export function findQuoteInSource(
+  sourceText: string,
+  quote: string,
+): { line: number; quote: string } | null {
+  const pattern = quotePattern(quote);
+  if (!pattern) return null;
+  const match = pattern.exec(sourceText);
+  if (!match) return null;
+  const before = sourceText.slice(0, match.index);
+  const line = before.split(/\r\n?|\n/).length;
+  return { line, quote: match[0] };
+}
+
+/** Which line of the raw source a verbatim quote starts on, or null when not in the text. */
+export function lineOfQuote(sourceText: string, quote: string): number | null {
+  return findQuoteInSource(sourceText, quote)?.line ?? null;
 }
 
 /** Nearest row at or before this line, whose section and page the row inherits. */
@@ -241,6 +268,8 @@ function buildAddedRow(
     return { ok: false, error: "An added row needs a category and a Mandatory or Desirable flag." };
   }
 
+  let line: number;
+  let quote: string;
   if (parent) {
     // A split: the new row is a verbatim slice of the row being split.
     if (!normaliseQuote(parent.quote).includes(normaliseQuote(draft.quote))) {
@@ -249,11 +278,19 @@ function buildAddedRow(
         error: "A split row must quote part of the row it is split from, word for word.",
       };
     }
-  } else if (lineOfQuote(sourceText, draft.quote) === null) {
-    return { ok: false, error: "That quote does not appear in the tender text." };
+    line = parent.line;
+    quote = draft.quote;
+  } else {
+    const found = findQuoteInSource(sourceText, draft.quote);
+    if (found === null) {
+      return { ok: false, error: "That quote does not appear in the tender text." };
+    }
+    line = found.line;
+    // The source's own spelling of the quote, so the stored row is an exact
+    // substring even when the reviewer pasted a different dash or quote mark.
+    quote = found.quote;
   }
 
-  const line = parent ? parent.line : (lineOfQuote(sourceText, draft.quote) as number);
   const where = parent
     ? {
         page: parent.page ?? null,
@@ -265,7 +302,7 @@ function buildAddedRow(
   return {
     ok: true,
     row: {
-      quote: draft.quote,
+      quote,
       category,
       obligation,
       requirementType: draft.requirementType ?? parent?.requirementType ?? "supplier obligation",
