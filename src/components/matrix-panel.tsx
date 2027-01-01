@@ -39,6 +39,7 @@ import { CATEGORIES, OBLIGATIONS, REQUIREMENT_TYPES } from "~/lib/parser/types";
 import type { Category } from "~/lib/parser/types";
 import type { ReviewCounts } from "~/lib/review/types";
 import {
+  dealbreakerSubLabel,
   excludedMatchesFilter,
   REVIEW_FILTERS,
   reviewProgress,
@@ -145,6 +146,10 @@ export function MatrixPanel({
   const mandatoryDealbreakers = dealbreakers.filter(
     (row) => row.obligation === "Mandatory",
   ).length;
+  const dealbreakerSub = dealbreakerSubLabel(
+    dealbreakers.length,
+    mandatoryDealbreakers,
+  );
   const effort = useMemo(() => estimateWritingEffort(rows), [rows]);
 
   const groups = useMemo(() => {
@@ -271,9 +276,9 @@ export function MatrixPanel({
                 }
               >
                 {dealbreakers.length}
-                {mandatoryDealbreakers > 0 ? (
-                  <span className="ml-1.5 font-mono text-[10px] font-normal text-meta">
-                    {mandatoryDealbreakers} mandatory
+                {dealbreakerSub ? (
+                  <span className="ml-2 font-mono text-[10px] font-normal text-meta">
+                    · {dealbreakerSub}
                   </span>
                 ) : null}
               </span>

@@ -25,6 +25,7 @@ import {
 } from "./apply";
 import { applyReview, readReviewInput } from "./actions";
 import type { ReviewInput } from "./actions";
+import { correctionMarker, parserSaid } from "./ui";
 import type { Correction, EffectiveRequirement } from "./types";
 import { JsonStore } from "~/lib/store/json";
 import { buildResponseOutline } from "~/lib/summary/outline";
@@ -391,6 +392,104 @@ describe("what each action does to the effective matrix", () => {
       await store.corrections.listByProject(project.id),
     ).rows.find((row) => row.id === target.id) as EffectiveRequirement;
     expect(after.potentialDealbreaker).toBe(true);
+  });
+
+  test("a risk flag leaves the review status alone, and removing it puts the row back", async () => {
+    const { store, user, project, rows } = await seeded();
+    const target = rows.find((row) => row.potentialDealbreaker !== true) as (typeof rows)[number];
+
+    await applyReview(
+      store,
+      user.id,
+      review(project.id, { requirementId: target.id, action: "risk", potentialDealbreaker: true }),
+    );
+    let matrix = applyCorrections(
+      await store.requirements.listByProject(project.id),
+      await store.corrections.listByProject(project.id),
+    );
+    let row = matrix.rows.find((item) => item.id === target.id) as EffectiveRequirement;
+    expect(row.reviewStatus).toBe("unreviewed");
+    expect(row.potentialDealbreaker).toBe(true);
+    expect(row.corrected).toBe(true);
+    const reviewable = { key: row.id, ...row };
+    expect(correctionMarker(reviewable)).toEqual({ kind: "changed", label: "Corrected" });
+    expect(parserSaid(reviewable)).toBe("Parser originally said: not flagged");
+    expect(matrix.counts.unreviewed).toBe(rows.length);
+    expect(matrix.counts.accepted).toBe(0);
+
+    await applyReview(
+      store,
+      user.id,
+      review(project.id, { requirementId: target.id, action: "risk", potentialDealbreaker: false }),
+    );
+    matrix = applyCorrections(
+      await store.requirements.listByProject(project.id),
+      await store.corrections.listByProject(project.id),
+    );
+    row = matrix.rows.find((item) => item.id === target.id) as EffectiveRequirement;
+    expect(row.reviewStatus).toBe("unreviewed");
+    expect(row.potentialDealbreaker).toBe(false);
+    expect(row.corrected).toBe(false);
+    expect(row.original).toBeNull();
+    expect(correctionMarker({ key: row.id, ...row })).toBeNull();
+    expect(parserSaid({ key: row.id, ...row })).toBeNull();
+  });
+
+  test("a risk flag keeps an accepted or reclassified row's status and field overrides", async () => {
+    const { store, user, project, rows } = await seeded();
+    const [accepted, reclassified] = rows;
+    await applyReview(store, user.id, review(project.id, { requirementId: accepted.id, action: "accept" }));
+    await applyReview(
+      store,
+      user.id,
+      review(project.id, { requirementId: accepted.id, action: "risk", potentialDealbreaker: true }),
+    );
+    await applyReview(
+      store,
+      user.id,
+      review(project.id, {
+        requirementId: reclassified.id,
+        action: "reclassify",
+        category: "Commercial",
+        note: "commercial condition",
+      }),
+    );
+    await applyReview(
+      store,
+      user.id,
+      review(project.id, { requirementId: reclassified.id, action: "risk", potentialDealbreaker: true }),
+    );
+
+    const matrix = applyCorrections(
+      await store.requirements.listByProject(project.id),
+      await store.corrections.listByProject(project.id),
+    );
+    const kept = matrix.rows.find((item) => item.id === accepted.id) as EffectiveRequirement;
+    expect(kept.reviewStatus).toBe("accepted");
+    expect(kept.potentialDealbreaker).toBe(true);
+    const reclassed = matrix.rows.find((item) => item.id === reclassified.id) as EffectiveRequirement;
+    expect(reclassed.reviewStatus).toBe("reclassified");
+    expect(reclassed.category).toBe("Commercial");
+    expect(reclassed.potentialDealbreaker).toBe(true);
+    expect(reclassed.reviewNote).toBe("commercial condition");
+  });
+
+  test("a merge keeps the surviving row's review status", async () => {
+    const { store, user, project, rows } = await seeded();
+    const [keep, absorbed] = rows;
+    await applyReview(
+      store,
+      user.id,
+      review(project.id, { requirementId: keep.id, action: "merge", mergedFrom: [absorbed.id] }),
+    );
+    const matrix = applyCorrections(
+      await store.requirements.listByProject(project.id),
+      await store.corrections.listByProject(project.id),
+    );
+    const survivor = matrix.rows.find((item) => item.id === keep.id) as EffectiveRequirement;
+    expect(survivor.reviewStatus).toBe("unreviewed");
+    expect(survivor.corrected).toBe(true);
+    expect(matrix.rows.some((item) => item.id === absorbed.id)).toBe(false);
   });
 
   test("review completion counts add up", async () => {

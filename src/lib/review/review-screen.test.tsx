@@ -8,6 +8,7 @@ import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { MatrixPanel } from "~/components/matrix-panel";
+import { MatrixTable } from "~/components/matrix-table";
 import type { MatrixRow } from "~/components/matrix-table";
 import type { ReviewCounts } from "./types";
 
@@ -106,6 +107,91 @@ describe("review controls on the saved-project matrix", () => {
     expect(html).toContain("Rejected and merged rows (1)");
     expect(html).toContain("Restore row");
     expect(html).toContain("REQ-002");
+  });
+});
+
+describe("row review fixes", () => {
+  it("shows a split parent's reclassified status once, not the status and the same label again", () => {
+    const splitParent: MatrixRow = {
+      ...ROW,
+      key: "r6",
+      ref: "REQ-006",
+      quote: "The total price must be submitted and shall be fixed for the first 24 months.",
+      potentialDealbreaker: false,
+      potentialDealbreakerReason: null,
+      reviewStatus: "reclassified",
+      corrected: true,
+      original: null,
+    };
+    const html = renderToStaticMarkup(
+      <MatrixTable
+        rows={[splitParent]}
+        empty="none"
+        review={{ projectId: "p1", pending: null, onSubmit: ok, onUndo: ok }}
+      />,
+    );
+    const start = html.indexOf('id="req-r6"');
+    const rowHtml = html.slice(start, html.indexOf("</tr>", start));
+    expect(rowHtml.match(/>Reclassified</g)).toHaveLength(1);
+  });
+
+  it("shows the actor and response type the reviewer set on the row", () => {
+    const edited: MatrixRow = {
+      ...ROW,
+      key: "r4",
+      ref: "REQ-004",
+      actor: "buyer",
+      responseType: "narrative",
+      potentialDealbreaker: false,
+      potentialDealbreakerReason: null,
+      reviewStatus: "reclassified",
+      corrected: true,
+      original: {
+        category: "Technical",
+        obligation: "Mandatory",
+        requirementType: "evidence response",
+        actor: "supplier",
+        responseType: "none",
+        potentialDealbreaker: false,
+      },
+    };
+    const html = renderToStaticMarkup(
+      <MatrixPanel
+        rows={[edited]}
+        empty="none"
+        review={{
+          projectId: "p1",
+          counts: COUNTS,
+          excluded: [],
+          pending: null,
+          error: null,
+          onSubmit: ok,
+          onUndo: ok,
+        }}
+      />,
+    );
+    expect(html).toContain("Parser originally said: supplier, none");
+    expect(html).toContain("Corrected: actor buyer, response type narrative");
+  });
+
+  it("the dealbreaker stat separates the count from its sub-label and never repeats it", () => {
+    const rows = (total: number, mandatory: number): MatrixRow[] =>
+      Array.from({ length: total }, (_, index) => ({
+        ...ROW,
+        key: `d${index}`,
+        ref: `REQ-20${index}`,
+        obligation: index < mandatory ? ("Mandatory" as const) : ("Desirable" as const),
+        potentialDealbreaker: true,
+        reviewStatus: "unreviewed" as const,
+        corrected: false,
+        original: null,
+      }));
+    const allMandatory = renderToStaticMarkup(<MatrixPanel rows={rows(4, 4)} empty="none" />);
+    expect(allMandatory).toContain("· mandatory");
+    expect(allMandatory).not.toContain("4 mandatory");
+    const mixed = renderToStaticMarkup(<MatrixPanel rows={rows(4, 2)} empty="none" />);
+    expect(mixed).toContain("· 2 mandatory");
+    expect(mixed).not.toContain("4 mandatory");
   });
 });
 

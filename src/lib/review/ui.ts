@@ -488,6 +488,21 @@ export function parserSaid(row: ReviewableRow): string | null {
   return `Parser originally said: ${changes.map((change) => change.parserValue).join(", ")}`;
 }
 
+/**
+ * What the reviewer changed the fields to: "Corrected: actor buyer, response
+ * narrative", shown on the row beside what the parser originally said.
+ */
+export function correctedSummary(row: ReviewableRow): string | null {
+  const changes = originalChanges(row);
+  if (changes.length === 0) return null;
+  const parts = changes.map((change) =>
+    change.field === "potentialDealbreaker"
+      ? `risk ${change.currentValue}`
+      : `${change.label.toLowerCase()} ${change.currentValue}`,
+  );
+  return `Corrected: ${parts.join(", ")}`;
+}
+
 export interface CorrectionMarker {
   kind: "added" | "split" | "merged" | "changed" | "reclassified";
   label: string;
@@ -510,6 +525,27 @@ export function correctionMarker(row: ReviewableRow): CorrectionMarker | null {
   if (originalChanges(row).length > 0) return { kind: "changed", label: "Corrected" };
   if (statusOf(row) === "reclassified") return { kind: "reclassified", label: "Reclassified" };
   return null;
+}
+
+/**
+ * The correction badge shown beside a row's status pill, or null when the
+ * marker would only repeat the status already shown ("Reclassified").
+ */
+export function correctionBadge(row: ReviewableRow): string | null {
+  const marker = correctionMarker(row);
+  if (!marker || marker.kind === "reclassified") return null;
+  return marker.label;
+}
+
+/**
+ * The sub-label under the potential-dealbreaker count: "mandatory" when every
+ * flagged row is mandatory, "N mandatory" when fewer are. Never repeats the
+ * count itself, so the stat cannot misread as "44 mandatory".
+ */
+export function dealbreakerSubLabel(total: number, mandatory: number): string | null {
+  if (total <= 0 || mandatory <= 0) return null;
+  if (mandatory >= total) return "mandatory";
+  return `${mandatory} mandatory`;
 }
 
 /** The correction key to drop when a reviewer undoes a row's correction. */
