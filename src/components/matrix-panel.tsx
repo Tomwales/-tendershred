@@ -447,7 +447,7 @@ export function MatrixPanel({
                 }))
               }
               aria-label="Requirement type"
-              className="cursor-pointer rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[12.5px] font-medium leading-none text-body outline-none transition focus-visible:ring-2 focus-visible:ring-brand/40"
+              className="cursor-pointer rounded-lg border border-line bg-surface px-2.5 py-1.5 text-[12.5px] font-medium leading-none text-body outline-none transition max-sm:min-h-10 focus-visible:ring-2 focus-visible:ring-brand/40"
             >
               <option value="All">All types</option>
               {REQUIREMENT_TYPES.map((option) => (
@@ -613,7 +613,7 @@ export function MatrixPanel({
 
 /** A toggle pill in the filter row: red-tinted when active, quiet when not. */
 function filterPillClass(active: boolean): string {
-  return `inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12.5px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 ${
+  return `inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12.5px] font-medium transition max-sm:min-h-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 ${
     active
       ? "border-tint-border bg-tint text-brand"
       : "border-line bg-surface text-body hover:border-rule hover:text-heading"
@@ -649,7 +649,11 @@ function FilterGroup<T extends string>({
       <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-meta">
         {label}
       </span>
-      <div className="inline-flex flex-wrap items-center gap-0.5 rounded-lg border border-line bg-well p-0.5">
+      <div
+        role="group"
+        aria-label={label}
+        className="inline-flex flex-wrap items-center gap-0.5 rounded-lg border border-line bg-well p-0.5"
+      >
         {options.map((option) => {
           const active = option === value;
           return (
@@ -658,7 +662,7 @@ function FilterGroup<T extends string>({
               type="button"
               onClick={() => onChange(option)}
               aria-pressed={active}
-              className={`cursor-pointer rounded-md px-2.5 py-1.5 text-[12.5px] font-medium leading-none transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 ${
+              className={`cursor-pointer rounded-md px-2.5 py-1.5 text-[12.5px] font-medium leading-none transition max-sm:min-h-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 ${
                 active
                   ? "bg-ink text-white shadow-sm"
                   : "text-body hover:text-heading"

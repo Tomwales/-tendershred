@@ -236,7 +236,10 @@ export function MatrixTable({
 
   return (
     <div
-      className={`overflow-auto rounded-xl border border-line bg-surface shadow-[0_1px_3px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.03)] ${
+      role="region"
+      aria-label="Compliance matrix"
+      tabIndex={0}
+      className={`overflow-auto rounded-xl border border-line bg-surface shadow-[0_1px_3px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.03)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/40 ${
         maxHeightClass ?? ""
       }`}
     >

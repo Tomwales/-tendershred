@@ -20,9 +20,9 @@ If you have a question, or want to use any of the rights below, write to **hello
 
 **Session data.** When you log in we create a server-side session and set one cookie so the app knows it is still you. That cookie is what keeps you signed in; without it you would be logged out on every page. We do not currently use advertising or third-party analytics cookies.
 
-**Your work.** The tender documents you upload (PDF, DOCX or TXT), the text extracted from them, the matrices and scores generated from them, the evidence points you write, and any outline you export. This is the substance of the service, and it is stored server-side.
+**Your work.** The tender documents you upload (PDF, DOCX or TXT), the text extracted from them, the matrices and scores generated from them, the evidence points you write, the compliance profile facts you enter, any evidence document you attach (PDF, JPG or PNG, up to 10 MB), and any outline you export. This is the substance of the service, and it is stored server-side in our database and private file storage. Share links you create expose a read-only view of a matrix to anyone who has the link until it expires or you revoke it.
 
-**Billing data.** If you subscribe, Paddle collects and processes your payment details and tells us limited things we need to run your account — typically your email address, plan, subscription status and renewal date. We do not receive your card number.
+**Billing data.** Paddle is the merchant of record for every payment: Paddle sells the plan to you on our behalf and handles the card charge, invoices and refunds. Paddle tells us only what we need to run your account — typically your email address, plan, subscription status and renewal date. We do not receive or store your card or bank details.
 
 **Technical data.** Ordinary server logs (IP address, timestamps, requested pages, errors) generated when your browser talks to our servers, kept for security and debugging.
 
@@ -77,6 +77,10 @@ There is no self-service "delete account" button yet. Email **hello@tendershred.
 ## Security
 
 Passwords are hashed with scrypt. Sessions are held server-side and are not readable from the browser. Access to the servers is restricted. No system is perfectly secure, but if a breach affects your data we will tell you and the relevant authority as the law requires.
+
+## AI
+
+No AI model or third-party AI service processes your tender text, evidence or compliance profile today. Every parse, match and score is deterministic code running on our own server, so the same tender text always produces the same matrix. An AI advisor is planned but not built; if we add one, we will update this policy and tell you before it processes any of your documents. Nothing in this policy is a promise about how a future feature will work.
 
 ## Children
 

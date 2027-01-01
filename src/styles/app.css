@@ -258,3 +258,11 @@
     @apply translate-y-0 scale-[0.99];
   }
 }
+
+/* Phone-width tap targets: every button control gets a 40px minimum height. */
+@media (max-width: 639px) {
+  .btn,
+  .btn-ui {
+    min-height: 40px;
+  }
+}
