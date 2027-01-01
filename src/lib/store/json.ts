@@ -22,6 +22,7 @@ import type {
 } from "~/lib/compliance/types";
 
 import type {
+  AnalyticsEvent,
   BillingState,
   BillingUpdate,
   Correction,
@@ -29,6 +30,7 @@ import type {
   CreditGrantResult,
   CreditSpendResult,
   Evidence,
+  NewAnalyticsEvent,
   NewCorrection,
   NewEvidence,
   NewProject,
@@ -92,6 +94,7 @@ interface Database {
   credits: CreditAccount[];
   creditGrants: CreditGrantRecord[];
   corrections: Correction[];
+  events: AnalyticsEvent[];
 }
 
 const EMPTY: Database = {
@@ -108,6 +111,7 @@ const EMPTY: Database = {
   credits: [],
   creditGrants: [],
   corrections: [],
+  events: [],
 };
 
 /** Where the JSON store lives. Kept inside the site dir so it survives restarts. */
@@ -159,6 +163,7 @@ export class JsonStore implements Store {
         credits: parsed.credits ?? [],
         creditGrants: parsed.creditGrants ?? [],
         corrections: parsed.corrections ?? [],
+        events: parsed.events ?? [],
       };
     } catch {
       // A corrupt or missing file must not take the site down.
@@ -214,6 +219,9 @@ export class JsonStore implements Store {
 
     findById: async (id: string): Promise<User | null> =>
       this.read((db) => db.users.find((u) => u.id === id) ?? null),
+
+    listAll: async (): Promise<User[]> =>
+      this.read((db) => [...db.users].sort((a, b) => a.createdAt.localeCompare(b.createdAt))),
   };
 
   sessions = {
@@ -721,6 +729,45 @@ export class JsonStore implements Store {
           (f) => !(f.accountId === accountId && f.type === type),
         );
         return db.compliance.length < before;
+      }),
+  };
+
+  analytics = {
+    record: async (input: NewAnalyticsEvent): Promise<AnalyticsEvent> =>
+      this.write((db) => {
+        // The JSON store keeps a numeric sequence like Postgres's bigserial.
+        const nextId =
+          db.events.reduce((max, event) => Math.max(max, Number(event.id) || 0), 0) + 1;
+        const event: AnalyticsEvent = {
+          id: String(nextId),
+          name: input.name,
+          createdAt: input.createdAt ?? nowIso(),
+          anonId: input.anonId ?? null,
+          userId: input.userId ?? null,
+          props: input.props ?? null,
+        };
+        db.events.push(event);
+        return event;
+      }),
+
+    listSince: async (since: Date): Promise<AnalyticsEvent[]> =>
+      this.read((db) => {
+        const cutoff = since.toISOString();
+        return db.events
+          .filter((event) => event.createdAt >= cutoff)
+          .sort((a, b) =>
+            a.createdAt === b.createdAt
+              ? (Number(a.id) || 0) - (Number(b.id) || 0)
+              : a.createdAt.localeCompare(b.createdAt),
+          );
+      }),
+
+    purgeOlderThan: async (days: number): Promise<number> =>
+      this.write((db) => {
+        const cutoff = new Date(Date.now() - days * 24 * 60 * 60 * 1000).toISOString();
+        const before = db.events.length;
+        db.events = db.events.filter((event) => event.createdAt >= cutoff);
+        return before - db.events.length;
       }),
   };
 }

@@ -233,6 +233,32 @@ export interface CreditSpendResult {
   balance: number;
 }
 
+/**
+ * One first-party analytics event. `props` holds only the short enum values
+ * and integers the analytics allowlist permits; it never holds document text,
+ * quotes, filenames, evidence, hashes, emails, card data or IP addresses.
+ */
+export interface AnalyticsEvent {
+  id: string;
+  name: string;
+  createdAt: string;
+  /** First-party random id from the browser's local storage, or null. */
+  anonId: string | null;
+  /** The signed-in account, set server-side from the session, or null. */
+  userId: string | null;
+  props: Record<string, string | number> | null;
+}
+
+/** What a caller supplies when recording an analytics event. */
+export interface NewAnalyticsEvent {
+  name: string;
+  anonId?: string | null;
+  userId?: string | null;
+  props?: Record<string, string | number> | null;
+  /** Defaults to now. Only tests backdate an event to exercise retention. */
+  createdAt?: string;
+}
+
 /** What a webhook delivery writes. Omitted fields keep their stored value. */
 export interface BillingUpdate {
   plan: StoredPlan;
@@ -253,6 +279,8 @@ export interface Store {
     create(input: NewUser): Promise<User>;
     findByEmail(email: string): Promise<User | null>;
     findById(id: string): Promise<User | null>;
+    /** Every account, oldest first. Used for the owner dashboard's plan mix. */
+    listAll(): Promise<User[]>;
   };
 
   sessions: {
@@ -371,6 +399,18 @@ export interface Store {
     create(userId: string, input: NewEvidence): Promise<Evidence>;
     update(id: string, userId: string, input: NewEvidence): Promise<Evidence | null>;
     remove(id: string, userId: string): Promise<boolean>;
+  };
+
+  /**
+   * First-party usage events, kept 90 days. Aggregate counts only; no document
+   * content or personal data is ever written here.
+   */
+  analytics: {
+    record(input: NewAnalyticsEvent): Promise<AnalyticsEvent>;
+    /** Events created at or after `since`, oldest first. */
+    listSince(since: Date): Promise<AnalyticsEvent[]>;
+    /** Delete events older than `days` days. Returns how many were deleted. */
+    purgeOlderThan(days: number): Promise<number>;
   };
 
   /**

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { LimitIconChip, limitCardClass } from "~/components/limit-card";
 import { SiteFooter } from "~/components/site-footer";
 import { SiteHeader } from "~/components/site-header";
+import { track } from "~/lib/analytics/client";
 import { getViewer } from "~/lib/auth/actions";
 import type { Viewer } from "~/lib/auth/actions";
 import { getBillingStatus, getCheckoutSession } from "~/lib/billing/actions";
@@ -136,6 +137,7 @@ function PricingPage() {
     const label = PLAN_LABEL[which === "solo" ? "solo" : "bid_pro"];
     setBusyFor(which);
     setNotice(null);
+    track("checkout_started", { plan: which === "solo" ? "solo" : "bid_pro" });
     try {
       await openPaddleCheckout({
         clientToken: session.clientToken,
@@ -199,6 +201,7 @@ function PricingPage() {
     setBusyFor("credit");
     setNotice(null);
     setCreditConfirm(null);
+    track("checkout_started", { plan: "single" });
     try {
       await openPaddleCheckout({
         clientToken: session.clientToken,

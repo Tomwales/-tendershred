@@ -20,6 +20,7 @@ import type {
 } from "~/lib/compliance/types";
 
 import type {
+  AnalyticsEvent,
   BillingState,
   BillingUpdate,
   Correction,
@@ -27,6 +28,7 @@ import type {
   CreditGrantResult,
   CreditSpendResult,
   Evidence,
+  NewAnalyticsEvent,
   NewCorrection,
   NewEvidence,
   NewProject,
@@ -163,6 +165,15 @@ interface EvidenceRow {
   tags: string[];
   created_at: Date;
   updated_at: Date;
+}
+
+interface AnalyticsRow {
+  id: string;
+  name: string;
+  created_at: Date;
+  anon_id: string | null;
+  user_id: string | null;
+  props: Record<string, string | number> | null;
 }
 
 export const SCHEMA = `
@@ -342,6 +353,20 @@ CREATE TABLE IF NOT EXISTS bidpilot_corrections (
 );
 CREATE INDEX IF NOT EXISTS bidpilot_corrections_project_idx
   ON bidpilot_corrections(project_id);
+-- First-party analytics: anonymous usage events, purged after 90 days. No
+-- document content, filenames, emails, hashes, card data or IP addresses.
+CREATE TABLE IF NOT EXISTS bidpilot_events (
+  id BIGSERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  anon_id TEXT,
+  user_id TEXT,
+  props JSONB
+);
+CREATE INDEX IF NOT EXISTS bidpilot_events_created_idx
+  ON bidpilot_events(created_at);
+CREATE INDEX IF NOT EXISTS bidpilot_events_name_idx
+  ON bidpilot_events(name);
 `;
 
 function toUser(row: UserRow): User {
@@ -467,6 +492,17 @@ function toEvidence(row: EvidenceRow): Evidence {
   };
 }
 
+function toAnalyticsEvent(row: AnalyticsRow): AnalyticsEvent {
+  return {
+    id: String(row.id),
+    name: row.name,
+    createdAt: new Date(row.created_at).toISOString(),
+    anonId: row.anon_id ?? null,
+    userId: row.user_id ?? null,
+    props: row.props ?? null,
+  };
+}
+
 function toCorrection(row: CorrectionRow): Correction {
   return {
     id: row.id,
@@ -585,6 +621,13 @@ export class PgStore implements Store {
     findById: async (id: string): Promise<User | null> => {
       const rows = await this.query<UserRow>("SELECT * FROM bidpilot_users WHERE id = $1", [id]);
       return rows[0] ? toUser(rows[0]) : null;
+    },
+
+    listAll: async (): Promise<User[]> => {
+      const rows = await this.query<UserRow>(
+        "SELECT * FROM bidpilot_users ORDER BY created_at ASC",
+      );
+      return rows.map(toUser);
     },
   };
 
@@ -1173,6 +1216,42 @@ export class PgStore implements Store {
         [id, userId],
       );
       return rows.length > 0;
+    },
+  };
+
+  analytics = {
+    record: async (input: NewAnalyticsEvent): Promise<AnalyticsEvent> => {
+      const rows = await this.query<AnalyticsRow>(
+        `INSERT INTO bidpilot_events (name, anon_id, user_id, props, created_at)
+         VALUES ($1, $2, $3, $4::jsonb, COALESCE($5::timestamptz, now()))
+         RETURNING *`,
+        [
+          input.name,
+          input.anonId ?? null,
+          input.userId ?? null,
+          input.props ? JSON.stringify(input.props) : null,
+          input.createdAt ?? null,
+        ],
+      );
+      return toAnalyticsEvent(rows[0]);
+    },
+
+    listSince: async (since: Date): Promise<AnalyticsEvent[]> => {
+      const rows = await this.query<AnalyticsRow>(
+        "SELECT * FROM bidpilot_events WHERE created_at >= $1 ORDER BY created_at ASC, id ASC",
+        [since.toISOString()],
+      );
+      return rows.map(toAnalyticsEvent);
+    },
+
+    purgeOlderThan: async (days: number): Promise<number> => {
+      return this.tx(async (client) => {
+        const result = await client.query(
+          "DELETE FROM bidpilot_events WHERE created_at < now() - ($1::double precision * INTERVAL '1 day')",
+          [days],
+        );
+        return result.rowCount ?? 0;
+      });
     },
   };
 }

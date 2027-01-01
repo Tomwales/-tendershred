@@ -8,6 +8,7 @@
 
 import { createServerFn } from "@tanstack/react-start";
 
+import { recordEvent } from "~/lib/analytics/server";
 import { requireUser } from "~/lib/auth/session";
 import { fingerprintMatrix, fingerprintSource } from "~/lib/fingerprint";
 import { scoreRequirements } from "~/lib/match";
@@ -311,6 +312,9 @@ export const saveTenderToProject = createServerFn({ method: "POST" })
 
       const store = getStore();
       let project: Project | null;
+      // True when the account already has a saved project, so a new one is a
+      // second (or later) tender: the repeat-use signal on the owner dashboard.
+      let hasEarlierProject = false;
 
       if (data.projectId) {
         project = await store.projects.find(data.projectId, user.id);
@@ -326,6 +330,7 @@ export const saveTenderToProject = createServerFn({ method: "POST" })
         if ((await store.projects.countActive(user.id)) >= limit) {
           return { ok: false, error: activeLimitMessage(plan, limit) };
         }
+        hasEarlierProject = (await store.projects.listByUser(user.id)).length > 0;
       }
 
       // Parse before anything is spent or written, so a failure here costs the
@@ -368,6 +373,10 @@ export const saveTenderToProject = createServerFn({ method: "POST" })
       // Stamp the parser version this matrix came from, so it is only
       // re-derived again when the parser changes.
       await store.projects.setParserVersion(project.id, user.id, PARSER_VERSION);
+
+      if (hasEarlierProject) {
+        await recordEvent(store, { name: "second_tender", userId: user.id });
+      }
 
       return {
         ok: true,

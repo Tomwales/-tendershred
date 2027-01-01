@@ -10,6 +10,7 @@ import { PageShell } from "~/components/page-shell";
 import { SharePanel } from "~/components/share-panel";
 import { TenderUpload } from "~/components/tender-upload";
 import type { ExtractedDocument } from "~/components/tender-upload";
+import { track } from "~/lib/analytics/client";
 import { getViewer } from "~/lib/auth/actions";
 import { scoreRows } from "~/lib/evidence";
 import { DOCX_MIME, XLSX_MIME, base64ToBytes, saveBytes } from "~/lib/export/download";
@@ -184,6 +185,7 @@ function ProjectPage() {
           return { ok: false, error: message };
         }
         setNotice(`Review saved · ${ACTION_LABEL[request.action]}`);
+        track("review_action", { action: request.action });
         await load();
         return { ok: true };
       } catch {
@@ -211,6 +213,7 @@ function ProjectPage() {
           return { ok: false, error: message };
         }
         setNotice("Correction removed");
+        track("review_action", { action: "undo" });
         await load();
         return { ok: true };
       } catch {
@@ -292,6 +295,7 @@ function ProjectPage() {
       anchor.remove();
       URL.revokeObjectURL(url);
       setNotice(`Exported · ${fileName}`);
+      track("export", { format: "md" });
     } catch {
       setSummaryError("Could not build the outline.");
     } finally {
@@ -322,6 +326,7 @@ function ProjectPage() {
         kind === "xlsx" ? XLSX_MIME : DOCX_MIME,
       );
       setNotice(`Exported · ${fileName}`);
+      track("export", { format: kind });
     } catch {
       setSummaryError("Could not build that file.");
     } finally {

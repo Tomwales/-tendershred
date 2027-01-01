@@ -2,6 +2,7 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import type { FormEvent } from "react";
 
+import { track } from "~/lib/analytics/client";
 import { logIn, signUp } from "~/lib/auth/actions";
 import { PLANS } from "~/lib/plans";
 import type { PlanIntent } from "~/lib/plans/intent";
@@ -38,6 +39,7 @@ export function AuthForm({
         setError(result.error);
         return;
       }
+      if (signup) track("signup", { plan: plan ?? "free" });
       if (plan) await navigate({ to: "/pricing", search: { plan } });
       else await navigate({ to: "/dashboard" });
     } catch {
