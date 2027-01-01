@@ -339,6 +339,60 @@ describe("what each action does to the effective matrix", () => {
     expect(invented.ok).toBe(false);
   });
 
+  test("add accepts a heading with an em dash and a body sentence, storing the source's own wording", async () => {
+    const store = await freshStore();
+    const user = await store.users.create({ email: "bid@example.com", passwordHash: "h" });
+    const source = [
+      "Invitation to Tender — Digital Case Management Platform",
+      "1. Insurance",
+      "The Supplier must hold professional indemnity insurance of £5m.",
+    ].join("\n");
+    const project = await store.projects.create(user.id, { name: "Heading", sourceText: source });
+    await store.requirements.replaceForProject(
+      project.id,
+      matrixRowsFromParsed(parseTender(source).requirements),
+    );
+
+    const heading = "Invitation to Tender — Digital Case Management Platform";
+    const cases: Array<{ quote: string; stored: string; line: number }> = [
+      { quote: heading, stored: heading, line: 1 },
+      // Pasted with an ordinary hyphen: accepted, stored as the source spells it.
+      { quote: "Invitation to Tender - Digital Case Management Platform", stored: heading, line: 1 },
+      {
+        quote: "The Supplier must hold professional indemnity insurance of £5m.",
+        stored: "The Supplier must hold professional indemnity insurance of £5m.",
+        line: 3,
+      },
+    ];
+
+    for (const item of cases) {
+      const result = await applyReview(
+        store,
+        user.id,
+        review(project.id, {
+          requirementId: "",
+          action: "add",
+          addedRow: {
+            quote: item.quote,
+            category: "Technical",
+            obligation: "Mandatory",
+            requirementType: null,
+            actor: null,
+            responseType: null,
+            wordLimit: null,
+            deadlineRaw: null,
+            deadlineIso: null,
+            potentialDealbreaker: null,
+            potentialDealbreakerReason: null,
+          },
+        }),
+      );
+      expect(result.ok).toBe(true);
+      expect(result.correction?.addedRow?.quote).toBe(item.stored);
+      expect(result.correction?.addedRow?.line).toBe(item.line);
+    }
+  });
+
   test("edit actor and response type, and confirm or remove the risk flag", async () => {
     const { store, user, project, rows } = await seeded();
     const target = rows[0];

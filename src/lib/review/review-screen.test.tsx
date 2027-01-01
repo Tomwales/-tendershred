@@ -174,6 +174,47 @@ describe("row review fixes", () => {
     expect(html).toContain("Corrected: actor buyer, response type narrative");
   });
 
+  it("names the absorbed row by its ref in a merged row's note, not by its raw id", () => {
+    const absorbedId = "df6b0def-2e5e-4d21-adea-5508bf6d080e";
+    const survivor: MatrixRow = {
+      ...ROW,
+      key: "keep",
+      ref: "REQ-002",
+      potentialDealbreaker: false,
+      potentialDealbreakerReason: null,
+      reviewStatus: "accepted",
+      corrected: true,
+      original: null,
+      mergedFrom: [absorbedId],
+    };
+    const absorbed: MatrixRow = {
+      ...ROW,
+      key: absorbedId,
+      ref: "REQ-003",
+      quote: "Bidders must provide three references.",
+      potentialDealbreaker: false,
+      potentialDealbreakerReason: null,
+      reviewStatus: "rejected",
+      corrected: false,
+      original: null,
+    };
+    const html = renderToStaticMarkup(
+      <MatrixTable
+        rows={[survivor]}
+        empty="none"
+        review={{
+          projectId: "p1",
+          excluded: [absorbed],
+          pending: null,
+          onSubmit: ok,
+          onUndo: ok,
+        }}
+      />,
+    );
+    expect(html).toContain("Merged from REQ-003");
+    expect(html).not.toContain(`Merged from ${absorbedId}`);
+  });
+
   it("the dealbreaker stat separates the count from its sub-label and never repeats it", () => {
     const rows = (total: number, mandatory: number): MatrixRow[] =>
       Array.from({ length: total }, (_, index) => ({

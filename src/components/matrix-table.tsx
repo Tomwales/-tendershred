@@ -230,6 +230,8 @@ export function MatrixTable({
    */
   review?: {
     projectId: string;
+    /** Rejected and merged-away rows: a merged row's absorbed row lives here. */
+    excluded?: MatrixRow[];
     pending: string | null;
     onSubmit: ReviewSubmit;
     onUndo: ReviewUndo;
@@ -240,7 +242,11 @@ export function MatrixTable({
   const columnCount =
     (showCoverage ? 8 : 7) + (showCompliance ? 1 : 0) + (review ? 1 : 0);
   const [openKey, setOpenKey] = useState<string | null>(null);
-  const refs = new Map(rows.map((row) => [row.key, row.ref]));
+  // An absorbed row sits in the excluded list, not in `rows`, so the ref
+  // lookup covers both: "Merged from REQ-003", never a raw requirement id.
+  const refs = new Map<string, string>();
+  for (const row of review?.excluded ?? []) refs.set(row.key, row.ref);
+  for (const row of rows) refs.set(row.key, row.ref);
 
   return (
     <div
